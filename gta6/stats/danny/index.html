@@ -166,20 +166,32 @@
     color: #fff;
     background: transparent;
     border: 0;
-    border-bottom: 1px solid var(--line);
-    padding: 0.62em 0.85em 0.62em 0.15em;
+    position: relative;
+    padding: 0.7em 0.85em 0.7em 1.05rem;
     cursor: pointer;
     appearance: none;
     -webkit-appearance: none;
   }
-  .cat:first-child { border-top: 1px solid var(--line); }
-  .cat:hover:not([aria-selected="true"]) { background: rgba(255, 255, 255, 0.06); }
+  /* divider lines fade out toward the right, like the game */
+  .cat::after,
+  .cats li:first-child .cat::before {
+    content: "";
+    position: absolute;
+    left: 0;
+    right: 0;
+    height: 1px;
+    pointer-events: none;
+    background: linear-gradient(90deg, rgba(255,255,255,0.6) 0%, rgba(255,255,255,0.32) 45%, rgba(255,255,255,0) 100%);
+  }
+  .cat::after { bottom: 0; }
+  .cats li:first-child .cat::before { top: 0; }
+  .cat:hover:not([aria-selected="true"]) { background: linear-gradient(90deg, rgba(255,255,255,0.1), rgba(255,255,255,0)); }
   .cat[aria-selected="true"] {
     background: linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.92) 42%, rgba(255,255,255,0.35) 72%, rgba(255,255,255,0) 100%);
     color: var(--ink);
     font-weight: 500;
-    border-bottom-color: transparent;
   }
+  .cat[aria-selected="true"]::after { opacity: 0; }
 
   .panel {
     min-width: 0;
@@ -197,7 +209,13 @@
     padding-bottom: 0.35rem;
     scrollbar-width: thin;
     scrollbar-color: rgba(255, 255, 255, 0.85) rgba(255, 255, 255, 0.2);
+    --fade-top: 0px;
+    --fade-bottom: 0px;
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
   }
+  .panel-scroll.fade-top { --fade-top: clamp(2rem, 7vh, 3.6rem); }
+  .panel-scroll.fade-bottom { --fade-bottom: clamp(2.4rem, 9vh, 4.5rem); }
   .panel-scroll::-webkit-scrollbar { width: 6px; }
   .panel-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.2); }
   .panel-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.88); border-radius: 3px; }
@@ -336,7 +354,9 @@
       padding: 0.48em 0.8em;
       font-size: 0.92rem;
     }
-    .cat:first-child { border-top: 0; }
+    .cat::after,
+    .cats li:first-child .cat::before { display: none; }
+    .cat:hover:not([aria-selected="true"]) { background: var(--tab-idle); }
     .cat[aria-selected="true"] {
       background: #fff;
       color: var(--ink);
@@ -1157,6 +1177,14 @@ function renderPanel() {
     return `<div class="section">${title}${rows}</div>`;
   }).join("");
   panel.scrollTop = 0;
+  updateFades();
+}
+
+function updateFades() {
+  const panel = document.getElementById("panel");
+  const max = panel.scrollHeight - panel.clientHeight;
+  panel.classList.toggle("fade-top", panel.scrollTop > 2);
+  panel.classList.toggle("fade-bottom", max > 2 && panel.scrollTop < max - 2);
 }
 
 function render() {
@@ -1207,6 +1235,10 @@ document.addEventListener("keydown", (e) => {
     shiftCat(-1);
   }
 });
+
+document.getElementById("panel").addEventListener("scroll", updateFades, { passive: true });
+window.addEventListener("resize", updateFades);
+if (document.fonts && document.fonts.ready) document.fonts.ready.then(updateFades);
 
 window.addEventListener("hashchange", () => {
   parseHash();
