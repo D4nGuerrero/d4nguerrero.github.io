@@ -1,0 +1,1241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Danny — GTA VI Stats</title>
+<meta name="description" content="Danny's Grand Theft Auto VI Progress / Stats">
+<meta name="theme-color" content="#5c3370">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+  :root {
+    --plum: #3f2650;
+    --ink: #2a1535;
+    --mid: #7a3f7e;
+    --pink: #a8589a;
+    --text: #ffffff;
+    --text-dim: rgba(255, 255, 255, 0.74);
+    --text-faint: rgba(255, 255, 255, 0.42);
+    --line: rgba(255, 255, 255, 0.22);
+    --tab-idle: rgba(255, 255, 255, 0.22);
+    --ui: "Barlow Condensed", "Oswald", "Arial Narrow", sans-serif;
+    --sans: "Inter", "Barlow", system-ui, sans-serif;
+  }
+
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html, body { height: 100%; overflow: hidden; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    color: var(--text);
+    font-family: var(--sans);
+    background: #2a1535;
+  }
+
+  .screen {
+    position: relative;
+    height: 100dvh;
+    height: 100vh;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+    padding: clamp(1rem, 3.2vh, 2.1rem) clamp(1rem, 4.2vw, 3.4rem) clamp(0.85rem, 2.4vh, 1.4rem);
+    background:
+      radial-gradient(120% 90% at 100% 40%, rgba(192, 110, 168, 0.35) 0%, transparent 55%),
+      linear-gradient(118deg,
+        #3a2148 0%,
+        #3f2650 16%,
+        #5a3272 42%,
+        #7a3f7e 62%,
+        #a8589a 88%,
+        #c46eac 100%);
+    overflow: hidden;
+  }
+
+  .seaplane {
+    position: absolute;
+    left: -6%;
+    bottom: -8%;
+    width: min(62vw, 820px);
+    height: auto;
+    opacity: 0.18;
+    pointer-events: none;
+    z-index: 0;
+    filter: blur(0.2px);
+  }
+
+  .ui {
+    position: relative;
+    z-index: 1;
+    max-width: 1600px;
+    width: 100%;
+    margin: 0 auto;
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    min-height: 0;
+  }
+
+  .top {
+    display: flex;
+    align-items: flex-start;
+    justify-content: space-between;
+    gap: 1rem;
+    margin-bottom: clamp(0.55rem, 1.4vh, 1rem);
+  }
+
+  .title {
+    font-family: var(--ui);
+    font-weight: 600;
+    font-size: clamp(2.15rem, 6.4vw, 4.35rem);
+    line-height: 0.88;
+    letter-spacing: 0.01em;
+    text-transform: uppercase;
+    font-stretch: condensed;
+  }
+  .title .progress { color: rgba(255, 255, 255, 0.42); font-weight: 600; }
+  .title .stats { color: #fff; font-weight: 600; }
+
+  .player {
+    font-family: var(--ui);
+    font-weight: 600;
+    font-size: clamp(0.78rem, 1.5vw, 1rem);
+    letter-spacing: 0.16em;
+    text-transform: uppercase;
+    color: rgba(255, 255, 255, 0.62);
+    padding-top: 0.35rem;
+    flex-shrink: 0;
+  }
+
+  .tabs {
+    display: flex;
+    align-items: center;
+    gap: 0.45rem;
+    flex-wrap: wrap;
+    margin-bottom: clamp(1.1rem, 3vh, 1.85rem);
+  }
+  .bumper {
+    font-family: var(--ui);
+    font-weight: 700;
+    font-size: 0.68rem;
+    letter-spacing: 0.06em;
+    min-width: 1.7rem;
+    height: 1.15rem;
+    padding: 0 0.32rem;
+    border-radius: 0.22rem;
+    background: rgba(255, 255, 255, 0.92);
+    color: var(--ink);
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .tab {
+    font-family: var(--ui);
+    font-weight: 600;
+    font-size: clamp(0.78rem, 1.35vw, 1.02rem);
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    border: 0;
+    cursor: pointer;
+    color: #fff;
+    background: var(--tab-idle);
+    padding: 0.38em 1.05em 0.32em;
+    min-width: 6.2em;
+    text-align: center;
+    border-radius: 2px;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .tab:hover { background: rgba(255, 255, 255, 0.26); }
+  .tab[aria-selected="true"] {
+    background: #fff;
+    color: var(--ink);
+  }
+  .tab:focus-visible, .cat:focus-visible, .back:focus-visible {
+    outline: 2px solid #fff;
+    outline-offset: 2px;
+  }
+
+  .body {
+    display: grid;
+    grid-template-columns: minmax(11.5rem, 26%) minmax(1.5rem, 1fr) minmax(16rem, 50%);
+    align-items: stretch;
+    flex: 1;
+    min-height: 0;
+  }
+
+  .cats {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+  }
+  .cat {
+    display: block;
+    width: 100%;
+    text-align: left;
+    font-family: var(--sans);
+    font-weight: 400;
+    font-size: clamp(0.92rem, 1.25vw, 1.08rem);
+    line-height: 1.2;
+    color: #fff;
+    background: transparent;
+    border: 0;
+    border-bottom: 1px solid var(--line);
+    padding: 0.62em 0.85em 0.62em 0.15em;
+    cursor: pointer;
+    appearance: none;
+    -webkit-appearance: none;
+  }
+  .cat:first-child { border-top: 1px solid var(--line); }
+  .cat:hover:not([aria-selected="true"]) { background: rgba(255, 255, 255, 0.06); }
+  .cat[aria-selected="true"] {
+    background: linear-gradient(90deg, #ffffff 0%, rgba(255,255,255,0.92) 42%, rgba(255,255,255,0.35) 72%, rgba(255,255,255,0) 100%);
+    color: var(--ink);
+    font-weight: 500;
+    border-bottom-color: transparent;
+  }
+
+  .panel {
+    min-width: 0;
+    min-height: 0;
+    height: 100%;
+    position: relative;
+    display: flex;
+    flex-direction: column;
+  }
+  .panel-scroll {
+    flex: 1;
+    min-height: 0;
+    overflow-y: scroll;
+    padding-right: 1.35rem;
+    padding-bottom: 0.35rem;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(255, 255, 255, 0.85) rgba(255, 255, 255, 0.2);
+  }
+  .panel-scroll::-webkit-scrollbar { width: 6px; }
+  .panel-scroll::-webkit-scrollbar-track { background: rgba(255, 255, 255, 0.2); }
+  .panel-scroll::-webkit-scrollbar-thumb { background: rgba(255, 255, 255, 0.88); border-radius: 3px; }
+
+  .section + .section { margin-top: 1.55rem; }
+  .section-title {
+    font-family: var(--ui);
+    font-weight: 700;
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    letter-spacing: 0.055em;
+    text-transform: uppercase;
+    color: #fff;
+    margin: 0 0 0.35rem;
+  }
+
+  .row {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1.1rem;
+    border-bottom: 1px solid var(--line);
+    padding: 0.42em 0 0.38em;
+    font-family: var(--ui);
+    font-weight: 500;
+    font-size: clamp(0.95rem, 1.55vw, 1.18rem);
+    letter-spacing: 0.045em;
+    text-transform: uppercase;
+    line-height: 1.2;
+  }
+  .row .label {
+    color: var(--text-dim);
+    min-width: 0;
+    flex: 1;
+  }
+  .row .value {
+    color: #fff;
+    font-variant-numeric: tabular-nums;
+    text-align: right;
+    flex-shrink: 0;
+    max-width: 52%;
+  }
+  .row .value .total { color: var(--text-faint); }
+  .row .value.is-empty { color: var(--text-faint); }
+
+  .gap {
+    display: flex;
+    justify-content: center;
+    color: rgba(255, 255, 255, 0.28);
+    letter-spacing: 0.45em;
+    font-size: 0.85rem;
+    padding: 0.55rem 0 0.2rem;
+    border: 0;
+  }
+
+  .empty {
+    font-family: var(--ui);
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--text-dim);
+    padding: 1.4rem 0 0.4rem;
+  }
+  .empty h2 {
+    font-size: clamp(1.15rem, 2vw, 1.55rem);
+    font-weight: 700;
+    color: #fff;
+    margin-bottom: 0.45rem;
+  }
+  .empty p {
+    font-size: 1.05rem;
+    font-weight: 500;
+    color: var(--text-dim);
+  }
+
+  .footer {
+    position: relative;
+    align-self: flex-end;
+    flex-shrink: 0;
+    display: flex;
+    align-items: center;
+    gap: 0.55rem;
+    z-index: 2;
+    pointer-events: none;
+    padding-top: 0.45rem;
+  }
+  .back-label {
+    font-family: var(--ui);
+    font-weight: 600;
+    font-size: clamp(0.85rem, 1.4vw, 1.05rem);
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: #fff;
+  }
+  .btn-b {
+    width: 1.45rem;
+    height: 1.45rem;
+    border-radius: 50%;
+    background: #fff;
+    color: var(--ink);
+    font-family: var(--ui);
+    font-weight: 700;
+    font-size: 0.85rem;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+    letter-spacing: 0;
+  }
+
+  @media (max-width: 800px) {
+    .screen { padding: 0.9rem 0.9rem 0.75rem; }
+    .body {
+      grid-template-columns: 1fr;
+      grid-template-rows: auto auto 1fr;
+      gap: 0.85rem;
+    }
+    .gutter { display: none; }
+    .cats {
+      display: flex;
+      gap: 0.4rem;
+      overflow-x: auto;
+      overflow-y: hidden;
+      -webkit-overflow-scrolling: touch;
+      padding: 0.15rem 0 0.4rem;
+      scrollbar-width: thin;
+      scrollbar-color: rgba(255,255,255,0.45) transparent;
+    }
+    .cats::-webkit-scrollbar { height: 3px; }
+    .cats::-webkit-scrollbar-thumb { background: rgba(255,255,255,0.4); border-radius: 2px; }
+    .cat {
+      flex: 0 0 auto;
+      width: auto;
+      white-space: nowrap;
+      border: 0;
+      border-radius: 2px;
+      background: var(--tab-idle);
+      padding: 0.48em 0.8em;
+      font-size: 0.92rem;
+    }
+    .cat:first-child { border-top: 0; }
+    .cat[aria-selected="true"] {
+      background: #fff;
+      color: var(--ink);
+    }
+    .panel-scroll {
+      padding-right: 0.7rem;
+      padding-bottom: 0.2rem;
+    }
+    .row {
+      font-size: 0.98rem;
+      gap: 0.7rem;
+    }
+    .row .label { white-space: normal; }
+    .row .value { max-width: 58%; }
+    .seaplane { width: 120%; left: -18%; opacity: 0.14; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    * { transition: none !important; }
+  }
+</style>
+</head>
+<body>
+  <div class="screen">
+    <svg class="seaplane" viewBox="0 0 800 420" aria-hidden="true" focusable="false">
+      <g fill="#241028">
+        <ellipse cx="300" cy="300" rx="210" ry="28" opacity="0.55"/>
+        <ellipse cx="520" cy="312" rx="150" ry="22" opacity="0.4"/>
+        <path d="M70 250c40-8 90-18 150-14 70 4 120 8 200 4 40-2 90-14 130-8 22 4 48 18 48 18l-10 36c-40 6-90-4-140-2-80 4-150 10-230 8-70-2-120-10-148-18z"/>
+        <path d="M210 236c8-42 28-118 42-150 6-14 18-20 34-16 22 6 120 70 168 104 8 6 6 12-4 14-70 10-150 16-220 18l-20 30z"/>
+        <path d="M430 228l210-20c18-2 28 8 24 22l-18 36-196 8z"/>
+        <path d="M618 214l70-36c8-4 16 0 18 8l6 28-78 18z"/>
+        <path d="M248 128c-10-6-18-28-8-40 8-8 22-4 36 14 8 10 8 22-4 28l-24-2z"/>
+        <rect x="268" y="86" width="10" height="58" rx="2" transform="rotate(-12 273 115)"/>
+        <circle cx="272" cy="84" r="16"/>
+        <path d="M120 262c-40 6-62 28-58 48 6 8 24 6 48-8l18-28z"/>
+        <ellipse cx="200" cy="318" rx="86" ry="16"/>
+        <ellipse cx="455" cy="328" rx="92" ry="16"/>
+        <path d="M548 300l86 10 8 16-96 4z"/>
+      </g>
+    </svg>
+
+    <div class="ui">
+      <header class="top">
+        <h1 class="title"><span class="progress">Progress / </span><span class="stats">Stats</span></h1>
+        <div class="player">Danny</div>
+      </header>
+
+      <nav class="tabs" aria-label="Stats tabs">
+        <span class="bumper" aria-hidden="true">LB</span>
+        <div id="tab-buttons"></div>
+        <span class="bumper" aria-hidden="true">RB</span>
+      </nav>
+
+      <div class="body">
+        <ul class="cats" id="cat-list" role="tablist" aria-label="Stat categories"></ul>
+        <div class="gutter" aria-hidden="true"></div>
+        <section class="panel" aria-live="polite">
+          <div class="panel-scroll" id="panel"></div>
+        </section>
+      </div>
+    </div>
+
+    <div class="footer">
+      <span class="back-label">Back</span>
+      <span class="btn-b" aria-hidden="true">B</span>
+    </div>
+  </div>
+
+<script>
+/* ============================================================
+   Danny — GTA VI Stats
+   Data transcribed from in-game Progress / Stats screenshots.
+   Do not invent values. Empty categories show a placeholder.
+   ============================================================ */
+
+const STATS = {
+  general: {
+    label: "GENERAL",
+    categories: [
+      {
+        id: "completion",
+        label: "100% Completion",
+        sections: [
+          {
+            title: "TOTAL PROGRESS",
+            rows: [
+              { label: "100% COMPLETION", value: "69.6 %" }
+            ]
+          },
+          {
+            title: "STORY & TASKS",
+            rows: [
+              { label: "STORY COMPLETION", value: "100.0 %" },
+              { label: "OPTIONAL TASKS COMPLETED", value: "85 / 100" },
+              { label: "GANG OPERATIONS CLEARED", value: "9 / 39" },
+              { label: "BANK JOBS FULLY COMPLETED", value: "8 / 22" },
+              { label: "PAYDAY LOAN JOBS FULLY COMPLETED", value: "2 / 7" },
+              { label: "SMASH 'N' GRABS FULLY COMPLETED", value: "10 / 34" },
+              { label: "STICK UPS FULLY COMPLETED", value: "7 / 50" },
+              { label: "NARCOTICS FENCED", value: "$38,640 / $100,000" },
+              { label: "JEWELRY FENCED", value: "$100,000 / $100,000" },
+              { label: "MARKED BILLS FENCED", value: "$250,000 / $250,000" },
+              { label: "VAULTS HIT", value: "7 / 8" },
+              { label: "VEHICLES FENCED", value: "$169,955 / $200,000" }
+            ]
+          },
+          {
+            title: "EXPLORATION & ACTIVITIES",
+            rows: [
+              { label: "KENTON SETS COMPLETED", value: "0 / 5" },
+              { label: "COLLECTIBLE CARD SETS FOUND", value: "0 / 15" },
+              { label: "WAINK LOCATIONS SCANNED", value: "7 / 100" },
+              { label: "UNDERWATER DISCOVERIES FOUND", value: "1 / 33" },
+              { label: "MAGAZINES, BOOKS & COMICS FOUND", value: "8 / 30" },
+              { label: "MEDITATION SPOTS COMPLETED", value: "0 / 15" },
+              { label: "COCAINE FLAMINGOS DESTROYED", value: "0 / 100" },
+              { label: "UNIQUE PLAYLISTS COMPLETED", value: "0 / 2" },
+              { label: "DISCOVERED STYLES", value: "3 / 70" },
+              { label: "UNIQUE RACES WON", value: "0 / 30" },
+              { label: "RACE CHALLENGE GOLD MEDALS", value: "0 / 10" },
+              { label: "SHOOTING RANGE GOLD MEDALS", value: "0 / 42" },
+              { label: "VIDEO GAMES PLAYED", value: "2 / 4" },
+              { label: "POOL OPPONENTS DEFEATED", value: "0 / 5" },
+              { label: "MINI GOLF LOCATIONS PLAYED", value: "1 / 2" },
+              { label: "BASKETBALL HOOPS", value: "1 / 90" },
+              { label: "DRONE TIME TRIALS COMPLETED", value: "0 / 42" },
+              { label: "STUNTS COMPLETED", value: "6 / 300" },
+              { label: "CHALLENGES COMPLETED", value: "13 / 70" },
+              { label: "BRET'S TARGET DECKS", value: "0 / 15" }
+            ]
+          },
+          {
+            title: "DISCOVERY",
+            rows: [
+              { label: "BASE MODEL VEHICLES", value: "162 / 200" },
+              { label: "STANDARD ISSUE WEAPONS", value: "47 / 50" },
+              { label: "ANIMALS", value: "11 / 100" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "partners",
+        label: "Jason & Lucia",
+        sections: [
+          {
+            title: "PARTNER PROGRESS",
+            rows: [
+              { label: "STORY COMPLETION", value: "100.0 %" },
+              { label: "TIME PLAYED", value: "59:52:03" },
+              { label: "TIME PLAYED AS JASON", value: "42:59:27" },
+              { label: "TIME PLAYED AS LUCIA", value: "16:52:35" },
+              { label: "TIME PLAYED TOGETHER", value: "15:25:12" },
+              { label: "TIME HOLDING HANDS", value: "00:06:35" },
+              { label: "ROBBERIES TOGETHER", value: "50" },
+              { label: "GANG OPERATIONS HIT TOGETHER", value: "16" },
+              { label: "GARAGES OWNED", value: "5" },
+              { label: "STANDOUT VEHICLES FOUND", value: "16 / 280" },
+              { label: "UNIQUE WEAPON VARIANTS FOUND", value: "12 / 130" },
+              { label: "GYM MEMBERSHIPS PURCHASED", value: "1 / 8" },
+              { label: "SHOPS DISCOVERED", value: "674" },
+              { label: "MOD SHOPS FOUND", value: "14" }
+            ]
+          },
+          {
+            title: "WELLBEING",
+            rows: [
+              { label: "HEALTH BUFFS", value: "143" },
+              { label: "HEALTH OVERPOWERS", value: "36" },
+              { label: "STAMINA BUFFS", value: "244" },
+              { label: "STAMINA OVERPOWERS", value: "36" },
+              { label: "FOCUS BUFFS", value: "159" },
+              { label: "FOCUS OVERPOWERS", value: "37" },
+              { label: "MEDITATIONS", value: "0" },
+              { label: "GYM EXERCISES COMPLETED", value: "30" }
+            ]
+          },
+          {
+            title: "VEHICLES",
+            rows: [
+              { label: "TOTAL VEHICLES REGISTERED", value: "10" },
+              { label: "VEHICLES RESPRAYED AT PAY 'N' SPRAYS", value: "4" },
+              { label: "DESTROYED VEHICLES REPAIRED", value: "1" },
+              { label: "VEHICLES REFUELED", value: "2" },
+              { label: "VEHICLES RECHARGED", value: "0" },
+              { label: "TAXIS TAKEN", value: "1" },
+              { label: "RYDEME TRIPS", value: "111" },
+              { label: "PUBLIC TRANSPORT TAKEN", value: "0" },
+              { label: "VEHICLES RENTED", value: "6" }
+            ]
+          },
+          {
+            title: "DISTANCE TRAVELED",
+            rows: [
+              { label: "BY WALKING", value: "25.07 MI" },
+              { label: "BY RUNNING", value: "58.48 MI" },
+              { label: "BY SWIMMING", value: "1.29 MI" },
+              { label: "UNDERWATER", value: "4055 FT" },
+              { label: "BY PARACHUTE", value: "659 FT" },
+              { label: "BY LAND VEHICLE", value: "422.23 MI" },
+              { label: "BY WATERCRAFT", value: "27.11 MI" },
+              { label: "BY AIRCRAFT", value: "29.16 MI" }
+            ]
+          },
+          {
+            title: "DRUGS, FOOD & AMMO",
+            rows: [
+              { label: "ZOMBIX TAKEN", value: "110" },
+              { label: "ADRENALINE TAKEN", value: "38" },
+              { label: "ARMOR EQUIPPED", value: "29" },
+              { label: "FOOD EATEN", value: "14" },
+              { label: "DRINKS CONSUMED", value: "12" },
+              { label: "ALCOHOLIC DRINKS CONSUMED", value: "5" },
+              { label: "CIGARETTES SMOKED", value: "3" },
+              { label: "CIGARS SMOKED", value: "3" },
+              { label: "WEED SMOKED", value: "4" },
+              { label: "VAPES USED", value: "0" },
+              { label: "SHOTS FIRED", value: "9791" },
+              { label: "EXPLOSIVES THROWN", value: "10" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "earnings",
+        label: "Earnings",
+        sections: [
+          {
+            title: "MONEY MADE",
+            rows: [
+              { label: "TOTAL EARNED", value: "$2,895,303" },
+              { label: "TASK REWARDS", value: "$461,425" },
+              { label: "NARCOTICS FENCED", value: "$38,640" },
+              { label: "JEWELRY FENCED", value: "$256,150" },
+              { label: "MARKED BILLS FENCED", value: "$1,121,940" },
+              { label: "TOTAL ROBBERY TAKE", value: "$73,568" },
+              { label: "VEHICLES FENCED", value: "$169,955" },
+              { label: "COLLECTIBLES SOLD", value: "$1,000" },
+              { label: "ANIMALS SOLD TO BRET", value: "$0" },
+              { label: "FOUND IN WORLD", value: "$62,712" },
+              { label: "MADE FROM MUGGINGS", value: "$238" },
+              { label: "MADE FROM LOOTING", value: "$2,596" },
+              { label: "BUCKME FAMILY SAVINGS ACCOUNT INTEREST", value: "$340,000" },
+              { label: "CASH REGISTERS ROBBED", value: "56" },
+              { label: "LOCKBOXES ROBBED", value: "4" },
+              { label: "SAFES ROBBED", value: "36" },
+              { label: "VAULTS ROBBED", value: "15" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "spending",
+        label: "Spending",
+        sections: [
+          {
+            title: "FINANCES",
+            rows: [
+              { label: "TOTAL SPENT", value: "$271,988" },
+              { label: "BUCKME FAMILY SAVINGS ACCOUNT DEPOSITS", value: "$1,659,750" }
+            ]
+          },
+          {
+            title: "WEAPONS",
+            rows: [
+              { label: "TOTAL SPENT ON WEAPONS & EQUIPMENT", value: "$18,429" },
+              { label: "WEAPONS", value: "$3,870" },
+              { label: "WEAPON MODS", value: "$9,931" },
+              { label: "SPENT ON AMMO", value: "$1,528" },
+              { label: "SPENT ON MELEE WEAPONS", value: "$0" },
+              { label: "SPENT ON EXPLOSIVES", value: "$1,850" },
+              { label: "SPENT ON BODY ARMOR", value: "$1,250" },
+              { label: "SPENT ON PARACHUTES", value: "$0" }
+            ]
+          },
+          {
+            title: "VEHICLES",
+            rows: [
+              { label: "TOTAL SPENT ON VEHICLES", value: "$36,593" },
+              { label: "SPENT ON VEHICLE MODS", value: "$29,495" },
+              { label: "VEHICLE REPAIR AND MAINTENANCE COSTS", value: "$685" },
+              { label: "VEHICLE RECOVERY COSTS", value: "$4,723" },
+              { label: "VEHICLE REGISTRATION COSTS", value: "$1,600" },
+              { label: "GAS & RECHARGES", value: "$90" },
+              { label: "SPENT ON GARAGES", value: "$0" }
+            ]
+          },
+          {
+            title: "COSMETICS",
+            rows: [
+              { label: "TOTAL SPENT ON COSMETICS", value: "$27,582" },
+              { label: "SPENT ON CLOTHING", value: "$27,380" },
+              { label: "SPENT ON HAIR & FACIAL HAIR", value: "$202" },
+              { label: "SPENT ON MAKEUP", value: "$0" },
+              { label: "SPENT ON NAIL SERVICES", value: "$0" },
+              { label: "SPENT ON PIERCINGS", value: "$0" },
+              { label: "SPENT ON GRILLZ", value: "$0" },
+              { label: "SPENT ON TATTOOS", value: "$0" }
+            ]
+          },
+          {
+            title: "SERVICES",
+            rows: [
+              { label: "TOTAL SPENT ON SERVICES", value: "$27,637" },
+              { label: "SPENT ON ACTIVITIES", value: "$2,780" },
+              { label: "TIPS PAID", value: "$0" },
+              { label: "BAR & WAITSTAFF TIPS", value: "$0" },
+              { label: "HOTEL STAFF TIPS", value: "$0" },
+              { label: "TAXI RIDES PAID FOR", value: "$79" },
+              { label: "RYDEME TRIPS PAID FOR", value: "$24,603" },
+              { label: "PUBLIC TRANSPORT PAID FOR", value: "$0" },
+              { label: "ROAD TOLLS PAID", value: "$15" },
+              { label: "SPENT ON ATTRACTION TICKETS", value: "$120" }
+            ]
+          },
+          {
+            title: "RETAIL",
+            rows: [
+              { label: "TOTAL SPENT ON RETAIL", value: "$161,747" },
+              { label: "SPENT ON ZOMBIX", value: "$750" },
+              { label: "SPENT ON FOOD", value: "$28" },
+              { label: "SPENT ON SNACKS", value: "$14" },
+              { label: "SPENT ON FAST FOOD", value: "$37" },
+              { label: "SPENT ON DRINKS", value: "$12" },
+              { label: "SPENT ON ALCOHOL", value: "$46" },
+              { label: "ROOM SERVICE PAID FOR", value: "$0" },
+              { label: "MISC SPENDING", value: "$160,860" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wanted",
+        label: "Wanted & Heat",
+        sections: [
+          {
+            title: "WANTED",
+            rows: [
+              { label: "CRIMES REPORTED", value: "849" },
+              { label: "TIMES WANTED", value: "165" },
+              { label: "TOTAL WANTED STARS GAINED", value: "465" },
+              { label: "1-STAR WANTED LEVELS EVADED", value: "19" },
+              { label: "2-STAR WANTED LEVELS EVADED", value: "55" },
+              { label: "3-STAR WANTED LEVELS EVADED", value: "43" },
+              { label: "4-STAR WANTED LEVELS EVADED", value: "27" },
+              { label: "5-STAR WANTED LEVELS EVADED", value: "6" },
+              { label: "LONGEST WANTED DURATION", value: "00:17:34" },
+              { label: "TIME SPENT WITH A 6-STAR WANTED LEVEL", value: "00:00:00" },
+              { label: "LONGEST TIME WITH 6-STAR WANTED LEVEL", value: "00:00:00" },
+              { label: "WANTED STARS LOST", value: "386" },
+              { label: "ESCAPED FROM COPS", value: "73" },
+              { label: "K9 UNITS EVADED", value: "14" },
+              { label: "WANTED EVADED IN LAND VEHICLE", value: "51" },
+              { label: "WANTED EVADED IN WATERCRAFT", value: "3" },
+              { label: "WANTED EVADED IN AIRCRAFT", value: "2" },
+              { label: "WANTED EVADED ON FOOT", value: "88" },
+              { label: "PARTNER USED AS DECOY", value: "7" }
+            ]
+          },
+          {
+            title: "FAILURES",
+            rows: [
+              { label: "TOTAL ARRESTS", value: "1" },
+              { label: "DEATHS WHILE WANTED", value: "14" },
+              { label: "1-STAR WANTED LEVEL FAILURES", value: "0" },
+              { label: "2-STAR WANTED LEVEL FAILURES", value: "2" },
+              { label: "3-STAR WANTED LEVEL FAILURES", value: "5" },
+              { label: "4-STAR WANTED LEVEL FAILURES", value: "10" },
+              { label: "5-STAR WANTED LEVEL FAILURES", value: "4" },
+              { label: "6-STAR WANTED LEVEL FAILURES", value: "0" }
+            ]
+          },
+          {
+            title: "HEAT",
+            rows: [
+              { label: "HEAT AREAS CLEARED", value: "29" },
+              { label: "TIME SPENT IN HEAT AREAS", value: "05:45:55" },
+              { label: "UNKNOWN SUSPECT STATUS REGAINED", value: "233" },
+              { label: "APPEARANCE RECOGNITION CLEARED", value: "85" },
+              { label: "CLOTHING RECOGNITION CLEARED", value: "43" },
+              { label: "VEHICLE RECOGNITION CLEARED", value: "2" },
+              { label: "PARTNER RECOGNITION CLEARED", value: "71" },
+              { label: "CLEAN ROBBERIES COMMITTED", value: "5" },
+              { label: "CCTV FOOTAGE DESTROYED", value: "12" },
+              { label: "MASKS EQUIPPED", value: "90" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "theft",
+        label: "Vehicle Theft & Combat",
+        sections: [
+          {
+            title: "VEHICLE THEFT",
+            rows: [
+              { label: "CARS STOLEN", value: "114" },
+              { label: "MOTORCYCLES STOLEN", value: "22" },
+              { label: "BICYCLES STOLEN", value: "2" },
+              { label: "ATVS STOLEN", value: "4" },
+              { label: "WATERCRAFT STOLEN", value: "12" },
+              { label: "HELICOPTERS STOLEN", value: "7" },
+              { label: "PLANES STOLEN", value: "2" },
+              { label: "COP VEHICLES STOLEN", value: "11" },
+              { label: "CARS JACKED", value: "18" },
+              { label: "VEHICLES STOLEN BY BREAKING IN", value: "12" },
+              { label: "VEHICLES STOLEN WITH SLIM JIM", value: "20" },
+              { label: "KEYS CLONED", value: "12" },
+              { label: "VEHICLES HOTWIRED", value: "44" }
+            ]
+          },
+          {
+            title: "COMBAT",
+            rows: [
+              { label: "CIVILIANS KILLED", value: "101" },
+              { label: "CIVILIANS INCAPACITATED", value: "141" },
+              { label: "ENEMIES KILLED", value: "524" },
+              { label: "ENEMIES INCAPACITATED", value: "491" },
+              { label: "COPS KILLED", value: "156" },
+              { label: "COPS INCAPACITATED", value: "93" },
+              { label: "NOOSE AGENTS KILLED", value: "135" },
+              { label: "NOOSE AGENTS INCAPACITATED", value: "121" },
+              { label: "MILITARY KILLED", value: "54" },
+              { label: "MILITARY INCAPACITATED", value: "72" },
+              { label: "WEAPON KILLS", value: "940" },
+              { label: "WEAPON INCAPACITATIONS", value: "814" },
+              { label: "STEALTH TAKEDOWNS", value: "89" },
+              { label: "HIT & RUN KILLS", value: "26" },
+              { label: "DRIVE-BY KILLS", value: "59" },
+              { label: "WEAPONIZED VEHICLE KILLS", value: "46" },
+              { label: "VEHICLES INCAPACITATED", value: "94" },
+              { label: "LAND VEHICLES DESTROYED", value: "24" },
+              { label: "WATERCRAFT DESTROYED", value: "13" },
+              { label: "AIRCRAFT DESTROYED", value: "20" },
+              { label: "ANIMALS KILLED", value: "65" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "deaths",
+        label: "Deaths & Losses",
+        sections: [
+          {
+            title: "BUSTED & WASTED",
+            rows: [
+              { label: "TOTAL ARRESTS", value: "1" },
+              { label: "TOTAL DEATHS", value: "32" },
+              { label: "DEATHS BY COMBAT", value: "26" },
+              { label: "DEATHS BY EXPLOSION", value: "3" },
+              { label: "DEATHS BY FALLING", value: "2" },
+              { label: "DEATHS BY FIRE", value: "0" },
+              { label: "DEATHS BY TRAFFIC", value: "4" },
+              { label: "DEATHS BY DROWNING", value: "0" },
+              { label: "LONGEST FALL SURVIVED", value: "71 FT" },
+              { label: "SHOCKED BY COPS", value: "2" }
+            ]
+          },
+          {
+            title: "LOSSES",
+            rows: [
+              { label: "TOTAL POCKET CASH LOST", value: "$40,916" },
+              { label: "TOTAL BUCKME FUNDS LOST", value: "$9,290" },
+              { label: "LOST ON ARREST", value: "$0" },
+              { label: "LOST ON DEATH", value: "$50,206" },
+              { label: "STASH BAGS IMPOUNDED", value: "4" },
+              { label: "IMPOUNDED STASH BAGS LOST", value: "0" },
+              { label: "IMPOUNDED STASH BAG VALUE LOST", value: "$0" },
+              { label: "IMPOUNDED STASH BAGS RECOVERED", value: "2" },
+              { label: "IMPOUNDED STASH BAG VALUE RECOVERED", value: "$18,540" },
+              { label: "VEHICLES IMPOUNDED", value: "9" },
+              { label: "OWNED VEHICLES DESTROYED", value: "0" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "favorites",
+        label: "Favorites",
+        sections: [
+          {
+            title: "FAVORITES",
+            rows: [
+              { label: "RADIO STATION", value: "DIRTY SOUTH CLASSICS" },
+              { label: "WEAPON", value: "GIRARDI ES9" },
+              { label: "OVERALL VEHICLE", value: "PFISTER GROWLER" },
+              { label: "LAND VEHICLE", value: "PFISTER GROWLER" },
+              { label: "WATERCRAFT", value: "HULLS SEA ENCHANTRESS" },
+              { label: "AIRCRAFT", value: "MAMMOTH DODO" },
+              { label: "EXERCISE", value: "DEADLIFT" },
+              { label: "FOOD", value: "APPLE" },
+              { label: "DRINK", value: "PROTEIN SHAKE" },
+              { label: "ALCOHOLIC DRINK", value: "PINDAYHO BEER" }
+            ]
+          },
+          {
+            title: "MOST VISITED LOCATIONS",
+            rows: [
+              { label: "AMMU-NATION", value: "CHUCK'S TACKLE & SHOT" },
+              { label: "MOD SHOP", value: "RIDEOUT CUSTOMS" },
+              { label: "CLOTHING STORE", value: "ISLAND DREAMS BOAT CHARTERS" },
+              { label: "HAIRSTYLIST", value: "BARNACLE BEAUTIES" },
+              { label: "TATTOO PARLOR", value: "" },
+              { label: "FAST FOOD, CAFES & TAKEOUT", value: "AJAX GYM DELI/CAFE" },
+              { label: "BAR", value: "JACK OF HEARTS BAR" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  jason: {
+    label: "JASON",
+    categories: [
+      {
+        id: "time-money",
+        label: "Time & Money",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "TIME PLAYED", value: "42:59:27" },
+              { label: "MONEY EARNED", value: "$2,292,513" },
+              { label: "BUCKME EARNED", value: "$1,915,685" },
+              { label: "INVESTMENTS MADE", value: "$1,458,450" },
+              { label: "MONEY SPENT", value: "$254,816" },
+              { label: "VEHICLES FENCED", value: "$110,630" },
+              { label: "NARCOTICS FENCED", value: "$38,640" },
+              { label: "JEWELRY FENCED", value: "$250,180" },
+              { label: "MARKED BILLS FENCED", value: "$1,077,660" },
+              { label: "STASH BAG VALUE LOST", value: "$0" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wellbeing",
+        label: "Wellbeing",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "ZOMBIX TAKEN", value: "93" },
+              { label: "STATS BUFFED", value: "346" },
+              { label: "STATS OVERPOWERED", value: "103" },
+              { label: "TIMES WEIGHT GAINED", value: "0" },
+              { label: "TIMES WEIGHT LOST", value: "0" },
+              { label: "MOST COMMON HEALTH STATE", value: "HEALTHY" },
+              { label: "STRENGTH LEVELED UP", value: "1" },
+              { label: "CARDIO LEVELED UP", value: "3" },
+              { label: "FOCUS LEVELED UP", value: "2" },
+              { label: "GYM EXERCISES COMPLETED", value: "23" },
+              { label: "SOLO MEDITATIONS", value: "0" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "crime",
+        label: "Crime",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "CRIMES REPORTED", value: "696" },
+              { label: "VEHICLES STOLEN", value: "118" },
+              { label: "ROBBERIES COMMITTED", value: "53" },
+              { label: "CLEAN ROBBERIES", value: "5" },
+              { label: "CIVILIANS KILLED", value: "84" },
+              { label: "CIVILIANS INCAPACITATED", value: "117" },
+              { label: "LAW ENFORCEMENT KILLED", value: "173" },
+              { label: "LAW ENFORCEMENT INCAPACITATED", value: "166" },
+              { label: "ANIMALS KILLED", value: "44" },
+              { label: "TIME IN COMBAT", value: "05:25:10" },
+              { label: "TOTAL ACCURACY", value: "39 %" },
+              { label: "STEALTH TAKEDOWNS", value: "64" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wanted",
+        label: "Wanted",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "TIMES WANTED", value: "122" },
+              { label: "TOTAL WANTED STARS", value: "342" },
+              { label: "1-STAR WANTED LEVELS EVADED", value: "10" },
+              { label: "2-STAR WANTED LEVELS EVADED", value: "43" },
+              { label: "3-STAR WANTED LEVELS EVADED", value: "37" },
+              { label: "4-STAR WANTED LEVELS EVADED", value: "21" },
+              { label: "5-STAR WANTED LEVELS EVADED", value: "3" },
+              { label: "LONGEST WANTED DURATION", value: "00:17:34" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "favorites",
+        label: "Favorites",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "WEAPON", value: "GIRARDI ES9" },
+              { label: "OVERALL VEHICLE", value: "'70 VAPID GANADO" },
+              { label: "LAND VEHICLE", value: "'70 VAPID GANADO" },
+              { label: "WATERCRAFT", value: "HULLS SEA ENCHANTRESS" },
+              { label: "AIRCRAFT", value: "MAMMOTH DODO" },
+              { label: "EXERCISE", value: "DEADLIFT" },
+              { label: "FOOD", value: "APPLE" },
+              { label: "DRINK", value: "PROTEIN SHAKE" },
+              { label: "ALCOHOLIC DRINK", value: "PINDAYHO BEER" }
+            ]
+          }
+        ]
+      }
+    ]
+  },
+  lucia: {
+    label: "LUCIA",
+    categories: [
+      {
+        id: "time-money",
+        label: "Time & Money",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "TIME PLAYED", value: "16:52:35" },
+              { label: "MONEY EARNED", value: "$602,790" },
+              { label: "BUCKME EARNED", value: "$660,087" },
+              { label: "INVESTMENTS MADE", value: "$201,300" },
+              { label: "MONEY SPENT", value: "$17,172" },
+              { label: "VEHICLES FENCED", value: "$59,325" },
+              { label: "NARCOTICS FENCED", value: "$0" },
+              { label: "JEWELRY FENCED", value: "$5,970" },
+              { label: "MARKED BILLS FENCED", value: "$44,280" },
+              { label: "STASH BAG VALUE LOST", value: "$0" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wellbeing",
+        label: "Wellbeing",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "ZOMBIX TAKEN", value: "17" },
+              { label: "STATS BUFFED", value: "200" },
+              { label: "STATS OVERPOWERED", value: "6" },
+              { label: "TIMES WEIGHT GAINED", value: "0" },
+              { label: "TIMES WEIGHT LOST", value: "0" },
+              { label: "MOST COMMON HEALTH STATE", value: "HEALTHY" },
+              { label: "STRENGTH LEVELED UP", value: "1" },
+              { label: "CARDIO LEVELED UP", value: "2" },
+              { label: "FOCUS LEVELED UP", value: "0" },
+              { label: "GYM EXERCISES COMPLETED", value: "7" },
+              { label: "SOLO MEDITATIONS", value: "0" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "crime",
+        label: "Crime",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "CRIMES REPORTED", value: "153" },
+              { label: "VEHICLES STOLEN", value: "51" },
+              { label: "ROBBERIES COMMITTED", value: "7" },
+              { label: "CLEAN ROBBERIES", value: "0" },
+              { label: "CIVILIANS KILLED", value: "17" },
+              { label: "CIVILIANS INCAPACITATED", value: "24" },
+              { label: "LAW ENFORCEMENT KILLED", value: "172" },
+              { label: "LAW ENFORCEMENT INCAPACITATED", value: "120" },
+              { label: "ANIMALS KILLED", value: "21" },
+              { label: "TIME IN COMBAT", value: "01:44:38" },
+              { label: "TOTAL ACCURACY", value: "22 %" },
+              { label: "STEALTH TAKEDOWNS", value: "25" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "wanted",
+        label: "Wanted",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "TIMES WANTED", value: "43" },
+              { label: "TOTAL WANTED STARS", value: "123" },
+              { label: "1-STAR WANTED LEVELS EVADED", value: "9" },
+              { label: "2-STAR WANTED LEVELS EVADED", value: "12" },
+              { label: "3-STAR WANTED LEVELS EVADED", value: "6" },
+              { label: "4-STAR WANTED LEVELS EVADED", value: "6" },
+              { label: "5-STAR WANTED LEVELS EVADED", value: "3" },
+              { label: "LONGEST WANTED DURATION", value: "00:09:48" }
+            ]
+          }
+        ]
+      },
+      {
+        id: "favorites",
+        label: "Favorites",
+        sections: [
+          {
+            title: null,
+            rows: [
+              { label: "WEAPON", value: "KLOSE K17" },
+              { label: "OVERALL VEHICLE", value: "PFISTER GROWLER" },
+              { label: "LAND VEHICLE", value: "PFISTER GROWLER" },
+              { label: "WATERCRAFT", value: "CLARION" },
+              { label: "AIRCRAFT", value: "NAGASAKI SEA SPARROW" },
+              { label: "EXERCISE", value: "EZ BAR CURL" },
+              { label: "FOOD", value: "FLAMING O'S CHILI CHIPS" },
+              { label: "DRINK", value: "MILKSHAKE" },
+              { label: "ALCOHOLIC DRINK", value: "" }
+            ]
+          }
+        ]
+      }
+    ]
+  }
+};
+
+const TAB_ORDER = ["general", "jason", "lucia"];
+let currentTab = "general";
+let currentCat = "completion";
+
+function parseHash() {
+  const raw = (location.hash || "").replace(/^#\/?/, "");
+  if (!raw) return;
+  const [tab, cat] = raw.split("/");
+  if (STATS[tab]) {
+    currentTab = tab;
+    const cats = STATS[tab].categories;
+    currentCat = (cat && cats.some((c) => c.id === cat)) ? cat : (cats[0] && cats[0].id);
+  }
+}
+
+function setHash() {
+  const next = `#${currentTab}/${currentCat}`;
+  if (location.hash !== next) history.replaceState(null, "", next);
+}
+
+function formatValue(raw) {
+  if (raw == null || raw === "") {
+    return '<span class="value is-empty">—</span>';
+  }
+  const str = String(raw);
+  const idx = str.lastIndexOf(" / ");
+  if (idx !== -1) {
+    const left = escapeHtml(str.slice(0, idx));
+    const right = escapeHtml(str.slice(idx));
+    return `<span class="value">${left}<span class="total">${right}</span></span>`;
+  }
+  return `<span class="value">${escapeHtml(str)}</span>`;
+}
+
+function escapeHtml(s) {
+  return String(s)
+    .replace(/&/g, "&")
+    .replace(/</g, "<")
+    .replace(/>/g, ">")
+    .replace(/"/g, """);
+}
+
+function renderTabs() {
+  const host = document.getElementById("tab-buttons");
+  host.style.display = "contents";
+  host.innerHTML = TAB_ORDER.map((id) => {
+    const selected = id === currentTab;
+    return `<button type="button" class="tab" role="tab" data-tab="${id}" aria-selected="${selected}">${escapeHtml(STATS[id].label)}</button>`;
+  }).join("");
+  host.querySelectorAll(".tab").forEach((btn) => {
+    btn.addEventListener("click", () => selectTab(btn.dataset.tab));
+  });
+}
+
+function renderCats() {
+  const list = document.getElementById("cat-list");
+  const cats = STATS[currentTab].categories;
+  list.innerHTML = cats.map((cat) => {
+    const selected = cat.id === currentCat;
+    return `<li><button type="button" class="cat" role="tab" data-cat="${cat.id}" aria-selected="${selected}">${escapeHtml(cat.label)}</button></li>`;
+  }).join("");
+  list.querySelectorAll(".cat").forEach((btn) => {
+    btn.addEventListener("click", () => selectCat(btn.dataset.cat));
+  });
+}
+
+function renderPanel() {
+  const panel = document.getElementById("panel");
+  const cat = STATS[currentTab].categories.find((c) => c.id === currentCat);
+  const sections = (cat && cat.sections) || [];
+  const hasRows = sections.some((s) => (s.rows || []).length);
+
+  if (!hasRows) {
+    panel.innerHTML = `<div class="empty"><h2>No stats yet</h2><p>This category will fill in once the in-game numbers are added.</p></div>`;
+    return;
+  }
+
+  panel.innerHTML = sections.map((section) => {
+    const title = section.title
+      ? `<h2 class="section-title">${escapeHtml(section.title)}</h2>`
+      : "";
+    const rows = (section.rows || []).map((row) => {
+      if (row.gap) return `<div class="gap" aria-hidden="true">···</div>`;
+      return `<div class="row"><span class="label">${escapeHtml(row.label)}</span>${formatValue(row.value)}</div>`;
+    }).join("");
+    return `<div class="section">${title}${rows}</div>`;
+  }).join("");
+  panel.scrollTop = 0;
+}
+
+function render() {
+  renderTabs();
+  renderCats();
+  renderPanel();
+  setHash();
+}
+
+function selectTab(id) {
+  if (!STATS[id]) return;
+  currentTab = id;
+  const cats = STATS[id].categories;
+  currentCat = cats[0] ? cats[0].id : null;
+  render();
+}
+
+function selectCat(id) {
+  currentCat = id;
+  render();
+}
+
+function shiftTab(dir) {
+  const i = TAB_ORDER.indexOf(currentTab);
+  const next = TAB_ORDER[(i + dir + TAB_ORDER.length) % TAB_ORDER.length];
+  selectTab(next);
+}
+
+function shiftCat(dir) {
+  const cats = STATS[currentTab].categories;
+  const i = cats.findIndex((c) => c.id === currentCat);
+  const next = cats[(i + dir + cats.length) % cats.length];
+  if (next) selectCat(next.id);
+}
+
+document.addEventListener("keydown", (e) => {
+  if (e.key === "ArrowRight" || e.key === "e" || e.key === "E") {
+    e.preventDefault();
+    shiftTab(1);
+  } else if (e.key === "ArrowLeft" || e.key === "q" || e.key === "Q") {
+    e.preventDefault();
+    shiftTab(-1);
+  } else if (e.key === "ArrowDown") {
+    e.preventDefault();
+    shiftCat(1);
+  } else if (e.key === "ArrowUp") {
+    e.preventDefault();
+    shiftCat(-1);
+  }
+});
+
+window.addEventListener("hashchange", () => {
+  parseHash();
+  render();
+});
+
+parseHash();
+if (!currentCat && STATS[currentTab].categories[0]) {
+  currentCat = STATS[currentTab].categories[0].id;
+}
+render();
+</script>
+</body>
+</html>
