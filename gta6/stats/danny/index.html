@@ -115,22 +115,6 @@
     flex-wrap: wrap;
     margin-bottom: clamp(1.1rem, 3vh, 1.85rem);
   }
-  .bumper {
-    font-family: var(--ui);
-    font-weight: 700;
-    font-size: 0.68rem;
-    letter-spacing: 0.06em;
-    min-width: 1.7rem;
-    height: 1.15rem;
-    padding: 0 0.32rem;
-    border-radius: 0.22rem;
-    background: rgba(255, 255, 255, 0.92);
-    color: var(--ink);
-    display: inline-flex;
-    align-items: center;
-    justify-content: center;
-    line-height: 1;
-  }
   .tab {
     font-family: var(--ui);
     font-weight: 600;
@@ -402,9 +386,7 @@
       </header>
 
       <nav class="tabs" aria-label="Stats tabs">
-        <span class="bumper" aria-hidden="true">LB</span>
         <div id="tab-buttons"></div>
-        <span class="bumper" aria-hidden="true">RB</span>
       </nav>
 
       <div class="body">
@@ -1123,10 +1105,10 @@ function formatValue(raw) {
 
 function escapeHtml(s) {
   return String(s)
-    .replace(/&/g, "&")
-    .replace(/</g, "<")
-    .replace(/>/g, ">")
-    .replace(/"/g, """);
+    .replace(/&/g, "\u0026amp;")
+    .replace(/</g, "\u0026lt;")
+    .replace(/>/g, "\u0026gt;")
+    .replace(/"/g, "\u0026quot;");
 }
 
 function renderTabs() {
