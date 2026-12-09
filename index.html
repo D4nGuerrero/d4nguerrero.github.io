@@ -112,10 +112,9 @@
       ></div>
 
       <!-- ── Floating hero title ── -->
-      <div class="hero-title-wrap">
-        <h1 class="hero-domain">dannyg.dev</h1>
-        <!-- HERO TAGLINE -->
-        <div class="hero-tagline">Software · Side projects · Experiments</div>
+      <div class="hero-title-wrap meditation-hero">
+        <h1 class="visually-hidden">DannyG.dev — Software, side projects and experiments</h1>
+        <img class="meditation-character" src="images/meditation.webp" width="232" height="245" alt="Danny's illustrated character meditating" fetchpriority="high" />
       </div>
 
       <div
@@ -257,19 +256,22 @@
 
       <!-- WORK -->
       <section id="about">
-  <div class="section-label">02 — About</div>
-  <div class="profile-grid">
-    <div>
-      <h2>I like making things.</h2>
-      <div class="about-bio">
+  <div class="about-heading">
+    <div class="about-heading-copy">
+      <div class="section-label">02 — About</div>
+      <h2>I like making<br />things.</h2>
+      <svg class="about-underline" viewBox="0 0 110 15" width="110" height="15" aria-hidden="true"><path d="M3 12 Q 52 -5 107 8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
+    </div>
+    <figure class="about-character">
+      <img src="images/about-art.webp" width="205" height="270" alt="Danny's smiling illustrated character holding a glowing code display" loading="lazy" />
+    </figure>
+  </div>
+  <div class="about-bio">
         <p>Hey, I'm <strong>Danny Guerrero</strong>, a software developer from South Texas. I got hooked on programming as a kid when I discovered I could edit an HTML file and change what appeared on screen.</p>
         <p>These days I mostly work with JavaScript, TypeScript and React, building web apps, mobile apps, APIs and whatever else catches my interest.</p>
         <p>This site is my little corner of the internet: a home for projects, experiments and the occasional 2 AM rabbit hole.</p>
       </div>
-      <a class="hub-link" href="https://github.com/D4nGuerrero">Find me on GitHub ↗</a>
-    </div>
-    <figure class="profile-art"><img src="images/profile.webp" width="256" height="256" alt="Illustrated avatar of Danny wearing a blue cap and hoodie, holding a glowing code display" loading="lazy"></figure>
-  </div>
+  <a class="hub-link" href="https://github.com/D4nGuerrero">Find me on GitHub ↗</a>
 </section>
 
       <div class="divider"></div>
@@ -321,14 +323,83 @@
       <div class="divider"></div>
 
       <!-- ── Fun / Free Time ── -->
-      <section id="interests"><div class="section-label">04 — Beyond code</div><h2>Other rabbit holes.</h2><div class="interest-grid"><article><h3>Baseball &amp; stats</h3><p>Player analytics, historical comparisons and an unreasonable amount of Texas Rangers baseball.</p></article><article><h3>Logic &amp; strategy</h3><p>Portal, Human Resource Machine, 7 Billion Humans and games that feel like programming in disguise.</p></article><article><h3>Math &amp; curiosity</h3><p>Probability, binary, physics and figuring out how things work beneath the surface.</p></article></div></section>
+      <section id="interests">
+        <div class="section-label">04 — Outside The Code</div>
+
+        <h2 class="reveal">
+          My other<br />
+          <em
+            style="
+              font-family: var(--font-serif);
+              font-size: 0.85em;
+              font-style: italic;
+            "
+          >
+            obsessions.
+          </em>
+        </h2>
+
+        <div class="about-grid">
+          <div class="about-bio reveal">
+            <p>
+              When I'm not building websites or apps, I'm usually deep into
+              strategy games, logic puzzles, or baseball statistics.
+            </p>
+
+            <p>
+              I love games that reward problem solving and systems thinking —
+              especially games like <strong>Portal</strong>,
+              <strong>Human Resource Machine</strong>, and
+              <strong>7 Billion Humans</strong>. Anything that feels like
+              programming disguised as a game instantly hooks me.
+            </p>
+
+            <p>
+              I’m also a huge baseball ⚾ fan. I can disappear for hours looking
+              at MLB stats, player analytics, standings, and historical
+              comparisons.
+              <strong>Go Rangers!</strong> 😊
+            </p>
+
+            <p>Outside of tech, I enjoy learning about all sorts of random things. Mathematics particularly fascinates me. I'm no expert, but I love seeing how it powers so much of the world around us — from binary in computers and probability in games and baseball to trigonometry in game engines, animations, and physics simulations. I enjoy understanding the ideas behind the things we use every day.</p>
+
+            <p>
+              A lot of my curiosity stems from understanding
+              <em>how things work underneath the surface.</em> From opening up
+              calculators as a kid to going through open-source code. 😅
+            </p>
+          </div>
+
+          <div class="about-stats reveal">
+            <div class="stat">
+              <div class="stat-number">162</div>
+              <div class="stat-label">Games in a season</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-number">404</div>
+              <div class="stat-label">Free time not found</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-number">∞</div>
+              <div class="stat-label">Rabbit holes explored</div>
+            </div>
+
+            <div class="stat">
+              <div class="stat-number">RNG</div>
+              <div class="stat-label">Still unfair somehow</div>
+            </div>
+          </div>
+        </div>
+      </section>
 
       <!-- CONTACT -->
       <section id="contact"><div class="section-label">05 — Say hello</div><h2>Find me online.</h2><p>Always up for talking about software, projects or interesting ideas.</p><div class="hub-actions"><a class="hub-link" href="https://github.com/D4nGuerrero">GitHub ↗</a><a class="hub-link" href="mailto:hello@dannyg.dev">Email ↗</a></div></section>
 
       <footer>
         <span> <span class="copyright-symbol">©</span> 2026 DannyG.dev</span>
-        <span>Made for the curious.</span>
+        <span>Built with obsession.</span>
       </footer>
     </div>
     <!-- #main -->
