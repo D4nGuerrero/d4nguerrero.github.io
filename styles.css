@@ -9,12 +9,11 @@
 
 /* ── Tokens ── */
 :root {
-  --amber: #ffaf00;
-  --amber-d: #cc8800;
+  --accent: #5893ff;
   --ink: #07080a;
   --paper: #0d0f12;
   --dim: #1a1c20;
-  --muted: rgba(255, 175, 0, 0.35);
+  --muted: color-mix(in srgb, var(--accent) 35%, transparent);
   --font-display: "Bebas Neue", sans-serif;
   --font-serif: "Playfair Display", serif;
   --font-mono: "DM Mono", monospace;
@@ -22,7 +21,7 @@
 
 html {
   background: var(--ink);
-  color: var(--amber);
+  color: var(--accent);
   font-family: var(--font-mono);
   font-size: 16px;
   /* cursor: crosshair; */
@@ -42,7 +41,7 @@ body.lightbox-open nav::before {
   background: var(--ink);
 }
 ::-webkit-scrollbar-thumb {
-  background: var(--amber);
+  background: var(--accent);
 }
 
 /* ═══════════════════════════════════════════
@@ -60,16 +59,16 @@ body.lightbox-open nav::before {
   height: 100svh;
 }
 .layer-sky {
-  background-color: #ffaf1b;
+  background-color: #071a3f;
 }
 
 /* ─── Mobile static hero fallback ────────────────────────────────── */
 /* On mobile the parallax layers are frozen (animation:none).
-   We give the scene a static amber-sky feel so it still looks intentional. */
+   The fallback gradient matches the night sky in the artwork. */
 @media (max-width: 768px) {
   .parallax-scene {
     height: 100svh; /* use svh so bottom bar doesn't clip */
-    background: linear-gradient(180deg, #ffaf1b 0%, #e07800 60%, #1a0a00 100%);
+    background: linear-gradient(180deg, #071a3f 0%, #0f2c64 60%, #000812 100%);
     overflow: hidden;
   }
   .parallax-layer {
@@ -140,7 +139,7 @@ body.lightbox-open nav::before {
   letter-spacing: 0.06em;
   color: #fff;
   text-shadow:
-    0 0 60px rgba(255, 175, 0, 0.6),
+    0 0 60px color-mix(in srgb, var(--accent) 60%, transparent),
     0 4px 30px rgba(0, 0, 0, 0.8);
   animation: float 4s ease-in-out infinite;
   line-height: 1;
@@ -151,7 +150,7 @@ body.lightbox-open nav::before {
   font-size: clamp(0.6rem, 3vw, 0.85rem);
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   opacity: 0.9;
   margin-top: 1rem;
   animation: float 4s ease-in-out infinite;
@@ -183,7 +182,7 @@ body.lightbox-open nav::before {
   font-size: 0.65rem;
   letter-spacing: 0.3em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   opacity: 0.6;
   pointer-events: none;
   animation: scroll-cue-hide 1ms linear both;
@@ -203,7 +202,7 @@ body.lightbox-open nav::before {
 .scroll-cue-line {
   width: 1px;
   height: 40px;
-  background: var(--amber);
+  background: var(--accent);
   animation: scroll-line 1.6s ease-in-out infinite;
 }
 
@@ -356,9 +355,8 @@ nav::before {
   background: var(--ink);
   background: linear-gradient(
     180deg,
-    rgba(3, 8, 18, 1) 0%,
-    var(--ink) 40%,
-    rgb(11, 15, 36) 100%
+    #000812,
+    var(--ink) clamp(240px, 45svh, 480px)
   );
 }
 
@@ -422,9 +420,9 @@ section {
   display: none;
   width: 64px;
   height: auto;
-  /* filter: drop-shadow(0 0 0 #ffaf00) drop-shadow(1px 0 0 #ffaf00)
-    drop-shadow(-1px 0 0 #ffaf00) drop-shadow(0 1px 0 #ffaf00)
-    drop-shadow(0 -1px 0 #ffaf00); */
+  /* filter: drop-shadow(0 0 0 var(--accent)) drop-shadow(1px 0 0 var(--accent))
+    drop-shadow(-1px 0 0 var(--accent)) drop-shadow(0 1px 0 var(--accent))
+    drop-shadow(0 -1px 0 var(--accent)); */
 }
 
 @media (max-width: 600px) {
@@ -452,7 +450,7 @@ h2 {
   font-size: clamp(2.4rem, 8vw, 5rem);
   letter-spacing: 0.04em;
   line-height: 0.95;
-  color: var(--amber);
+  color: var(--accent);
 }
 
 /* ════════════════════════
@@ -477,18 +475,18 @@ h2 {
   font-family: var(--font-mono);
   font-size: 0.88rem;
   line-height: 1.9;
-  color: rgba(255, 175, 0, 0.75);
+  color: color-mix(in srgb, var(--accent) 75%, transparent);
   margin-bottom: 1.2rem;
 }
 
 .about-bio p strong {
-  color: var(--amber);
+  color: var(--accent);
   font-weight: 500;
 }
 .about-bio em {
   font-style: italic;
   font-size: 1.05em;
-  color: var(--amber);
+  color: var(--accent);
 }
 
 /* Stats: always 2×2 grid */
@@ -529,7 +527,7 @@ h2 {
 .stat-number {
   font-family: var(--font-display);
   font-size: clamp(2rem, 6vw, 3rem);
-  color: var(--amber);
+  color: var(--accent);
   line-height: 1;
   letter-spacing: 0.05em;
 }
@@ -545,9 +543,9 @@ h2 {
 
 /* The decorative image only shows at wide viewport */
 .about-stats > img {
-  filter: drop-shadow(0 0 0 #ffaf00) drop-shadow(2px 0 0 #ffaf00)
-    drop-shadow(-2px 0 0 #ffaf00) drop-shadow(0 2px 0 #ffaf00)
-    drop-shadow(0 -2px 0 #ffaf00);
+  filter: drop-shadow(0 0 0 var(--accent)) drop-shadow(2px 0 0 var(--accent))
+    drop-shadow(-2px 0 0 var(--accent)) drop-shadow(0 2px 0 var(--accent))
+    drop-shadow(0 -2px 0 var(--accent));
   display: none;
 }
 @media (min-width: 768px) {
@@ -588,7 +586,7 @@ h2 {
   font-size: 0.7rem;
   letter-spacing: 0.25em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   text-decoration: none;
   border-bottom: 1px solid var(--muted);
   padding-bottom: 2px;
@@ -596,7 +594,7 @@ h2 {
   align-self: flex-start; /* left-align on mobile */
 }
 .work-header a:hover {
-  border-color: var(--amber);
+  border-color: var(--accent);
 }
 
 .projects {
@@ -652,7 +650,7 @@ h2 {
   font-family: var(--font-display);
   font-size: clamp(1.2rem, 4vw, 1.6rem);
   letter-spacing: 0.05em;
-  color: var(--amber);
+  color: var(--accent);
   line-height: 1;
 }
 
@@ -701,14 +699,14 @@ h2 {
 }
 .project:hover .tag {
   border-color: var(--muted);
-  color: rgba(255, 175, 0, 0.6);
+  color: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 
 .project-arrow {
   font-size: 1.2rem;
   opacity: 0.3; /* visible (low) on mobile since no hover */
   transform: translateX(0);
-  color: var(--amber);
+  color: var(--accent);
 }
 @media (min-width: 600px) {
   .project-arrow {
@@ -761,7 +759,7 @@ h2 {
   font-size: clamp(1.8rem, 7vw, 2.8rem);
   font-weight: 700;
   margin: 0;
-  color: var(--amber);
+  color: var(--accent);
   letter-spacing: 0.04em;
 }
 
@@ -776,7 +774,7 @@ h2 {
   font-size: clamp(0.82rem, 2.5vw, 1rem);
   line-height: 1.6;
   margin-bottom: 2rem;
-  color: rgba(255, 175, 0, 0.6);
+  color: color-mix(in srgb, var(--accent) 60%, transparent);
 }
 @media (min-width: 600px) {
   .monopoly-desc {
@@ -843,7 +841,7 @@ h2 {
   font-size: 0.65rem;
   letter-spacing: 0.35em;
   text-transform: uppercase;
-  color: var(--amber);
+  color: var(--accent);
   margin-bottom: 1.2rem;
   display: flex;
   align-items: center;
@@ -854,7 +852,7 @@ h2 {
   display: inline-block;
   width: 6px;
   height: 6px;
-  background: var(--amber);
+  background: var(--accent);
 }
 
 .skill-list {
@@ -866,7 +864,7 @@ h2 {
 .skill-list li {
   font-family: var(--font-mono);
   font-size: 0.8rem;
-  color: rgba(255, 175, 0, 0.6);
+  color: color-mix(in srgb, var(--accent) 60%, transparent);
   display: flex;
   align-items: center;
   gap: 0.6rem;
@@ -928,7 +926,7 @@ h2 {
   content: "";
   position: absolute;
   inset: 0;
-  background: orange;
+  background: var(--accent);
   z-index: -1;
 }
 
@@ -937,7 +935,7 @@ h2 {
   position: absolute;
   inset: 0;
 
-  border: 1px solid orange;
+  border: 1px solid var(--accent);
 
   transform: translate(5px, 5px);
 
@@ -955,9 +953,9 @@ h2 {
   /* box-shadow: 0 4px 6px rgba(0, 0, 0, 0.1); */
   transition: transform 0.1s ease;
 
-  filter: drop-shadow(0 0 0 #ffaf00) drop-shadow(2px 0 0 #ffaf00)
-    drop-shadow(-2px 0 0 #ffaf00) drop-shadow(0 2px 0 #ffaf00)
-    drop-shadow(0 -2px 0 #ffaf00);
+  filter: drop-shadow(0 0 0 var(--accent)) drop-shadow(2px 0 0 var(--accent))
+    drop-shadow(-2px 0 0 var(--accent)) drop-shadow(0 2px 0 var(--accent))
+    drop-shadow(0 -2px 0 var(--accent));
 }
 
 .cta-popout img {
@@ -996,7 +994,7 @@ h2 {
   transition: color 0.2s;
 }
 .social-row a:hover {
-  color: var(--amber);
+  color: var(--accent);
 }
 
 /* ── Footer ── */
@@ -1020,13 +1018,13 @@ footer span {
   font-family: var(--font-mono);
   font-size: 0.7rem;
   letter-spacing: 0.2em;
-  color: var(--amber);
+  color: var(--accent);
 }
 
 /* ── Divider ── */
 .divider {
   height: 1px;
-  background: linear-gradient(90deg, transparent, var(--amber), transparent);
+  background: linear-gradient(90deg, transparent, var(--accent), transparent);
   opacity: 0.2;
   margin: 0 1.25rem;
 }
@@ -1206,13 +1204,13 @@ footer span {
   gap: 0.35rem;
 }
 footer {
-  border-top: 1px solid rgba(255, 175, 0, 0.08);
+  border-top: 1px solid color-mix(in srgb, var(--accent) 8%, transparent);
   padding: 2rem 5vw;
   vertical-align: middle;
   opacity: 0.7;
 }
 footer > span:last-child {
-  color: rgba(255, 175, 0, 0.45);
+  color: color-mix(in srgb, var(--accent) 45%, transparent);
   font-style: italic;
 }
 

@@ -1,441 +1,417 @@
 <!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>Danny Guerrero — Projects &amp; Experiments</title>
-    <meta name="description" content="Danny Guerrero’s personal hub for software, side projects and experiments." />
-    <meta name="theme-color" content="#101114" />
-    <link rel="icon" href="images/favicon.png" type="image/png" />
 
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@1,400;1,700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="parallax.css" />
-    <link rel="stylesheet" href="styles.css" />
-    <script type="module" src="scripts.js"></script>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Danny Guerrero — Projects &amp; Experiments</title>
+  <meta name="description" content="Danny Guerrero’s personal hub for software, side projects and experiments." />
+  <meta name="theme-color" content="#101114" />
+  <link rel="icon" href="images/favicon.png" type="image/png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link
+    href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@1,400;1,700&display=swap"
+    rel="stylesheet" />
+  <link rel="stylesheet" href="parallax.css" />
+  <link rel="stylesheet" href="styles.css" />
+  <script type="module" src="scripts.js"></script>
   <link rel="stylesheet" href="hub.css" />
-  </head>
-  <body>
-    <!-- ── Nav ── -->
-    <nav>
-      <a class="nav-logo" href="/">dannyg.dev</a>
-      <ul class="nav-links"><li><a href="#work">Work</a></li><li><a href="/projects/">Directory</a></li><li><a href="#about">About</a></li><li><a href="https://github.com/D4nGuerrero">GitHub ↗</a></li></ul>
-    </nav>
+</head>
 
-    <!-- ── Scroll cue ── -->
-    <div class="scroll-cue">
-      <span>Scroll</span>
-      <div class="scroll-cue-line"></div>
-    </div>
+<body>
+  <!-- ── Nav ── -->
+  <nav>
+    <a class="nav-logo" href="/">dannyg.dev</a>
+    <ul class="nav-links">
+      <li><a href="#work">Work</a></li>
+      <li><a href="/projects/">Directory</a></li>
+      <li><a href="#about">About</a></li>
+      <li><a href="https://github.com/D4nGuerrero">GitHub ↗</a></li>
+    </ul>
+  </nav>
 
-    <!-- ═══════════════════════════════
+  <!-- ── Scroll cue ── -->
+  <div class="scroll-cue">
+    <span>Scroll</span>
+    <div class="scroll-cue-line"></div>
+  </div>
+
+  <!-- ═══════════════════════════════
        PARALLAX SCENE
   ═══════════════════════════════ -->
-    <div class="parallax-scene">
-      <div
-        class="parallax-layer layer-sky"
-        style="
+  <div class="parallax-scene">
+    <div class="parallax-layer layer-sky" style="
           --speed: 2;
           background-image: url(&quot;images/parallax0.png&quot;);
-          background-color: #ffaf1b;
-        "
-      ></div>
+        "></div>
 
-      <div
-        class="parallax-layer"
-        style="
+    <div class="parallax-layer" style="
           --speed: 5;
           background-image: url(&quot;images/parallax1.png&quot;);
-        "
-      ></div>
+        "></div>
 
-      <div
-        class="parallax-layer"
-        style="
+    <div class="parallax-layer" style="
           --speed: 11;
           background-image: url(&quot;images/parallax2.png&quot;);
-        "
-      ></div>
+        "></div>
 
-      <div
-        class="parallax-layer"
-        style="
+    <div class="parallax-layer" style="
           --speed: 16;
           background-image: url(&quot;images/parallax3.png&quot;);
-        "
-      ></div>
+        "></div>
 
-      <div
-        class="parallax-layer"
-        style="
+    <div class="parallax-layer" style="
           --speed: 26;
           background-image: url(&quot;images/parallax4.png&quot;);
-        "
-      ></div>
+        "></div>
 
-      <div
-        class="parallax-layer"
-        style="
+    <div class="parallax-layer" style="
           --speed: 36;
           background-image: url(&quot;images/parallax5.png&quot;);
-        "
-      ></div>
+        "></div>
 
-      <div
-        class="parallax-layer"
-        style="
+    <div class="parallax-layer" style="
           --speed: 49;
           background-image: url(&quot;images/parallax6.png&quot;);
-        "
-      ></div>
+        "></div>
 
-      <div
-        class="parallax-scrim"
-        style="
+    <div class="parallax-scrim" style="
           background-color: #000;
           --scrim-start: 8%;
           --scrim-end: 30%;
           --scrim-max-opacity: 0.72;
-        "
-      ></div>
+        "></div>
 
-      <div
-        class="parallax-layer"
-        style="
+    <div class="parallax-layer" style="
           --speed: 69;
           background-image: url(&quot;images/parallax7.png&quot;);
-        "
-      ></div>
+        "></div>
 
-      <!-- ── Floating hero title ── -->
-      <div class="hero-title-wrap meditation-hero">
-        <h1 class="visually-hidden">DannyG.dev — Software, side projects and experiments</h1>
-        <img class="meditation-character" src="images/meditation.webp" width="232" height="245" alt="Danny's illustrated character meditating" fetchpriority="high" />
-      </div>
+    <!-- ── Floating hero title ── -->
+    <div class="hero-title-wrap meditation-hero">
+      <h1 class="visually-hidden">DannyG.dev — Software, side projects and experiments</h1>
+      <img class="meditation-character" src="images/meditation.svg" width="232" height="245"
+        alt="Danny's illustrated character meditating" fetchpriority="high" />
+    </div>
 
-      <div
-        class="parallax-layer"
-        style="
+    <div class="parallax-layer" style="
           --speed: 95;
           background-image: url(&quot;images/parallax8.png&quot;);
           z-index: 16;
-        "
-      ></div>
-    </div>
+        "></div>
+  </div>
 
-    <!-- ═══════════════════════════════
+  <!-- ═══════════════════════════════
        MAIN CONTENT
   ═══════════════════════════════ -->
-    <div id="main">
-      <!-- ABOUT -->
-      <section id="work">
-        <div class="work-header">
-          <div>
-            <div class="section-label">01 — Selected work</div>
-            <h2 class="reveal">Projects</h2>
-          </div>
-
-          <a href="/projects/">Explore the directory →</a>
-
-          <!-- 02 Click Tracker -->
-          <a
-            class="project"
-            href="https://github.com/D4nGuerrero/click-tracker"
-            target="_blank"
-          >
-            <span class="project-num">02</span>
-            <div class="project-info">
-              <div class="project-title">Click Tracker</div>
-              <div class="project-desc">
-                Lightweight tool that counts and tracks mouse &amp; keyboard
-                clicks.
-              </div>
-            </div>
-            <div class="project-tags">
-              <span class="tag">TypeScript</span>
-              <span class="tag">Tracking</span>
-              <span class="tag">Utility</span>
-            </div>
-            <span class="project-arrow">↗</span>
-          </a>
-
-          <!-- 03 Personal Vault -->
-          <a
-            class="project"
-            href="https://d4nguerrero.github.io/personal-vault"
-            target="_blank"
-          >
-            <span class="project-num">03</span>
-            <div class="project-info">
-              <div class="project-title">Personal Vault</div>
-              <div class="project-desc">
-                A lightweight notes app with Google Drive as its source of truth.
-              </div>
-            </div>
-            <div class="project-tags">
-              <span class="tag">TypeScript</span>
-              <span class="tag">Productivity</span>
-              <span class="tag">Web App</span>
-            </div>
-            <span class="project-arrow">↗</span>
-          </a>
-
-          <!-- 04 RS3 Timers v2 -->
-          <a
-            class="project"
-            href="https://d4nguerrero.github.io/rs3timersv2"
-            target="_blank"
-          >
-            <span class="project-num">04</span>
-            <div class="project-info">
-              <div class="project-title">RS3 Timers v2</div>
-              <div class="project-desc">A collection of timers for RuneScape 3.</div>
-            </div>
-            <div class="project-tags">
-              <span class="tag">JavaScript</span>
-              <span class="tag">Gaming</span>
-              <span class="tag">Timers</span>
-            </div>
-            <span class="project-arrow">↗</span>
-          </a>
+  <div id="main">
+    <!-- ABOUT -->
+    <section id="work">
+      <div class="work-header">
+        <div>
+          <div class="section-label">01 — Selected work</div>
+          <h2 class="reveal">Projects</h2>
         </div>
 
-        <!-- MONOPOLY BANK - Private Featured Project -->
-        <div class="monopoly-bank">
-          <div class="monopoly-content">
-            <div class="monopoly-header">
-              <h3>Monopoly Bank</h3>
-              <div class="monopoly-tags">
-                <span class="tag">React Native</span>
-                <span class="tag">NFC</span>
-                <span class="tag">Mobile</span>
-              </div>
-            </div>
+        <a href="/projects/">Explore the directory →</a>
 
-            <p class="monopoly-desc">
-              A mobile companion app for the classic Monopoly board game.<br />
-              Track player balances in real time with a fun NFC card twist.
-            </p>
-
-            <!-- 4-image row -->
-            <div class="monopoly-screenshots">
-              <!-- Replace these with your actual screenshots -->
-              <img loading="lazy" tabindex="0" role="button" src="images/1.png" alt="Monopoly Bank app screenshot 1" />
-              <img loading="lazy" tabindex="0" role="button" src="images/2.png" alt="Monopoly Bank app screenshot 2" />
-              <img loading="lazy" tabindex="0" role="button" src="images/3.png" alt="Monopoly Bank app screenshot 3" />
-              <img loading="lazy" tabindex="0" role="button" src="images/4.png" alt="Monopoly Bank app screenshot 4" />
-            </div>
-
-            <!-- LIGHTBOX -->
-            <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project screenshots" inert>
-              <button class="lightbox-close" id="lightboxClose" aria-label="Close screenshot">×</button>
-
-              <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous screenshot">
-                ‹
-              </button>
-
-              <img class="lightbox-image" id="lightboxImage" alt="" />
-
-              <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next screenshot">
-                ›
-              </button>
+        <!-- 02 Click Tracker -->
+        <a class="project" href="https://github.com/D4nGuerrero/click-tracker" target="_blank">
+          <span class="project-num">02</span>
+          <div class="project-info">
+            <div class="project-title">Click Tracker</div>
+            <div class="project-desc">
+              Lightweight tool that counts and tracks mouse &amp; keyboard
+              clicks.
             </div>
           </div>
-        </div>
+          <div class="project-tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Tracking</span>
+            <span class="tag">Utility</span>
+          </div>
+          <span class="project-arrow">↗</span>
+        </a>
 
-        <span class="playstore-soon sparkle" hidden
-          ><span class="gradient">✨ PlayStore Soon ✨</span></span
-        >
-      </section>
+        <!-- 03 Personal Vault -->
+        <a class="project" href="https://d4nguerrero.github.io/personal-vault" target="_blank">
+          <span class="project-num">03</span>
+          <div class="project-info">
+            <div class="project-title">Personal Vault</div>
+            <div class="project-desc">
+              A lightweight notes app with Google Drive as its source of truth.
+            </div>
+          </div>
+          <div class="project-tags">
+            <span class="tag">TypeScript</span>
+            <span class="tag">Productivity</span>
+            <span class="tag">Web App</span>
+          </div>
+          <span class="project-arrow">↗</span>
+        </a>
 
-      <div class="divider"></div>
-
-      <!-- WORK -->
-      <section id="about">
-  <div class="about-heading">
-    <div class="about-heading-copy">
-      <div class="section-label">02 — About</div>
-      <h2>I like making<br />things.</h2>
-      <svg class="about-underline" viewBox="0 0 110 15" width="110" height="15" aria-hidden="true"><path d="M3 12 Q 52 -5 107 8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round"/></svg>
-    </div>
-    <figure class="about-character">
-      <img src="images/about-art.webp" width="205" height="270" alt="Danny's smiling illustrated character holding a glowing code display" loading="lazy" />
-    </figure>
-  </div>
-  <div class="about-bio">
-        <p>Hey, I'm <strong>Danny Guerrero</strong>, a software developer from South Texas. I got hooked on programming as a kid when I discovered I could edit an HTML file and change what appeared on screen.</p>
-        <p>These days I mostly work with JavaScript, TypeScript and React, building web apps, mobile apps, APIs and whatever else catches my interest.</p>
-        <p>This site is my little corner of the internet: a home for projects, experiments and the occasional 2 AM rabbit hole.</p>
+        <!-- 04 RS3 Timers v2 -->
+        <a class="project" href="https://d4nguerrero.github.io/rs3timersv2" target="_blank">
+          <span class="project-num">04</span>
+          <div class="project-info">
+            <div class="project-title">RS3 Timers v2</div>
+            <div class="project-desc">A collection of timers for RuneScape 3.</div>
+          </div>
+          <div class="project-tags">
+            <span class="tag">JavaScript</span>
+            <span class="tag">Gaming</span>
+            <span class="tag">Timers</span>
+          </div>
+          <span class="project-arrow">↗</span>
+        </a>
       </div>
-  <a class="hub-link" href="https://github.com/D4nGuerrero">Find me on GitHub ↗</a>
-</section>
 
-      <div class="divider"></div>
-
-      <!-- SKILLS -->
-      <section id="skills">
-        <div class="section-label">03 — Skills</div>
-        <h2 class="reveal">The Stack</h2>
-
-        <div class="skills-grid reveal">
-          <div class="skill-group">
-            <div class="skill-group-name">Frontend</div>
-
-            <ul class="skill-list">
-              <li>HTML / CSS</li>
-              <li>JavaScript / TypeScript</li>
-              <li>React / Next.js</li>
-              <li>Tailwind CSS</li>
-              <li>Responsive UI Design</li>
-            </ul>
+      <!-- MONOPOLY BANK - Private Featured Project -->
+      <div class="monopoly-bank">
+        <div class="monopoly-content">
+          <div class="monopoly-header">
+            <h3>Monopoly Bank</h3>
+            <div class="monopoly-tags">
+              <span class="tag">React Native</span>
+              <span class="tag">NFC</span>
+              <span class="tag">Mobile</span>
+            </div>
           </div>
 
-          <div class="skill-group">
-            <div class="skill-group-name">Backend</div>
+          <p class="monopoly-desc">
+            A mobile companion app for the classic Monopoly board game.<br />
+            Track player balances in real time with a fun NFC card twist.
+          </p>
 
-            <ul class="skill-list">
-              <li>Node.js / Express</li>
-              <li>REST APIs</li>
-              <li>MySQL / SQLite</li>
-              <li>Authentication</li>
-              <li>WebSockets</li>
-            </ul>
+          <!-- 4-image row -->
+          <div class="monopoly-screenshots">
+            <!-- Replace these with your actual screenshots -->
+            <img loading="lazy" tabindex="0" role="button" src="images/1.png" alt="Monopoly Bank app screenshot 1" />
+            <img loading="lazy" tabindex="0" role="button" src="images/2.png" alt="Monopoly Bank app screenshot 2" />
+            <img loading="lazy" tabindex="0" role="button" src="images/3.png" alt="Monopoly Bank app screenshot 3" />
+            <img loading="lazy" tabindex="0" role="button" src="images/4.png" alt="Monopoly Bank app screenshot 4" />
           </div>
 
-          <div class="skill-group">
-            <div class="skill-group-name">Tools & Technologies</div>
+          <!-- LIGHTBOX -->
+          <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project screenshots" inert>
+            <button class="lightbox-close" id="lightboxClose" aria-label="Close screenshot">×</button>
 
-            <ul class="skill-list">
-              <li>PHP</li>
-              <li>React Native</li>
-              <li>Git / GitHub</li>
-              <li>Docker</li>
-              <li>Bilingual (English / Spanish)</li>
-            </ul>
+            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous screenshot">
+              ‹
+            </button>
+
+            <img class="lightbox-image" id="lightboxImage" alt="" />
+
+            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next screenshot">
+              ›
+            </button>
           </div>
         </div>
-      </section>
+      </div>
 
-      <div class="divider"></div>
+      <span class="playstore-soon sparkle" hidden><span class="gradient">✨ PlayStore Soon ✨</span></span>
+    </section>
 
-      <!-- ── Fun / Free Time ── -->
-      <section id="interests">
-        <div class="section-label">04 — Outside The Code</div>
+    <div class="divider"></div>
 
-        <h2 class="reveal">
-          My other<br />
-          <em
-            style="
+    <!-- WORK -->
+    <section id="about">
+      <div class="about-heading">
+        <div class="about-heading-copy">
+          <div class="section-label">02 — About</div>
+          <h2>I like making<br />things.</h2>
+          <svg class="about-underline" viewBox="0 0 110 15" width="110" height="15" aria-hidden="true">
+            <path d="M3 12 Q 52 -5 107 8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" />
+          </svg>
+        </div>
+        <figure class="about-character">
+          <img src="images/profile.webp" width="560" height="741"
+            alt="Danny's smiling illustrated character holding a glowing code display" loading="lazy" />
+        </figure>
+      </div>
+      <div class="about-bio">
+        <p>Hey, I'm <strong>Danny Guerrero</strong>, a software developer from South Texas. I got hooked on programming
+          as a kid when I discovered I could edit an HTML file and change what appeared on screen.</p>
+        <p>These days I mostly work with JavaScript, TypeScript and React, building web apps, mobile apps, APIs and
+          whatever else catches my interest.</p>
+        <p>This site is my little corner of the internet: a home for projects, experiments and the occasional 2 AM
+          rabbit hole.</p>
+      </div>
+      <a class="hub-link" href="https://github.com/D4nGuerrero">Find me on GitHub ↗</a>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- SKILLS -->
+    <section id="skills">
+      <div class="section-label">03 — Skills</div>
+      <h2 class="reveal">The Stack</h2>
+
+      <div class="skills-grid reveal">
+        <div class="skill-group">
+          <div class="skill-group-name">Frontend</div>
+
+          <ul class="skill-list">
+            <li>HTML / CSS</li>
+            <li>JavaScript / TypeScript</li>
+            <li>React / Next.js</li>
+            <li>Tailwind CSS</li>
+            <li>Responsive UI Design</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">Backend</div>
+
+          <ul class="skill-list">
+            <li>Node.js / Express</li>
+            <li>REST APIs</li>
+            <li>MySQL / SQLite</li>
+            <li>Authentication</li>
+            <li>WebSockets</li>
+          </ul>
+        </div>
+
+        <div class="skill-group">
+          <div class="skill-group-name">Tools & Technologies</div>
+
+          <ul class="skill-list">
+            <li>PHP</li>
+            <li>React Native</li>
+            <li>Git / GitHub</li>
+            <li>Docker</li>
+            <li>Bilingual (English / Spanish)</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <div class="divider"></div>
+
+    <!-- ── Fun / Free Time ── -->
+    <section id="interests">
+      <div class="section-label">04 — Outside The Code</div>
+
+      <h2 class="reveal">
+        My other<br />
+        <em style="
               font-family: var(--font-serif);
               font-size: 0.85em;
               font-style: italic;
-            "
-          >
-            obsessions.
-          </em>
-        </h2>
+            ">
+          obsessions.
+        </em>
+      </h2>
 
-        <div class="about-grid">
-          <div class="about-bio reveal">
-            <p>
-              When I'm not building websites or apps, I'm usually deep into
-              strategy games, logic puzzles, or baseball statistics.
-            </p>
+      <div class="about-grid">
+        <div class="about-bio reveal">
+          <p>
+            When I'm not building websites or apps, I'm usually deep into
+            strategy games, logic puzzles, or baseball statistics.
+          </p>
 
-            <p>
-              I love games that reward problem solving and systems thinking —
-              especially games like <strong>Portal</strong>,
-              <strong>Human Resource Machine</strong>, and
-              <strong>7 Billion Humans</strong>. Anything that feels like
-              programming disguised as a game instantly hooks me.
-            </p>
+          <p>
+            I love games that reward problem solving and systems thinking —
+            especially games like <strong>Portal</strong>,
+            <strong>Human Resource Machine</strong>, and
+            <strong>7 Billion Humans</strong>. Anything that feels like
+            programming disguised as a game instantly hooks me.
+          </p>
 
-            <p>
-              I’m also a huge baseball ⚾ fan. I can disappear for hours looking
-              at MLB stats, player analytics, standings, and historical
-              comparisons.
-              <strong>Go Rangers!</strong> 😊
-            </p>
+          <p>
+            I’m also a huge baseball ⚾ fan. I can disappear for hours looking
+            at MLB stats, player analytics, standings, and historical
+            comparisons.
+            <strong>Go Rangers!</strong> 😊
+          </p>
 
-            <p>Outside of tech, I enjoy learning about all sorts of random things. Mathematics particularly fascinates me. I'm no expert, but I love seeing how it powers so much of the world around us — from binary in computers and probability in games and baseball to trigonometry in game engines, animations, and physics simulations. I enjoy understanding the ideas behind the things we use every day.</p>
+          <p>Outside of tech, I enjoy learning about all sorts of random things. Mathematics particularly fascinates me.
+            I'm no expert, but I love seeing how it powers so much of the world around us — from binary in computers and
+            probability in games and baseball to trigonometry in game engines, animations, and physics simulations. I
+            enjoy understanding the ideas behind the things we use every day.</p>
 
-            <p>
-              A lot of my curiosity stems from understanding
-              <em>how things work underneath the surface.</em> From opening up
-              calculators as a kid to going through open-source code. 😅
-            </p>
+          <p>
+            A lot of my curiosity stems from understanding
+            <em>how things work underneath the surface.</em> From opening up
+            calculators as a kid to going through open-source code. 😅
+          </p>
+        </div>
+
+        <div class="about-stats reveal">
+          <div class="stat">
+            <div class="stat-number">162</div>
+            <div class="stat-label">Games in a season</div>
           </div>
 
-          <div class="about-stats reveal">
-            <div class="stat">
-              <div class="stat-number">162</div>
-              <div class="stat-label">Games in a season</div>
-            </div>
+          <div class="stat">
+            <div class="stat-number">404</div>
+            <div class="stat-label">Free time not found</div>
+          </div>
 
-            <div class="stat">
-              <div class="stat-number">404</div>
-              <div class="stat-label">Free time not found</div>
-            </div>
+          <div class="stat">
+            <div class="stat-number">∞</div>
+            <div class="stat-label">Rabbit holes explored</div>
+          </div>
 
-            <div class="stat">
-              <div class="stat-number">∞</div>
-              <div class="stat-label">Rabbit holes explored</div>
-            </div>
-
-            <div class="stat">
-              <div class="stat-number">RNG</div>
-              <div class="stat-label">Still unfair somehow</div>
-            </div>
+          <div class="stat">
+            <div class="stat-number">RNG</div>
+            <div class="stat-label">Still unfair somehow</div>
           </div>
         </div>
-      </section>
+      </div>
+    </section>
 
-      <!-- CONTACT -->
-      <section id="contact"><div class="section-label">05 — Say hello</div><h2>Find me online.</h2><p>Always up for talking about software, projects or interesting ideas.</p><div class="hub-actions"><a class="hub-link" href="https://github.com/D4nGuerrero">GitHub ↗</a><a class="hub-link" href="mailto:hello@dannyg.dev">Email ↗</a></div></section>
+    <!-- CONTACT -->
+    <section id="contact">
+      <div class="section-label">05 — Say hello</div>
+      <h2>Find me online.</h2>
+      <p>Always up for talking about software, projects or interesting ideas.</p>
+      <div class="hub-actions"><a class="hub-link" href="https://github.com/D4nGuerrero">GitHub ↗</a><a class="hub-link"
+          href="mailto:hello@dannyg.dev">Email ↗</a></div>
+    </section>
 
-      <footer>
-        <span> <span class="copyright-symbol">©</span> 2026 DannyG.dev</span>
-        <span>Built with obsession.</span>
-      </footer>
-    </div>
-    <!-- #main -->
+    <footer>
+      <span> <span class="copyright-symbol">©</span> 2026 DannyG.dev</span>
+      <span>Built with obsession.</span>
+    </footer>
+  </div>
+  <!-- #main -->
 
-    <script>
-      // ── Sync parallax max-scroll ──
-      function syncScroll() {
-        document.documentElement.style.setProperty(
-          "--parallax-max-scroll",
-          document.documentElement.scrollHeight - window.innerHeight + "px",
-        );
-      }
-      document.addEventListener("DOMContentLoaded", syncScroll);
-      window.addEventListener("resize", syncScroll);
-
-      // ── Reveal on scroll ──
-      const observer = new IntersectionObserver(
-        (entries) => {
-          entries.forEach((e) => {
-            if (e.isIntersecting) {
-              e.target.classList.add("visible");
-              // stagger siblings
-              const siblings =
-                e.target.parentElement.querySelectorAll(".reveal");
-              siblings.forEach((el, i) => {
-                setTimeout(() => el.classList.add("visible"), i * 90);
-              });
-            }
-          });
-        },
-        { threshold: 0.1 },
+  <script>
+    // ── Sync parallax max-scroll ──
+    function syncScroll() {
+      document.documentElement.style.setProperty(
+        "--parallax-max-scroll",
+        document.documentElement.scrollHeight - window.innerHeight + "px",
       );
+    }
+    document.addEventListener("DOMContentLoaded", syncScroll);
+    window.addEventListener("resize", syncScroll);
 
-      document
-        .querySelectorAll(".reveal")
-        .forEach((el) => observer.observe(el));
-    </script>
-  </body>
+    // ── Reveal on scroll ──
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries.forEach((e) => {
+          if (e.isIntersecting) {
+            e.target.classList.add("visible");
+            // stagger siblings
+            const siblings =
+              e.target.parentElement.querySelectorAll(".reveal");
+            siblings.forEach((el, i) => {
+              setTimeout(() => el.classList.add("visible"), i * 90);
+            });
+          }
+        });
+      },
+      { threshold: 0.1 },
+    );
+
+    document
+      .querySelectorAll(".reveal")
+      .forEach((el) => observer.observe(el));
+  </script>
+</body>
+
 </html>
