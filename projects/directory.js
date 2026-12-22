@@ -1,1 +1,21 @@
-const search=document.querySelector('#search'),buttons=[...document.querySelectorAll('[data-filter]')],items=[...document.querySelectorAll('.directory-item')];let category='All';function update(){let count=0;const query=search.value.trim().toLowerCase();for(const item of items){item.hidden=!(item.textContent.toLowerCase().includes(query)&&(category==='All'||item.dataset.category===category));if(!item.hidden)count++;}document.querySelector('#count').textContent=count+' project'+(count===1?'':'s');document.querySelector('#empty').hidden=count!==0;}search.addEventListener('input',update);buttons.forEach(button=>button.addEventListener('click',()=>{category=button.dataset.filter;buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));update();}));
+const search = document.querySelector('#search');
+const rows = [...document.querySelectorAll('.idx-row')];
+const count = document.querySelector('#count');
+const empty = document.querySelector('#empty');
+function update() {
+  const q = search.value.trim().toLowerCase();
+  let n = 0;
+  for (const row of rows) {
+    const hit = !q || row.textContent.toLowerCase().includes(q);
+    row.hidden = !hit;
+    if (hit) n++;
+  }
+  count.textContent = (q ? n + '/' + rows.length : n) + ' site' + (n === 1 && !q ? '' : 's');
+  empty.hidden = n !== 0;
+}
+search.addEventListener('input', update);
+document.addEventListener('keydown', (e) => {
+  if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
+  if (e.key === 'Escape' && document.activeElement === search) { search.value = ''; update(); search.blur(); }
+});
+update();
