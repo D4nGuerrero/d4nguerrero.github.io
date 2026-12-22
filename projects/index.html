@@ -1,6 +1,123 @@
-<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>Projects — DannyG.dev</title><meta name="description" content="Explore Danny Guerrero's web apps, games and experiments."><link rel="icon" href="/favicon.ico" sizes="48x48" />
-<link rel="icon" type="image/svg+xml" href="/favicon.svg" />
-<link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
-<link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
-<link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-<link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/hub.css"></head><body class="directory"><nav aria-label="Main navigation"><a class="nav-logo" href="/">dannyg.dev</a><ul class="nav-links"><li><a href="/">Home</a></li><li><a href="/projects/" aria-current="page">Directory</a></li><li><a href="https://github.com/D4nGuerrero">GitHub ↗</a></li></ul></nav><main><section><div class="section-label">The collection</div><h1 style="font-size:clamp(2.4rem,6vw,4rem);line-height:1.1;letter-spacing:-.05em">Project directory</h1><p class="directory-intro">Apps, tools, games and other things I've made.</p><div class="directory-controls"><input type="search" id="search" aria-label="Search projects" placeholder="Search projects…"><div class="filters" aria-label="Filter by category"><button type="button" data-filter="All" aria-pressed="true">All</button><button type="button" data-filter="Sports" aria-pressed="false">Sports</button><button type="button" data-filter="Utilities" aria-pressed="false">Utilities</button><button type="button" data-filter="Gaming" aria-pressed="false">Gaming</button></div></div><p class="directory-count" id="count" aria-live="polite">4 projects</p><div class="directory-list"><article class="directory-item" data-category="Sports"><div><div class="directory-meta">Sports · Web app</div><h2>MLB Live</h2><p>Live scores, player analytics, standings and simulations.</p></div><div class="directory-links"><a class="hub-link" href="https://dannyg.dev/mlb/">Open app ↗</a><a class="hub-link" href="https://github.com/D4nGuerrero/mlb">Source ↗</a></div></article><article class="directory-item" data-category="Utilities"><div><div class="directory-meta">Utilities · Web app</div><h2>SafeBox</h2><p>Lightweight notes with Google Drive storage.</p></div><div class="directory-links"><a class="hub-link" href="https://dannyg.dev/safebox/">Open app ↗</a><a class="hub-link" href="https://github.com/D4nGuerrero/safebox">Source ↗</a></div></article><article class="directory-item" data-category="Gaming"><div><div class="directory-meta">Gaming · Web app</div><h2>RS3 Timers v2</h2><p>Timers for RuneScape 3.</p></div><div class="directory-links"><a class="hub-link" href="https://d4nguerrero.github.io/rs3timersv2/">Open app ↗</a><a class="hub-link" href="https://github.com/D4nGuerrero/rs3timersv2">Source ↗</a></div></article><article class="directory-item" data-category="Gaming"><div><div class="directory-meta">Gaming · Web app</div><h2>Dungeon Battle</h2><p>A game inspired by Dungeon Battle from the Yu-Gi-Oh manga.</p></div><div class="directory-links"><a class="hub-link" href="https://d4nguerrero.github.io/dungeon-battle/">Open app ↗</a><a class="hub-link" href="https://github.com/D4nGuerrero/dungeon-battle">Source ↗</a></div></article></div><p id="empty" hidden>No matching projects.</p></section></main><footer><span>© 2026 DannyG.dev · Built with obsession.</span><span><a class="hub-link" href="https://github.com/D4nGuerrero?tab=repositories">All repositories ↗</a></span></footer><script src="/projects/directory.js" defer></script></body></html>
+<!doctype html>
+<html lang="en">
+
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Directory — DannyG.dev</title>
+  <meta name="description" content="Compact index of every site and app hosted on Danny Guerrero's GitHub.">
+  <meta name="theme-color" content="#101114">
+  <link rel="icon" href="/favicon.ico" sizes="48x48" />
+  <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+  <link rel="icon" type="image/png" sizes="32x32" href="/favicon-32.png" />
+  <link rel="icon" type="image/png" sizes="16x16" href="/favicon-16.png" />
+  <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@300;400;500&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/hub.css">
+  <link rel="stylesheet" href="/projects/directory.css">
+</head>
+
+<body class="directory index">
+  <nav aria-label="Main navigation"><a class="nav-logo" href="/">dannyg.dev</a>
+    <ul class="nav-links">
+      <li><a href="/">Home</a></li>
+      <li><a href="/projects/" aria-current="page">Directory</a></li>
+      <li><a href="https://github.com/D4nGuerrero">GitHub ↗</a></li>
+    </ul>
+  </nav>
+
+  <main>
+    <div class="idx-bar">
+      <h1>Index</h1>
+      <span class="idx-count" id="count" aria-live="polite">9 sites</span>
+      <input type="search" id="search" aria-label="Filter sites" placeholder="Filter…  /" autocomplete="off"
+        spellcheck="false">
+    </div>
+
+    <table class="idx">
+      <thead>
+        <tr>
+          <th scope="col" class="c-path">Path</th>
+          <th scope="col" class="c-name">Site</th>
+          <th scope="col" class="c-desc">Description</th>
+          <th scope="col" class="c-type">Type</th>
+          <th scope="col" class="c-src"><span class="visually-hidden">Source</span></th>
+        </tr>
+      </thead>
+      <tbody id="rows">
+        <tr class="idx-row">
+          <td class="c-path"><a href="/">/</a></td>
+          <td class="c-name"><a href="/">dannyg.dev</a></td>
+          <td class="c-desc">Personal hub for software, side projects and experiments.</td>
+          <td class="c-type">Home</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io" aria-label="Source for dannyg.dev" title="Source">gh↗</a></td>
+        </tr>
+        <tr class="idx-row">
+          <td class="c-path"><a href="/mlb/">/mlb/</a></td>
+          <td class="c-name"><a href="/mlb/">MLB Live</a></td>
+          <td class="c-desc">Live scores, postseason brackets, stats, standings and player data.</td>
+          <td class="c-type">Sports</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/mlb" aria-label="Source for MLB Live" title="Source">gh↗</a></td>
+        </tr>
+        <tr class="idx-row">
+          <td class="c-path"><a href="/baseball-sim/">/baseball-sim/</a></td>
+          <td class="c-name"><a href="/baseball-sim/">Baseball Sim</a></td>
+          <td class="c-desc">3D baseball simulator: play at the plate, watch the defense or fast-forward.</td>
+          <td class="c-type">Game</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/baseball-sim" aria-label="Source for Baseball Sim" title="Source">gh↗</a></td>
+        </tr>
+        <tr class="idx-row">
+          <td class="c-path"><a href="/safebox/">/safebox/</a></td>
+          <td class="c-name"><a href="/safebox/">SafeBox</a></td>
+          <td class="c-desc">Lightweight notes app with Google Drive storage.</td>
+          <td class="c-type">Utility</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/safebox" aria-label="Source for SafeBox" title="Source">gh↗</a></td>
+        </tr>
+        <tr class="idx-row">
+          <td class="c-path"><a href="/rs3pt/">/rs3pt/</a></td>
+          <td class="c-name"><a href="/rs3pt/">Rares Ledger</a></td>
+          <td class="c-desc">Track the value of RS3 rares over time, synced through Dropbox.</td>
+          <td class="c-type">Gaming</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/rs3pt" aria-label="Source for Rares Ledger" title="Source">gh↗</a></td>
+        </tr>
+        <tr class="idx-row">
+          <td class="c-path"><a href="/rs3timersv2/">/rs3timersv2/</a></td>
+          <td class="c-name"><a href="/rs3timersv2/">RS3 Timers v2</a></td>
+          <td class="c-desc">Timers for RuneScape 3.</td>
+          <td class="c-type">Gaming</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/rs3timersv2" aria-label="Source for RS3 Timers v2" title="Source">gh↗</a></td>
+        </tr>
+        <tr class="idx-row">
+          <td class="c-path"><a href="/lwd/">/lwd/</a></td>
+          <td class="c-name"><a href="/lwd/">Laredo Web Designs</a></td>
+          <td class="c-desc">Web design studio site for local businesses in Laredo, Texas.</td>
+          <td class="c-type">Business</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/lwd" aria-label="Source for Laredo Web Designs" title="Source">gh↗</a></td>
+        </tr>
+        <tr class="idx-row">
+          <td class="c-path"><a href="/gta6/">/gta6/</a></td>
+          <td class="c-name"><a href="/gta6/">GTA VI Countdown</a></td>
+          <td class="c-desc">Countdown to the release of Grand Theft Auto VI.</td>
+          <td class="c-type">Fun</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/gta6" aria-label="Source for GTA VI Countdown" title="Source">gh↗</a></td>
+        </tr>
+        <tr class="idx-row">
+          <td class="c-path"><a href="/gta6/stats/danny/">/gta6/stats/danny/</a></td>
+          <td class="c-name"><a href="/gta6/stats/danny/">GTA VI Stats</a></td>
+          <td class="c-desc">Danny's Grand Theft Auto VI progress and stats.</td>
+          <td class="c-type">Fun</td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/gta6/stats/danny" aria-label="Source for GTA VI Stats" title="Source">gh↗</a></td>
+        </tr>
+      </tbody>
+    </table>
+    <p class="idx-empty" id="empty" hidden>No matching sites.</p>
+  </main>
+
+  <footer><span>© 2026 DannyG.dev</span><span><a class="hub-link" href="https://github.com/D4nGuerrero?tab=repositories">All repositories ↗</a></span></footer>
+  <script src="/projects/directory.js" defer></script>
+</body>
+
+</html>

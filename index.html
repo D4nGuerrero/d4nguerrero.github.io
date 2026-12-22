@@ -20,16 +20,14 @@
     rel="stylesheet" />
   <link rel="stylesheet" href="parallax.css" />
   <link rel="stylesheet" href="styles.css" />
-  <script type="module" src="scripts.js"></script>
   <link rel="stylesheet" href="hub.css" />
 </head>
 
-<body>
+<body class="home">
   <!-- ── Nav ── -->
   <nav>
     <a class="nav-logo" href="/">dannyg.dev</a>
     <ul class="nav-links">
-      <li><a href="#work">Work</a></li>
       <li><a href="/projects/">Directory</a></li>
       <li><a href="#about">About</a></li>
       <li><a href="https://github.com/D4nGuerrero">GitHub ↗</a></li>
@@ -111,120 +109,11 @@
        MAIN CONTENT
   ═══════════════════════════════ -->
   <div id="main">
-    <!-- ABOUT -->
-    <section id="work">
-      <div class="work-header">
-        <div>
-          <div class="section-label">01 — Selected work</div>
-          <h2 class="reveal">Projects</h2>
-        </div>
-
-        <a href="/projects/">Explore the directory →</a>
-
-        <!-- 02 Click Tracker -->
-        <a class="project" href="https://github.com/D4nGuerrero/click-tracker" target="_blank">
-          <span class="project-num">02</span>
-          <div class="project-info">
-            <div class="project-title">Click Tracker</div>
-            <div class="project-desc">
-              Lightweight tool that counts and tracks mouse &amp; keyboard
-              clicks.
-            </div>
-          </div>
-          <div class="project-tags">
-            <span class="tag">TypeScript</span>
-            <span class="tag">Tracking</span>
-            <span class="tag">Utility</span>
-          </div>
-          <span class="project-arrow">↗</span>
-        </a>
-
-        <!-- 03 SafeBox -->
-        <a class="project" href="https://dannyg.dev/safebox/" target="_blank">
-          <span class="project-num">03</span>
-          <div class="project-info">
-            <div class="project-title">SafeBox</div>
-            <div class="project-desc">
-              A lightweight notes app with Google Drive as its source of truth.
-            </div>
-          </div>
-          <div class="project-tags">
-            <span class="tag">TypeScript</span>
-            <span class="tag">Productivity</span>
-            <span class="tag">Web App</span>
-          </div>
-          <span class="project-arrow">↗</span>
-        </a>
-
-        <!-- 04 RS3 Timers v2 -->
-        <a class="project" href="https://d4nguerrero.github.io/rs3timersv2" target="_blank">
-          <span class="project-num">04</span>
-          <div class="project-info">
-            <div class="project-title">RS3 Timers v2</div>
-            <div class="project-desc">A collection of timers for RuneScape 3.</div>
-          </div>
-          <div class="project-tags">
-            <span class="tag">JavaScript</span>
-            <span class="tag">Gaming</span>
-            <span class="tag">Timers</span>
-          </div>
-          <span class="project-arrow">↗</span>
-        </a>
-      </div>
-
-      <!-- MONOPOLY BANK - Private Featured Project -->
-      <div class="monopoly-bank">
-        <div class="monopoly-content">
-          <div class="monopoly-header">
-            <h3>Monopoly Bank</h3>
-            <div class="monopoly-tags">
-              <span class="tag">React Native</span>
-              <span class="tag">NFC</span>
-              <span class="tag">Mobile</span>
-            </div>
-          </div>
-
-          <p class="monopoly-desc">
-            A mobile companion app for the classic Monopoly board game.<br />
-            Track player balances in real time with a fun NFC card twist.
-          </p>
-
-          <!-- 4-image row -->
-          <div class="monopoly-screenshots">
-            <!-- Replace these with your actual screenshots -->
-            <img loading="lazy" tabindex="0" role="button" src="images/1.png" alt="Monopoly Bank app screenshot 1" />
-            <img loading="lazy" tabindex="0" role="button" src="images/2.png" alt="Monopoly Bank app screenshot 2" />
-            <img loading="lazy" tabindex="0" role="button" src="images/3.png" alt="Monopoly Bank app screenshot 3" />
-            <img loading="lazy" tabindex="0" role="button" src="images/4.png" alt="Monopoly Bank app screenshot 4" />
-          </div>
-
-          <!-- LIGHTBOX -->
-          <div class="lightbox" id="lightbox" role="dialog" aria-modal="true" aria-label="Project screenshots" inert>
-            <button class="lightbox-close" id="lightboxClose" aria-label="Close screenshot">×</button>
-
-            <button class="lightbox-nav lightbox-prev" id="lightboxPrev" aria-label="Previous screenshot">
-              ‹
-            </button>
-
-            <img class="lightbox-image" id="lightboxImage" alt="" />
-
-            <button class="lightbox-nav lightbox-next" id="lightboxNext" aria-label="Next screenshot">
-              ›
-            </button>
-          </div>
-        </div>
-      </div>
-
-      <span class="playstore-soon sparkle" hidden><span class="gradient">✨ PlayStore Soon ✨</span></span>
-    </section>
-
-    <div class="divider"></div>
-
     <!-- WORK -->
     <section id="about">
       <div class="about-heading">
         <div class="about-heading-copy">
-          <div class="section-label">02 — About</div>
+          <div class="section-label">01 — About</div>
           <h2>I like making<br />things.</h2>
           <svg class="about-underline" viewBox="0 0 110 15" width="110" height="15" aria-hidden="true">
             <path d="M3 12 Q 52 -5 107 8" stroke="currentColor" stroke-width="2.5" fill="none" stroke-linecap="round" />
@@ -250,7 +139,7 @@
 
     <!-- SKILLS -->
     <section id="skills">
-      <div class="section-label">03 — Skills</div>
+      <div class="section-label">02 — Skills</div>
       <h2 class="reveal">The Stack</h2>
 
       <div class="skills-grid reveal">
@@ -296,7 +185,7 @@
 
     <!-- ── Fun / Free Time ── -->
     <section id="interests">
-      <div class="section-label">04 — Outside The Code</div>
+      <div class="section-label">03 — Outside The Code</div>
 
       <h2 class="reveal">
         My other<br />
@@ -369,7 +258,7 @@
 
     <!-- CONTACT -->
     <section id="contact">
-      <div class="section-label">05 — Say hello</div>
+      <div class="section-label">04 — Say hello</div>
       <h2>Find me online.</h2>
       <p>Always up for talking about software, projects or interesting ideas.</p>
       <div class="hub-actions"><a class="hub-link" href="https://github.com/D4nGuerrero">GitHub ↗</a><a class="hub-link"
