@@ -1,0 +1,718 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+<title>Chibi Swarm</title>
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 32 32%22><circle cx=%2216%22 cy=%2216%22 r=%2214%22 fill=%22%231d2433%22/><circle cx=%2216%22 cy=%2218%22 r=%228%22 fill=%22%23f1c9a5%22/></svg>" />
+<style>
+  :root { color-scheme: light; --ink:#1d2433; --muted:#5b6475; --accent:#ff7a45; --accent2:#3b82f6; }
+  * { box-sizing: border-box; }
+  html, body { margin:0; height:100%; overflow:hidden; background:#bfe3ff; font-family: ui-rounded, "Segoe UI", system-ui, -apple-system, sans-serif; color:var(--ink); }
+  #app { position:fixed; inset:0; }
+  canvas { display:block; width:100%; height:100%; touch-action:none; }
+  .panel { position:fixed; background:rgba(255,255,255,.78); backdrop-filter: blur(14px) saturate(1.3); -webkit-backdrop-filter: blur(14px) saturate(1.3);
+    border:1px solid rgba(255,255,255,.9); box-shadow: 0 10px 30px rgba(30,50,90,.14); border-radius:18px; }
+  #title { top:16px; left:16px; padding:12px 16px; }
+  #title h1 { margin:0; font-size:18px; letter-spacing:.2px; }
+  #title p { margin:3px 0 0; font-size:12px; color:var(--muted); }
+  #stats { top:16px; right:16px; padding:10px 14px; display:flex; gap:14px; font-variant-numeric: tabular-nums; font-size:13px; }
+  #stats b { font-size:16px; display:block; }
+  #stats span { color:var(--muted); font-size:11px; text-transform:uppercase; letter-spacing:.08em; }
+  #hud { left:50%; bottom:18px; transform:translateX(-50%); padding:12px 14px; display:flex; flex-wrap:wrap; gap:10px 16px; align-items:center; justify-content:center; max-width:calc(100vw - 24px); }
+  .modes { display:flex; gap:6px; flex-wrap:wrap; justify-content:center; }
+  button { font:inherit; font-size:13px; font-weight:600; border:1px solid rgba(30,40,70,.12); background:#fff; color:var(--ink); padding:8px 12px; border-radius:12px; cursor:pointer; transition: transform .12s, background .15s, color .15s; }
+  button:hover { transform:translateY(-1px); }
+  button.active { background:var(--ink); color:#fff; border-color:var(--ink); }
+  button.panic { background:#ffe8e0; border-color:#ffc4b0; color:#b23a12; }
+  button.panic:active { transform:scale(.96); }
+  label.ctl { display:flex; align-items:center; gap:8px; font-size:12px; color:var(--muted); font-weight:600; }
+  label.ctl output { min-width:2.2em; color:var(--ink); font-variant-numeric: tabular-nums; }
+  input[type=range] { width:110px; accent-color: var(--accent); }
+  #hint { position:fixed; left:50%; bottom:140px; transform:translateX(-50%); font-size:12px; color:#2b3a55; background:rgba(255,255,255,.65); padding:6px 12px; border-radius:999px; pointer-events:none; transition:opacity .4s; opacity:0; white-space:nowrap; }
+  #loading { position:fixed; inset:0; display:grid; place-items:center; background:#bfe3ff; z-index:5; transition:opacity .5s; }
+  #loading.done { opacity:0; pointer-events:none; }
+  .spinner { width:42px; height:42px; border-radius:50%; border:4px solid rgba(255,255,255,.6); border-top-color:var(--accent); animation:spin .8s linear infinite; margin:0 auto 12px; }
+  @keyframes spin { to { transform:rotate(360deg); } }
+  #err { position:fixed; left:16px; bottom:16px; max-width:420px; background:#fff1f1; color:#8a1c1c; padding:10px 12px; border-radius:12px; font-size:12px; display:none; z-index:6; }
+  @media (max-width: 720px) {
+    #title { top:max(10px, env(safe-area-inset-top)); left:10px; padding:10px 14px; }
+    #title h1 { font-size:16px; }
+    #title p { display:none; }
+    #stats { top:max(10px, env(safe-area-inset-top)); right:10px; padding:8px 12px; gap:12px; }
+    /* Full-width bottom sheet: modes in a 2x2 grid, sliders on one row, so nothing stacks into a tall narrow column. */
+    #hud { left:10px; right:10px; bottom:max(10px, env(safe-area-inset-bottom)); transform:none; max-width:none;
+      padding:10px; gap:8px 10px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1fr); align-items:center; }
+    .modes { grid-column:1 / -1; display:grid; grid-template-columns:1fr 1fr; gap:6px; }
+    .modes button { width:100%; padding:9px 8px; }
+    label.ctl { gap:6px; min-width:0; }
+    label.ctl output { min-width:2.6em; text-align:right; }
+    input[type=range] { flex:1 1 auto; width:auto; min-width:0; }
+    #resetCam { grid-column:1 / -1; padding:8px 10px; white-space:nowrap; }
+    /* Hint sits above the bottom sheet instead of overlapping it. */
+    #hint { bottom:calc(max(10px, env(safe-area-inset-bottom)) + 196px); max-width:calc(100vw - 24px); white-space:normal; text-align:center; }
+  }
+</style>
+<script type="importmap">
+{
+  "imports": {
+    "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+    "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+  }
+}
+</script>
+</head>
+<body>
+<div id="app"></div>
+<div id="loading"><div style="text-align:center"><div class="spinner"></div><div>Loading the crew…</div></div></div>
+<div class="panel" id="title"><h1>Chibi Swarm</h1><p>Drag to orbit · Scroll to zoom · Right-drag to pan</p></div>
+<div class="panel" id="stats"><div><span>Chibis</span><b id="countOut">25</b></div><div><span>FPS</span><b id="fpsOut">–</b></div></div>
+<div class="panel" id="hud">
+  <div class="modes" role="group" aria-label="Behavior">
+    <button data-mode="wander" class="active">Wander</button>
+    <button data-mode="follow">Follow Cursor</button>
+    <button data-mode="orbit">Orbit Ring</button>
+    <button id="scatterBtn" class="panic">Scatter!</button>
+  </div>
+  <label class="ctl">Count <input id="countSlider" type="range" min="5" max="80" step="1" value="25" /><output id="countLabel">25</output></label>
+  <label class="ctl">Speed <input id="speedSlider" type="range" min="0.3" max="2.5" step="0.05" value="1" /><output id="speedLabel">1.0×</output></label>
+  <button id="resetCam">Reset Camera</button>
+</div>
+<div id="hint"></div>
+<div id="err"></div>
+
+<script type="module">
+import * as THREE from 'three';
+import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+import { GLTFLoader } from 'three/addons/loaders/GLTFLoader.js';
+import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
+
+const MAX_COUNT = 80;
+const ARENA_R = 10.5;
+const errBox = document.getElementById('err');
+function showError(msg) { errBox.style.display = 'block'; errBox.textContent = msg; console.error(msg); }
+window.addEventListener('error', (e) => showError('Error: ' + (e.message || e.error)));
+window.addEventListener('unhandledrejection', (e) => showError('Error: ' + (e.reason && e.reason.message || e.reason)));
+
+// ---------- Renderer / scene ----------
+const app = document.getElementById('app');
+const renderer = new THREE.WebGLRenderer({ antialias: true, powerPreference: 'high-performance' });
+renderer.setPixelRatio(Math.min(window.devicePixelRatio, 2));
+renderer.setSize(window.innerWidth, window.innerHeight);
+renderer.shadowMap.enabled = true;
+renderer.shadowMap.type = THREE.PCFSoftShadowMap;
+renderer.toneMapping = THREE.ACESFilmicToneMapping;
+renderer.toneMappingExposure = 1.05;
+renderer.outputColorSpace = THREE.SRGBColorSpace;
+app.appendChild(renderer.domElement);
+
+const scene = new THREE.Scene();
+scene.background = new THREE.Color('#bfe3ff');
+scene.fog = new THREE.Fog('#cfeaff', 26, 60);
+
+const camera = new THREE.PerspectiveCamera(42, window.innerWidth / window.innerHeight, 0.1, 200);
+const CAM_POS = new THREE.Vector3(0, 8.2, 15.5);
+const CAM_TGT = new THREE.Vector3(0, 0.6, 0);
+camera.position.copy(CAM_POS);
+
+const controls = new OrbitControls(camera, renderer.domElement);
+controls.target.copy(CAM_TGT);
+controls.enableDamping = true;
+controls.dampingFactor = 0.08;
+controls.maxPolarAngle = Math.PI * 0.48;
+controls.minDistance = 4;
+controls.maxDistance = 36;
+controls.update();
+
+const pmrem = new THREE.PMREMGenerator(renderer);
+scene.environment = pmrem.fromScene(new RoomEnvironment(), 0.04).texture;
+scene.environmentIntensity = 0.55;
+
+scene.add(new THREE.HemisphereLight('#ffffff', '#9ccf8a', 1.1));
+const sun = new THREE.DirectionalLight('#fff4e0', 2.4);
+sun.position.set(6, 12, 5);
+sun.castShadow = true;
+sun.shadow.mapSize.set(2048, 2048);
+sun.shadow.camera.left = -14; sun.shadow.camera.right = 14;
+sun.shadow.camera.top = 14; sun.shadow.camera.bottom = -14;
+sun.shadow.camera.near = 1; sun.shadow.camera.far = 40;
+sun.shadow.bias = -0.0004;
+sun.shadow.normalBias = 0.02;
+sun.shadow.radius = 4;
+scene.add(sun);
+const fill = new THREE.DirectionalLight('#dbe9ff', 0.5);
+fill.position.set(-6, 5, -6);
+scene.add(fill);
+
+// ---------- Ground / park ----------
+function canvasTexture(size, draw) {
+  const c = document.createElement('canvas'); c.width = c.height = size;
+  draw(c.getContext('2d'), size);
+  const t = new THREE.CanvasTexture(c);
+  t.colorSpace = THREE.SRGBColorSpace;
+  t.anisotropy = 8;
+  return t;
+}
+const grassTex = canvasTexture(512, (g, s) => {
+  g.fillStyle = '#8fd36b'; g.fillRect(0, 0, s, s);
+  for (let i = 0; i < 9000; i++) {
+    const x = Math.random() * s, y = Math.random() * s;
+    g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.06)' : 'rgba(30,90,30,0.07)';
+    g.fillRect(x, y, 2, 3 + Math.random() * 3);
+  }
+});
+grassTex.wrapS = grassTex.wrapT = THREE.RepeatWrapping;
+grassTex.repeat.set(14, 14);
+
+const ground = new THREE.Mesh(new THREE.CircleGeometry(70, 96), new THREE.MeshStandardMaterial({ map: grassTex, roughness: 1 }));
+ground.rotation.x = -Math.PI / 2;
+ground.receiveShadow = true;
+scene.add(ground);
+
+// Arena plaza
+const plazaTex = canvasTexture(1024, (g, s) => {
+  const cx = s / 2;
+  g.fillStyle = '#f6e7c8'; g.fillRect(0, 0, s, s);
+  // subtle rings
+  for (let r = 60; r < cx; r += 64) {
+    g.beginPath(); g.arc(cx, cx, r, 0, Math.PI * 2);
+    g.strokeStyle = 'rgba(190,150,95,0.18)'; g.lineWidth = 3; g.stroke();
+  }
+  // radial seams
+  for (let i = 0; i < 24; i++) {
+    const a = (i / 24) * Math.PI * 2;
+    g.beginPath(); g.moveTo(cx + Math.cos(a) * 60, cx + Math.sin(a) * 60); g.lineTo(cx + Math.cos(a) * cx, cx + Math.sin(a) * cx);
+    g.strokeStyle = 'rgba(190,150,95,0.14)'; g.lineWidth = 3; g.stroke();
+  }
+  for (let i = 0; i < 5000; i++) {
+    g.fillStyle = Math.random() < 0.5 ? 'rgba(255,255,255,0.08)' : 'rgba(120,80,40,0.05)';
+    g.fillRect(Math.random() * s, Math.random() * s, 2, 2);
+  }
+});
+const plaza = new THREE.Mesh(new THREE.CircleGeometry(ARENA_R + 1.2, 128), new THREE.MeshStandardMaterial({ map: plazaTex, roughness: 0.95 }));
+plaza.rotation.x = -Math.PI / 2;
+plaza.position.y = 0.01;
+plaza.receiveShadow = true;
+scene.add(plaza);
+
+const rim = new THREE.Mesh(new THREE.TorusGeometry(ARENA_R + 1.2, 0.16, 12, 160), new THREE.MeshStandardMaterial({ color: '#ffb38a', roughness: 0.6 }));
+rim.rotation.x = Math.PI / 2;
+rim.position.y = 0.08;
+rim.castShadow = true; rim.receiveShadow = true;
+scene.add(rim);
+
+// Decor: chunky trees, bushes, flowers around the arena
+const deco = new THREE.Group();
+scene.add(deco);
+function addTree(x, z, s) {
+  const t = new THREE.Group();
+  const trunk = new THREE.Mesh(new THREE.CylinderGeometry(0.16 * s, 0.22 * s, 1.1 * s, 10), new THREE.MeshStandardMaterial({ color: '#9a6238', roughness: 0.9 }));
+  trunk.position.y = 0.55 * s;
+  const leafMat = new THREE.MeshStandardMaterial({ color: '#4fb35a', roughness: 0.8 });
+  const top = new THREE.Mesh(new THREE.SphereGeometry(0.95 * s, 20, 16), leafMat);
+  top.position.y = 1.75 * s;
+  const top2 = new THREE.Mesh(new THREE.SphereGeometry(0.65 * s, 18, 14), new THREE.MeshStandardMaterial({ color: '#62c768', roughness: 0.8 }));
+  top2.position.set(0.35 * s, 2.35 * s, 0.1 * s);
+  for (const m of [trunk, top, top2]) { m.castShadow = true; m.receiveShadow = true; t.add(m); }
+  t.position.set(x, 0, z);
+  deco.add(t);
+}
+function addBush(x, z, s) {
+  const b = new THREE.Mesh(new THREE.SphereGeometry(0.45 * s, 16, 12), new THREE.MeshStandardMaterial({ color: '#5cbf62', roughness: 0.85 }));
+  b.scale.y = 0.75; b.position.set(x, 0.3 * s, z); b.castShadow = true; b.receiveShadow = true;
+  deco.add(b);
+}
+const flowerColors = ['#ff6f91', '#ffd166', '#ffffff', '#b892ff', '#ff9f68'];
+function addFlower(x, z) {
+  const f = new THREE.Mesh(new THREE.SphereGeometry(0.09, 8, 6), new THREE.MeshStandardMaterial({ color: flowerColors[(Math.random() * flowerColors.length) | 0], roughness: 0.7 }));
+  f.position.set(x, 0.08, z);
+  deco.add(f);
+}
+for (let i = 0; i < 16; i++) {
+  const a = (i / 16) * Math.PI * 2 + 0.2;
+  const r = ARENA_R + 3.2 + (i % 3) * 1.3;
+  addTree(Math.cos(a) * r, Math.sin(a) * r, 0.9 + ((i * 7) % 5) * 0.12);
+}
+for (let i = 0; i < 22; i++) {
+  const a = (i / 22) * Math.PI * 2 + 0.05;
+  const r = ARENA_R + 1.9 + (i % 2) * 0.5;
+  addBush(Math.cos(a) * r, Math.sin(a) * r, 0.8 + (i % 3) * 0.2);
+}
+for (let i = 0; i < 120; i++) {
+  const a = Math.random() * Math.PI * 2;
+  const r = ARENA_R + 1.6 + Math.random() * 6;
+  addFlower(Math.cos(a) * r, Math.sin(a) * r);
+}
+
+// Clouds
+const cloudMat = new THREE.MeshStandardMaterial({ color: '#ffffff', roughness: 1, emissive: '#ffffff', emissiveIntensity: 0.15 });
+const clouds = [];
+for (let i = 0; i < 7; i++) {
+  const c = new THREE.Group();
+  const n = 3 + (i % 3);
+  for (let k = 0; k < n; k++) {
+    const s = new THREE.Mesh(new THREE.SphereGeometry(0.8 + Math.random() * 0.6, 14, 10), cloudMat);
+    s.position.set(k * 0.9 - n * 0.4, Math.random() * 0.3, Math.random() * 0.4);
+    s.scale.y = 0.7;
+    c.add(s);
+  }
+  const a = (i / 7) * Math.PI * 2;
+  c.position.set(Math.cos(a) * 26, 9 + Math.random() * 3, Math.sin(a) * 26);
+  c.userData.speed = 0.15 + Math.random() * 0.2;
+  scene.add(c); clouds.push(c);
+}
+
+// ---------- Target ring (follow / gather) ----------
+const targetRing = new THREE.Group();
+const ringMat = new THREE.MeshBasicMaterial({ color: '#ff7a45', transparent: true, opacity: 0.9, depthWrite: false });
+const ringMesh = new THREE.Mesh(new THREE.RingGeometry(0.55, 0.72, 48), ringMat);
+ringMesh.rotation.x = -Math.PI / 2;
+const ringMesh2 = new THREE.Mesh(new THREE.RingGeometry(0.2, 0.3, 32), new THREE.MeshBasicMaterial({ color: '#ffd166', transparent: true, opacity: 0.9, depthWrite: false }));
+ringMesh2.rotation.x = -Math.PI / 2;
+targetRing.add(ringMesh, ringMesh2);
+targetRing.position.y = 0.03;
+targetRing.visible = false;
+scene.add(targetRing);
+const target = new THREE.Vector3(0, 0, 0);
+let targetPulse = 0;
+
+// Orbit guide ring
+const orbitGuide = new THREE.Mesh(new THREE.RingGeometry(1, 1.06, 128), new THREE.MeshBasicMaterial({ color: '#ffffff', transparent: true, opacity: 0.0, depthWrite: false }));
+orbitGuide.rotation.x = -Math.PI / 2;
+orbitGuide.position.y = 0.025;
+scene.add(orbitGuide);
+
+// ---------- Blob shadows & dust ----------
+const blobTex = canvasTexture(128, (g, s) => {
+  const grd = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  grd.addColorStop(0, 'rgba(20,30,20,0.55)');
+  grd.addColorStop(0.55, 'rgba(20,30,20,0.28)');
+  grd.addColorStop(1, 'rgba(20,30,20,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, s, s);
+});
+blobTex.colorSpace = THREE.NoColorSpace;
+const blobGeo = new THREE.PlaneGeometry(1, 1);
+const blobs = new THREE.InstancedMesh(blobGeo, new THREE.MeshBasicMaterial({ map: blobTex, transparent: true, depthWrite: false }), MAX_COUNT);
+blobs.renderOrder = 1;
+blobs.frustumCulled = false;
+blobs.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(blobs);
+
+const DUST_MAX = 400;
+const dustTex = canvasTexture(64, (g, s) => {
+  const grd = g.createRadialGradient(s/2, s/2, 0, s/2, s/2, s/2);
+  grd.addColorStop(0, 'rgba(255,250,240,0.9)');
+  grd.addColorStop(1, 'rgba(255,250,240,0)');
+  g.fillStyle = grd; g.fillRect(0, 0, s, s);
+});
+const dust = new THREE.InstancedMesh(new THREE.PlaneGeometry(1, 1), new THREE.MeshBasicMaterial({ map: dustTex, transparent: true, depthWrite: false, opacity: 0.85 }), DUST_MAX);
+dust.frustumCulled = false;
+dust.renderOrder = 2;
+dust.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+scene.add(dust);
+const dustParts = Array.from({ length: DUST_MAX }, () => ({ life: 0, max: 1, x: 0, y: 0, z: 0, vx: 0, vy: 0, vz: 0, size: 0.1 }));
+let dustCursor = 0;
+function spawnDust(x, z, strength) {
+  const n = 2;
+  for (let i = 0; i < n; i++) {
+    const p = dustParts[dustCursor]; dustCursor = (dustCursor + 1) % DUST_MAX;
+    const a = Math.random() * Math.PI * 2;
+    p.life = p.max = 0.45 + Math.random() * 0.25;
+    p.x = x + Math.cos(a) * 0.12; p.z = z + Math.sin(a) * 0.12; p.y = 0.05;
+    p.vx = Math.cos(a) * (0.5 + Math.random() * 0.5) * strength;
+    p.vz = Math.sin(a) * (0.5 + Math.random() * 0.5) * strength;
+    p.vy = 0.35 + Math.random() * 0.3;
+    p.size = (0.12 + Math.random() * 0.1) * strength;
+  }
+}
+
+// ---------- Characters ----------
+const characters = [];
+let template = null;
+let mode = 'wander';
+let speedMul = 1;
+let desiredCount = 25;
+let panicTime = 0;
+
+function rand(a, b) { return a + Math.random() * (b - a); }
+
+function makeCharacter(i) {
+  const root = new THREE.Group();        // position + heading
+  const visual = new THREE.Group();      // procedural run cycle
+  const model = template.clone(true);
+  model.traverse((o) => { if (o.isMesh) { o.castShadow = true; o.receiveShadow = true; } });
+  visual.add(model);
+  root.add(visual);
+  const scale = rand(0.86, 1.12);
+  root.scale.setScalar(scale);
+  const a = Math.random() * Math.PI * 2;
+  const r = Math.sqrt(Math.random()) * (ARENA_R - 1.5);
+  root.position.set(Math.cos(a) * r, 0, Math.sin(a) * r);
+  const heading = Math.random() * Math.PI * 2;
+  root.rotation.y = heading;
+  scene.add(root);
+  return {
+    root, visual, scale,
+    heading,
+    vx: Math.sin(heading), vz: Math.cos(heading),
+    speed: 0,
+    baseSpeed: rand(1.5, 2.2),
+    phase: Math.random() * Math.PI * 2,
+    wanderAngle: heading,
+    orbitOffset: 0,
+    orbitDir: 1,
+    prevSin: 0,
+    radius: 0.36 * scale,
+    pop: 0, // spawn pop-in
+  };
+}
+
+function setCount(n) {
+  n = Math.max(5, Math.min(MAX_COUNT, n | 0));
+  desiredCount = n;
+  while (characters.length < n) characters.push(makeCharacter(characters.length));
+  while (characters.length > n) {
+    const c = characters.pop();
+    scene.remove(c.root);
+  }
+  // re-space orbit slots
+  characters.forEach((c, i) => { c.slot = i; });
+  document.getElementById('countOut').textContent = String(characters.length);
+  document.getElementById('countLabel').textContent = String(characters.length);
+}
+
+// ---------- Loading ----------
+const loader = new GLTFLoader();
+function onLoaded(gltf) {
+  template = gltf.scene;
+  // Ensure feet at y=0 and centered (the optimized file already is, this is a safety net).
+  const box = new THREE.Box3().setFromObject(template);
+  const center = box.getCenter(new THREE.Vector3());
+  template.position.x -= center.x;
+  template.position.z -= center.z;
+  template.position.y -= box.min.y;
+  const wrapper = new THREE.Group();
+  wrapper.add(template);
+  template = wrapper;
+  setCount(desiredCount);
+  document.getElementById('loading').classList.add('done');
+  window.__swarmReady = true;
+}
+loader.load('./character.glb', onLoaded, undefined, (e) => showError('Could not load character.glb: ' + e));
+
+// ---------- Input / HUD ----------
+const hint = document.getElementById('hint');
+let hintTimer = 0;
+function showHint(text, secs = 3) { hint.textContent = text; hint.style.opacity = '1'; hintTimer = secs; }
+
+document.querySelectorAll('button[data-mode]').forEach((btn) => {
+  btn.addEventListener('click', () => {
+    mode = btn.dataset.mode;
+    panicTime = 0;
+    document.querySelectorAll('button[data-mode]').forEach((b) => b.classList.toggle('active', b === btn));
+    targetRing.visible = mode === 'follow';
+    if (mode === 'follow') showHint('Move or click on the ground and everyone sprints there');
+    if (mode === 'orbit') {
+      // assign direction and order by current angle for a tidy parade
+      const sorted = [...characters].sort((a, b) => Math.atan2(a.root.position.x, a.root.position.z) - Math.atan2(b.root.position.x, b.root.position.z));
+      sorted.forEach((c, i) => { c.slot = i; });
+    }
+    btn.blur();
+  });
+});
+document.getElementById('scatterBtn').addEventListener('click', (e) => {
+  panicTime = 2.2;
+  for (const c of characters) {
+    const p = c.root.position;
+    let dx = p.x, dz = p.z;
+    const d = Math.hypot(dx, dz);
+    if (d < 0.3) { const a = Math.random() * Math.PI * 2; dx = Math.cos(a); dz = Math.sin(a); }
+    const a = Math.atan2(dx, dz) + rand(-0.5, 0.5);
+    c.panicAngle = a;
+    c.vx = Math.sin(a) * 6; c.vz = Math.cos(a) * 6;
+  }
+  showHint('Aaah! Scatter!', 1.6);
+  e.currentTarget.blur();
+});
+document.getElementById('countSlider').addEventListener('input', (e) => { if (template) setCount(+e.target.value); else desiredCount = +e.target.value; document.getElementById('countLabel').textContent = e.target.value; });
+document.getElementById('speedSlider').addEventListener('input', (e) => { speedMul = +e.target.value; document.getElementById('speedLabel').textContent = speedMul.toFixed(1) + '×'; });
+document.getElementById('resetCam').addEventListener('click', (e) => {
+  camera.position.copy(CAM_POS); controls.target.copy(CAM_TGT); controls.update(); e.currentTarget.blur();
+});
+
+const raycaster = new THREE.Raycaster();
+const groundPlane = new THREE.Plane(new THREE.Vector3(0, 1, 0), -0.01);
+const pointerNdc = new THREE.Vector2();
+let pointerDown = null;
+function pointToGround(ev) {
+  const rect = renderer.domElement.getBoundingClientRect();
+  pointerNdc.x = ((ev.clientX - rect.left) / rect.width) * 2 - 1;
+  pointerNdc.y = -((ev.clientY - rect.top) / rect.height) * 2 + 1;
+  raycaster.setFromCamera(pointerNdc, camera);
+  const hit = new THREE.Vector3();
+  if (!raycaster.ray.intersectPlane(groundPlane, hit)) return null;
+  const d = Math.hypot(hit.x, hit.z);
+  if (d > ARENA_R - 0.4) { hit.x *= (ARENA_R - 0.4) / d; hit.z *= (ARENA_R - 0.4) / d; }
+  return hit;
+}
+renderer.domElement.addEventListener('pointermove', (ev) => {
+  if (mode !== 'follow') return;
+  if (ev.pointerType === 'mouse' || ev.buttons) {
+    // while orbiting with right/middle drag, don't retarget
+    if (ev.buttons && ev.buttons !== 1) return;
+    const hit = pointToGround(ev);
+    if (hit) { target.copy(hit); targetRing.visible = true; }
+  }
+});
+renderer.domElement.addEventListener('pointerdown', (ev) => { pointerDown = { x: ev.clientX, y: ev.clientY, b: ev.button }; });
+renderer.domElement.addEventListener('pointerup', (ev) => {
+  if (!pointerDown || pointerDown.b !== 0) { pointerDown = null; return; }
+  const moved = Math.hypot(ev.clientX - pointerDown.x, ev.clientY - pointerDown.y);
+  pointerDown = null;
+  if (moved > 6) return; // it was an orbit drag
+  const hit = pointToGround(ev);
+  if (!hit) return;
+  if (mode !== 'follow') {
+    mode = 'follow';
+    document.querySelectorAll('button[data-mode]').forEach((b) => b.classList.toggle('active', b.dataset.mode === 'follow'));
+    showHint('Gathering! Move the cursor to lead them around');
+  }
+  target.copy(hit);
+  targetRing.visible = true;
+  targetPulse = 1;
+});
+
+window.addEventListener('resize', () => {
+  camera.aspect = window.innerWidth / window.innerHeight;
+  camera.updateProjectionMatrix();
+  renderer.setSize(window.innerWidth, window.innerHeight);
+});
+
+// ---------- Simulation ----------
+function angleLerp(a, b, t) {
+  let d = b - a;
+  while (d > Math.PI) d -= Math.PI * 2;
+  while (d < -Math.PI) d += Math.PI * 2;
+  return a + d * t;
+}
+
+const tmpM = new THREE.Matrix4();
+const tmpQ = new THREE.Quaternion();
+const tmpS = new THREE.Vector3();
+const tmpP = new THREE.Vector3();
+const flatQ = new THREE.Quaternion().setFromEuler(new THREE.Euler(-Math.PI / 2, 0, 0));
+
+function orbitRadius() {
+  const n = Math.max(1, characters.length);
+  return THREE.MathUtils.clamp((n * 0.95) / (Math.PI * 2), 2.4, ARENA_R - 1.6);
+}
+
+function update(dt, time) {
+  const n = characters.length;
+  if (panicTime > 0) panicTime -= dt;
+  const panicking = panicTime > 0;
+  const ringR = orbitRadius();
+
+  // desired velocities
+  for (let i = 0; i < n; i++) {
+    const c = characters[i];
+    const p = c.root.position;
+    let dx = 0, dz = 0;       // desired direction
+    let desiredSpeed = c.baseSpeed * speedMul;
+
+    if (panicking) {
+      dx = Math.sin(c.panicAngle); dz = Math.cos(c.panicAngle);
+      desiredSpeed = c.baseSpeed * speedMul * 2.6;
+    } else if (mode === 'wander') {
+      c.wanderAngle += rand(-1, 1) * 2.2 * dt;
+      dx = Math.sin(c.wanderAngle); dz = Math.cos(c.wanderAngle);
+    } else if (mode === 'follow') {
+      const tx = target.x - p.x, tz = target.z - p.z;
+      const d = Math.hypot(tx, tz);
+      // personal spot around the target so they mill about instead of stacking
+      const spotA = (c.slot / Math.max(1, n)) * Math.PI * 2 + time * 0.6;
+      const spotR = 0.55 + Math.sqrt(n) * 0.22;
+      const sx = target.x + Math.cos(spotA) * spotR * 0.6 - p.x;
+      const sz = target.z + Math.sin(spotA) * spotR * 0.6 - p.z;
+      if (d > spotR + 0.6) { dx = tx / d; dz = tz / d; desiredSpeed *= 1.9; }
+      else {
+        const sd = Math.hypot(sx, sz);
+        dx = sx / (sd + 1e-4); dz = sz / (sd + 1e-4);
+        desiredSpeed *= THREE.MathUtils.clamp(sd / 0.8, 0.25, 1.0);
+      }
+    } else if (mode === 'orbit') {
+      // position on ring + look-ahead along tangent
+      const rr = Math.hypot(p.x, p.z);
+      const ang = rr > 1e-3 ? Math.atan2(p.x, p.z) : c.heading;
+      // tangent for increasing angle, plus radial correction toward the ring
+      const tx = Math.cos(ang), tz = -Math.sin(ang);
+      const radial = rr > 1e-3 ? THREE.MathUtils.clamp((ringR - rr) * 0.9, -1.4, 1.4) : 1.4;
+      const rx = rr > 1e-3 ? p.x / rr : Math.sin(c.heading);
+      const rz = rr > 1e-3 ? p.z / rr : Math.cos(c.heading);
+      dx = tx + rx * radial; dz = tz + rz * radial;
+      const dl = Math.hypot(dx, dz) || 1;
+      dx /= dl; dz /= dl;
+      desiredSpeed *= 1.25;
+    }
+
+    // boundary steering
+    const r = Math.hypot(p.x, p.z);
+    const edge = ARENA_R - 1.0;
+    if (r > edge) {
+      const k = Math.min(3, (r - edge) * 1.6 + 0.6);
+      dx += (-p.x / r) * k; dz += (-p.z / r) * k;
+      if (mode === 'wander') c.wanderAngle = Math.atan2(-p.x + rand(-0.3, 0.3), -p.z + rand(-0.3, 0.3));
+      if (panicking) c.panicAngle = Math.atan2(-p.x, -p.z) + rand(-0.6, 0.6);
+    }
+
+    // separation (boids)
+    let sx = 0, sz = 0;
+    for (let j = 0; j < n; j++) {
+      if (j === i) continue;
+      const o = characters[j];
+      const ox = p.x - o.root.position.x, oz = p.z - o.root.position.z;
+      const minD = (c.radius + o.radius) * 1.75;
+      const d2 = ox * ox + oz * oz;
+      if (d2 < minD * minD && d2 > 1e-6) {
+        const d = Math.sqrt(d2);
+        const w = (minD - d) / minD;
+        sx += (ox / d) * w; sz += (oz / d) * w;
+      } else if (d2 <= 1e-6) { sx += rand(-1, 1); sz += rand(-1, 1); }
+    }
+    dx += sx * 1.8; dz += sz * 1.8;
+
+    const dl = Math.hypot(dx, dz);
+    if (dl > 1e-5) { dx /= dl; dz /= dl; } else { dx = Math.sin(c.heading); dz = Math.cos(c.heading); }
+
+    // smooth velocity
+    const accel = panicking ? 10 : 4.5;
+    const k = 1 - Math.exp(-accel * dt);
+    c.vx += (dx * desiredSpeed - c.vx) * k;
+    c.vz += (dz * desiredSpeed - c.vz) * k;
+  }
+
+  // integrate + animate
+  for (let i = 0; i < n; i++) {
+    const c = characters[i];
+    const p = c.root.position;
+    p.x += c.vx * dt;
+    p.z += c.vz * dt;
+    const r = Math.hypot(p.x, p.z);
+    if (r > ARENA_R + 0.2) { p.x *= (ARENA_R + 0.2) / r; p.z *= (ARENA_R + 0.2) / r; }
+
+    const spd = Math.hypot(c.vx, c.vz);
+    c.speed = spd;
+    if (spd > 0.05) {
+      const targetHeading = Math.atan2(c.vx, c.vz);
+      c.heading = angleLerp(c.heading, targetHeading, 1 - Math.exp(-9 * dt));
+    }
+    c.root.rotation.y = c.heading;
+
+    // run cycle, phase tied to movement speed
+    const strideRate = 5.2 + spd * 2.6;
+    c.phase += dt * strideRate * THREE.MathUtils.clamp(spd / 1.2, 0.15, 2.2);
+    const moveAmt = THREE.MathUtils.clamp(spd / 1.4, 0, 1.6);
+    const s = Math.sin(c.phase);
+    const hopRaw = Math.abs(s);                  // 0 at foot contact, 1 at apex
+    const hop = hopRaw * 0.16 * Math.min(1.2, moveAmt) * (panicking ? 1.35 : 1);
+    const idleBob = (1 - Math.min(1, moveAmt)) * (Math.sin(time * 2.2 + c.phase) * 0.5 + 0.5) * 0.015;
+
+    // landing detection: hopRaw crosses near zero (sin crosses zero)
+    if (c.prevSin !== 0 && Math.sign(s) !== Math.sign(c.prevSin) && spd > 0.6) {
+      spawnDust(p.x - Math.sin(c.heading) * 0.1, p.z - Math.cos(c.heading) * 0.1, Math.min(1.4, 0.6 + spd * 0.25) * c.scale);
+      c.land = 1;
+    }
+    c.prevSin = s;
+    c.land = Math.max(0, (c.land || 0) - dt * 6);
+
+    const v = c.visual;
+    v.position.y = hop + idleBob;
+    // waddle roll side to side
+    v.rotation.z = Math.sin(c.phase) * 0.13 * Math.min(1.2, moveAmt);
+    // forward lean proportional to speed (positive X rotation tips the top toward +Z = forward)
+    const leanTarget = 0.2 * Math.min(1.5, spd / 2.2);
+    v.rotation.x += (leanTarget - v.rotation.x) * (1 - Math.exp(-8 * dt));
+    // squash on landing, slight stretch at apex
+    const contact = Math.pow(1 - hopRaw, 6) * Math.min(1, moveAmt);
+    const squash = contact * 0.14 + c.land * 0.05;
+    const stretch = hopRaw * 0.05 * Math.min(1, moveAmt);
+    c.pop = Math.min(1, c.pop + dt * 3);
+    const popScale = 0.2 + 0.8 * (1 - Math.pow(1 - c.pop, 3)) + Math.sin(c.pop * Math.PI) * 0.08;
+    v.scale.set((1 + squash * 0.7 - stretch * 0.5) * popScale, (1 - squash + stretch) * popScale, (1 + squash * 0.7 - stretch * 0.5) * popScale);
+
+    // blob shadow
+    const blobScale = c.scale * (0.95 - hop * 1.2);
+    tmpP.set(p.x, 0.022, p.z);
+    tmpS.set(blobScale * 1.15, blobScale * 1.0, 1);
+    tmpM.compose(tmpP, flatQ, tmpS);
+    blobs.setMatrixAt(i, tmpM);
+  }
+  for (let i = n; i < MAX_COUNT; i++) {
+    tmpM.makeScale(0, 0, 0);
+    blobs.setMatrixAt(i, tmpM);
+  }
+  blobs.instanceMatrix.needsUpdate = true;
+
+  // dust
+  const camQ = camera.quaternion;
+  for (let i = 0; i < DUST_MAX; i++) {
+    const d = dustParts[i];
+    if (d.life <= 0) { tmpM.makeScale(0, 0, 0); dust.setMatrixAt(i, tmpM); continue; }
+    d.life -= dt;
+    d.x += d.vx * dt; d.y += d.vy * dt; d.z += d.vz * dt;
+    d.vy -= dt * 0.4;
+    const t = Math.max(0, d.life / d.max);
+    const sz = d.size * (1.6 - t * 0.6) * Math.min(1, t * 3);
+    tmpP.set(d.x, d.y, d.z);
+    tmpS.set(sz, sz, sz);
+    tmpM.compose(tmpP, camQ, tmpS);
+    dust.setMatrixAt(i, tmpM);
+  }
+  dust.instanceMatrix.needsUpdate = true;
+
+  // target ring
+  if (targetRing.visible) {
+    targetRing.position.x = target.x; targetRing.position.z = target.z;
+    targetPulse = Math.max(0, targetPulse - dt * 2);
+    const pulse = 1 + Math.sin(time * 5) * 0.06 + targetPulse * 0.6;
+    targetRing.scale.setScalar(pulse);
+    ringMesh.rotation.z += dt * 1.5;
+  }
+  const guideTarget = mode === 'orbit' && !panicking ? 0.55 : 0;
+  orbitGuide.material.opacity += (guideTarget - orbitGuide.material.opacity) * (1 - Math.exp(-5 * dt));
+  orbitGuide.scale.setScalar(ringR);
+
+  for (const cl of clouds) {
+    cl.position.x += cl.userData.speed * dt;
+    if (cl.position.x > 34) cl.position.x = -34;
+  }
+
+  if (hintTimer > 0) { hintTimer -= dt; if (hintTimer <= 0) hint.style.opacity = '0'; }
+}
+
+// ---------- Loop ----------
+const clock = new THREE.Clock();
+let fpsAccum = 0, fpsFrames = 0;
+let simTime = 0;
+renderer.setAnimationLoop(() => {
+  const dt = Math.min(clock.getDelta(), 0.05);
+  simTime += dt;
+  if (template) update(dt, simTime);
+  controls.update();
+  renderer.render(scene, camera);
+  fpsAccum += dt; fpsFrames++;
+  if (fpsAccum >= 0.5) {
+    document.getElementById('fpsOut').textContent = String(Math.round(fpsFrames / fpsAccum));
+    fpsAccum = 0; fpsFrames = 0;
+  }
+  window.__swarmFrames = (window.__swarmFrames || 0) + 1;
+});
+
+window.__swarm = {
+  get count() { return characters.length; },
+  get mode() { return mode; },
+  positions: () => characters.map((c) => [c.root.position.x, c.root.position.y, c.root.position.z, c.heading]),
+};
+</script>
+</body>
+</html>
