@@ -84,3 +84,25 @@ body.index .idx-empty{color:var(--mx-muted)}
 body.index footer{background:rgba(5,9,6,.55);border-top-color:var(--mx-line)}
 body.index footer span{color:var(--mx-muted)}
 body.index footer .hub-link{color:var(--mx-green-soft)}
+
+/* GitHub icon links and clickable rows. */
+.icon-sprite{position:absolute;width:0;height:0;overflow:hidden}
+.gh-icon{display:block;width:18px;height:18px;flex:none;fill:currentColor}
+body.index .nav-github{display:inline-flex;align-items:center;gap:.42em;position:relative;color:var(--mx-text);opacity:1}
+body.index .nav-github .gh-icon{color:var(--mx-dim)}
+body.index .nav-github:hover,
+body.index .nav-github:focus-visible{color:var(--mx-green);opacity:1}
+body.index .nav-github:hover .gh-icon,
+body.index .nav-github:focus-visible .gh-icon{color:var(--mx-green)}
+body.index .c-src a{display:inline-flex;align-items:center;justify-content:center;position:relative;vertical-align:middle;width:30px;height:30px;margin:-6px -6px -6px 0;border-radius:6px;color:var(--mx-dim);text-decoration:none;transform:translateY(-1px)}
+body.index .c-src a:hover,
+body.index .c-src a:focus-visible{color:var(--mx-green);text-decoration:none}
+body.index .nav-github:focus-visible,
+body.index .c-src a:focus-visible{outline:2px solid var(--mx-green);outline-offset:2px;border-radius:4px}
+body.index .idx-row{cursor:pointer}
+@media (max-width:768px){
+  body.index .nav-links li:nth-child(3){display:list-item}
+  body.index .nav-links a.nav-github{height:44px;margin:-12px 0}
+  body.index .idx td.c-src{overflow:visible}
+  body.index .c-src a{width:44px;height:44px;margin:-13px -10px -13px 0}
+}
