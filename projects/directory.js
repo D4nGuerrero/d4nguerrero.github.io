@@ -18,12 +18,4 @@ document.addEventListener('keydown', (e) => {
   if (e.key === '/' && document.activeElement !== search) { e.preventDefault(); search.focus(); }
   if (e.key === 'Escape' && document.activeElement === search) { search.value = ''; update(); search.blur(); }
 });
-for (const row of rows) {
-  row.addEventListener('click', (event) => {
-    if (event.defaultPrevented || event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
-    if (event.target.closest('a, button, input, select, textarea, label')) return;
-    const link = row.querySelector('.c-path a');
-    if (link) window.location.href = link.href;
-  });
-}
 update();
