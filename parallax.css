@@ -41,6 +41,36 @@
   }
 }
 
+/* ─── Daytime artwork (theme.js) ─────────────────────────────────── */
+:root[data-theme="light"] {
+  --art-0: url("images/parallax0-day.webp");
+  --art-1: url("images/parallax1-day.webp");
+  --art-2: url("images/parallax2-day.webp");
+  --art-3: url("images/parallax3-day.webp");
+  --art-4: url("images/parallax4-day.webp");
+  --art-5: url("images/parallax5-day.webp");
+  --art-6: url("images/parallax6-day.webp");
+  --art-7: url("images/parallax7-day.webp");
+  --art-8: url("images/parallax8-day.webp");
+}
+@media (orientation: portrait) {
+  :root[data-theme="light"] {
+    --art-0: url("images/parallax0-day-portrait.webp");
+    --art-1: url("images/parallax1-day-portrait.webp");
+    --art-2: url("images/parallax2-day-portrait.webp");
+    --art-3: url("images/parallax3-day-portrait.webp");
+    --art-4: url("images/parallax4-day-portrait.webp");
+    --art-5: url("images/parallax5-day-portrait.webp");
+    --art-6: url("images/parallax6-day-portrait.webp");
+    --art-7: url("images/parallax7-day-portrait.webp");
+    --art-8: url("images/parallax8-day-portrait.webp");
+  }
+}
+/* Less darkening on the way down, or midday turns murky. */
+:root[data-theme="light"] .parallax-scrim {
+  --scrim-max-opacity: 0.12 !important;
+}
+
 /* ─── Address bar hold (touch devices) ───────────────────────────── */
 html.hold-address-bar {
   --page-timeline: --body-scroll;
@@ -64,7 +94,7 @@ html.hold-address-bar body {
 }
 
 /* ─── Paused while pinch-zoomed (touch devices) ──────────────────── */
-html.hero-paused :is(.parallax-layer, .parallax-scrim, .meditation-character, .sinister-face, .sinister-eyes, .scroll-cue-line) {
+html.hero-paused :is(.parallax-layer, .parallax-scrim, .meditation-character, .scroll-face, .face-eyes, .scroll-cue-line) {
   animation-play-state: paused !important;
 }
 

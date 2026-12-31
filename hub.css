@@ -8,7 +8,7 @@ h3,.monopoly-header h3{font-family:var(--font-ui);font-size:1.35rem;font-weight:
 .nav-logo{font-family:var(--font-ui);letter-spacing:-.04em;font-size:1.15rem;font-weight:700}
 nav{padding:16px clamp(16px,4vw,48px)}
 nav::before{background:rgba(16,17,20,.94)}
-.nav-links{align-items:center;gap:clamp(8px,1.5vw,18px)}
+.nav-links{align-items:center;gap:clamp(0px,.6vw,8px)}
 .nav-links a{font-family:var(--font-ui);font-size:.88rem;letter-spacing:0;text-transform:none;display:inline-flex;align-items:center;gap:.45em}
 .hero-domain{font-size:clamp(3rem,10vw,7rem);letter-spacing:.02em;text-shadow:0 3px 28px #0009}
 .hero-tagline{letter-spacing:.13em;color:#fff;font-size:clamp(.65rem,2vw,.9rem);text-shadow:0 2px 8px #000}
@@ -74,14 +74,15 @@ a:focus-visible,button:focus-visible,input:focus-visible,img[tabindex]:focus-vis
 .meditation-hero{padding-top:0;justify-content:center;align-items:center;overflow:visible}
 .meditation-character{position:relative;aspect-ratio:803/1037;height:clamp(125px,36svh,300px);max-width:72vw;animation:meditate-float 5s ease-in-out infinite;transform-origin:center; margin-bottom:12svh}
 .meditation-character img{display:block;width:100%;height:100%;object-fit:contain;filter:drop-shadow(0 12px 18px #0004)}
-/* Turns sinister just before the hills cover the face, and calm again on the way back up */
-.sinister-face{position:absolute;inset:0;width:100%;height:100%;opacity:0}
+/* Changes expression just before the hills cover the face, and calms down on the way back up */
+:root:not([data-face=sinister]) .face-sinister,[data-face=sinister] .face-poker{display:none}
+.scroll-face{position:absolute;inset:0;width:100%;height:100%;opacity:0}
 @supports(animation-timeline:scroll()){
-  .sinister-face{animation:sinister-in 1ms linear both;animation-timeline:var(--page-timeline);animation-range:53svh 54.5svh}
-  .sinister-eyes{transform-origin:360px 228px;animation:sinister-eyes 1ms linear both;animation-timeline:var(--page-timeline);animation-range:53svh 56svh}
+  .scroll-face{animation:face-in 1ms linear both;animation-timeline:var(--page-timeline);animation-range:53svh 54.5svh}
+  .face-eyes{transform-origin:360px 240px;animation:face-eyes 1ms linear both;animation-timeline:var(--page-timeline);animation-range:53svh 56svh}
 }
-@keyframes sinister-in{to{opacity:1}}
-@keyframes sinister-eyes{from{transform:scaleY(.25)}}
+@keyframes face-in{to{opacity:1}}
+@keyframes face-eyes{from{transform:scaleY(.25)}}
 @keyframes meditate-float{0%,100%{transform:translateY(0)}50%{transform:translateY(-16px)}}
 .about-heading{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,.68fr);align-items:center;gap:clamp(8px,3vw,32px);margin-bottom:clamp(12px,2vw,28px);min-height:clamp(170px,28vw,285px)}
 .about-heading-copy{position:relative;z-index:1;align-self:center}
@@ -152,7 +153,13 @@ a:focus-visible,button:focus-visible,input:focus-visible,img[tabindex]:focus-vis
 /* Header: 44px tap areas without making the bar taller */
 .nav-links li{display:flex}
 .nav-links a{min-height:44px;margin-block:-10px}
-.nav-links .nav-icon{justify-content:center;width:44px;margin-right:-12px}
+.nav-links .nav-icon{justify-content:center;width:44px}
+.nav-links li:last-child .nav-icon{margin-right:-12px}
+/* Shows what a press switches to: sun at night, moon by day */
+.theme-toggle{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
+.theme-toggle[hidden],:root:not([data-theme=light]) .icon-moon,[data-theme=light] .icon-sun{display:none}
+@media(hover:hover){.theme-toggle:hover{opacity:.5}}
+.nav-icon.theme-toggle svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nav-icon svg{width:20px;height:20px;fill:currentColor}
 /* No scroll fade under reduced motion, so the bar stays solid */
 @media(prefers-reduced-motion:reduce){nav::before{opacity:1}}

@@ -15,23 +15,26 @@
   var ctx = canvas.getContext('2d');
   var W = 0, H = 0;
 
-  function makeSprite(soft) {
+  function makeSprite(soft, rgb) {
     var c = document.createElement('canvas'); c.width = c.height = 64;
     var g = c.getContext('2d');
     var grad = g.createRadialGradient(32, 32, 0, 32, 32, 32);
     if (soft) {
-      grad.addColorStop(0, 'rgba(255,255,255,0.85)');
-      grad.addColorStop(0.4, 'rgba(255,255,255,0.35)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      grad.addColorStop(0, 'rgba(' + rgb + ',0.85)');
+      grad.addColorStop(0.4, 'rgba(' + rgb + ',0.35)');
+      grad.addColorStop(1, 'rgba(' + rgb + ',0)');
     } else {
-      grad.addColorStop(0, 'rgba(255,255,255,1)');
-      grad.addColorStop(0.5, 'rgba(255,255,255,0.9)');
-      grad.addColorStop(1, 'rgba(255,255,255,0)');
+      grad.addColorStop(0, 'rgba(' + rgb + ',1)');
+      grad.addColorStop(0.5, 'rgba(' + rgb + ',0.9)');
+      grad.addColorStop(1, 'rgba(' + rgb + ',0)');
     }
     g.fillStyle = grad; g.fillRect(0, 0, 64, 64);
     return c;
   }
-  var sharp = makeSprite(false), soft = makeSprite(true);
+  var sharp = makeSprite(false, '255,255,255'), soft = makeSprite(true, '255,255,255');
+  // White flakes vanish on the light page, so they turn blue-gray below the hero.
+  var sharpDay = makeSprite(false, '120,150,185'), softDay = makeSprite(true, '120,150,185');
+  var page = document.getElementById('main');
 
   function resize() {
     var dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -83,6 +86,7 @@
     var decay = Math.pow(0.92, dt * 60);
     wind.x *= decay; wind.y *= decay;
     var lerp = 1 - Math.pow(0.94, dt * 60);
+    var pageTop = document.documentElement.dataset.theme === 'light' ? page.getBoundingClientRect().top : Infinity;
     for (var i = 0; i < flakes.length; i++) {
       var f = flakes[i];
       var dx = f.x - mouse.x, dy = f.y - mouse.y;
@@ -98,7 +102,8 @@
       if (f.x > W + 20) f.x = -20; else if (f.x < -20) f.x = W + 20;
       ctx.globalAlpha = f.alpha;
       var s = f.size * 2;
-      ctx.drawImage(f.depth === 2 ? soft : sharp, f.x - s / 2, f.y - s / 2, s, s);
+      var day = f.y > pageTop;
+      ctx.drawImage(f.depth === 2 ? (day ? softDay : soft) : (day ? sharpDay : sharp), f.x - s / 2, f.y - s / 2, s, s);
     }
     ctx.globalAlpha = 1;
     requestAnimationFrame(step);

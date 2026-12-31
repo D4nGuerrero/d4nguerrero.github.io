@@ -22,12 +22,15 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@1,400;1,700&display=swap"
     rel="stylesheet" />
+  <script src="theme.js"></script>
+  <script src="face.js"></script>
   <script src="hold-address-bar.js"></script>
   <link rel="stylesheet" href="parallax.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="hub.css" />
   <link rel="stylesheet" href="toolbox.css" />
   <link rel="stylesheet" href="build.css" />
+  <link rel="stylesheet" href="light.css" />
 </head>
 
 <body class="home">
@@ -59,6 +62,10 @@
     <a class="nav-logo" href="/">dannyg.dev</a>
     <ul class="nav-links">
       <li><a href="/projects/">/projects</a></li>
+      <li><button class="nav-icon theme-toggle" type="button" hidden>
+          <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
+          <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11Z"/></svg>
+        </button></li>
       <li><a class="nav-icon" href="https://github.com/D4nGuerrero" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg></a></li>
     </ul>
   </nav>
@@ -126,19 +133,23 @@
       <div class="meditation-character">
         <img src="images/meditation.svg" width="803" height="1037"
           alt="Danny's illustrated character meditating" fetchpriority="high" />
-        <!-- Same canvas as meditation.svg. Covers the calm face as the hills rise. -->
-        <svg class="sinister-face" viewBox="0 0 802.61 1037.07" aria-hidden="true" focusable="false">
+        <!-- Same canvas as meditation.svg. Covers the calm face as the hills rise.
+             Poker face normally, sinister in October (see face.js). -->
+        <svg class="scroll-face" viewBox="0 0 802.61 1037.07" aria-hidden="true" focusable="false">
           <path fill="#f8ba83" d="M250 200h90v50h-90zM378 200h90l-4 54h-86zM278 306h166v72H278z"/>
-          <g class="sinister-eyes" stroke="#100b07" stroke-linecap="round" stroke-linejoin="round">
-            <path fill="#fff3c4" stroke-width="5" d="M262 196 332 230Q322 256 296 254 266 248 262 196ZM456 200 388 232Q398 258 424 256 452 250 456 200Z"/>
-            <path fill="#e01b1b" stroke="none" d="M293 236a11 12 0 1 0 22 0 11 12 0 1 0-22 0ZM403 238a11 12 0 1 0 22 0 11 12 0 1 0-22 0Z"/>
-            <path stroke-width="5" d="M304 230v12M414 232v12"/>
-            <path fill="none" stroke-width="12" d="M252 186 336 227M462 191 384 228"/>
-          </g>
-          <g fill="none" stroke="#100b07" stroke-linecap="round" stroke-linejoin="round">
-            <path fill="#fffdf2" stroke-width="8" d="M262 290Q358 326 452 288 442 366 360 370 280 368 262 290Z"/>
-            <path stroke-width="4" d="M272 324Q358 354 444 322M294 303 297 350M326 309 327 365M358 311V369M390 308 389 366M421 301 418 349"/>
-            <path stroke-width="8" d="M252 296Q258 286 268 283M446 280Q457 282 463 292"/>
+          <path class="face-poker" fill="#100b07" transform="translate(173.5 83.3) scale(.385)" d="M273 323C290 320 312 320 320 326 328 334 328 346 322 353 310 361 280 364 257 364 249 363 249 355 256 350 264 345 276 342 276 337 276 331 271 328 273 323ZM737 392C743 380 762 377 785 377 803 377 810 387 815 402 818 418 815 430 806 435 795 440 775 440 762 438 755 436 754 428 752 422 750 430 752 445 749 452 746 459 739 459 737 452 733 432 733 405 737 392ZM176 474C205 473 235 476 265 484 310 496 350 508 400 516 440 521 475 524 510 529 570 539 630 552 690 563 735 570 780 574 822 588 838 592 844 604 836 612 828 618 815 613 800 608 765 599 725 594 690 588 620 577 550 563 480 551 430 543 370 537 320 525 295 518 270 508 245 505 222 502 200 500 180 498 160 495 158 476 176 474ZM406 572C430 577 452 583 475 587 498 589 520 590 540 596 555 602 555 619 541 620 520 617 495 610 470 606 450 602 430 606 412 606 400 604 401 585 406 572Z"/>
+          <g class="face-sinister">
+            <g class="face-eyes" stroke="#100b07" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="#fff3c4" stroke-width="5" d="M262 196 332 230Q322 256 296 254 266 248 262 196ZM456 200 388 232Q398 258 424 256 452 250 456 200Z"/>
+              <path fill="#e01b1b" stroke="none" d="M293 236a11 12 0 1 0 22 0 11 12 0 1 0-22 0ZM403 238a11 12 0 1 0 22 0 11 12 0 1 0-22 0Z"/>
+              <path stroke-width="5" d="M304 230v12M414 232v12"/>
+              <path fill="none" stroke-width="12" d="M252 186 336 227M462 191 384 228"/>
+            </g>
+            <g fill="none" stroke="#100b07" stroke-linecap="round" stroke-linejoin="round">
+              <path fill="#fffdf2" stroke-width="8" d="M262 290Q358 326 452 288 442 366 360 370 280 368 262 290Z"/>
+              <path stroke-width="4" d="M272 324Q358 354 444 322M294 303 297 350M326 309 327 365M358 311V369M390 308 389 366M421 301 418 349"/>
+              <path stroke-width="8" d="M252 296Q258 286 268 283M446 280Q457 282 463 292"/>
+            </g>
           </g>
         </svg>
       </div>

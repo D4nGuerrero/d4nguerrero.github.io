@@ -1,0 +1,110 @@
+/*
+ * Day mode for everything below the hero. theme.js sets data-theme="light".
+ * The daytime hero artwork is in parallax.css.
+ */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --page: #f5f8fb;
+  --card: #fff;
+  --rule: #d9e0e8;
+  --text: #17202b;
+  --ink: var(--page);
+  --paper: var(--card);
+  --dim: var(--rule);
+  --muted: #4c5868;
+  --accent: #1d5fd1;
+}
+
+[data-theme="light"] body { color: var(--text); }
+/* The soil at the bottom of the daytime art (#4b3323) breaks up into boulders and roots. */
+[data-theme="light"] body.home #main {
+  margin-top: 0;
+  background: var(--page) url("images/rock-edge.webp") repeat-x 50% 0 / auto clamp(92px, 14svh, 130px);
+}
+[data-theme="light"] :is(h2, h3, .about-bio strong, .about-bio em) { color: var(--text); }
+
+/* ── Header: white over the sky, dark once the page covers it ── */
+[data-theme="light"] nav::before {
+  background: rgb(245 248 251 / .95);
+  box-shadow: 0 1px var(--rule);
+  animation-range: 98svh 102svh;
+}
+[data-theme="light"] nav :is(.nav-logo, .nav-links) {
+  color: var(--text);
+  animation: nav-text 1ms linear both;
+  animation-timeline: var(--page-timeline, scroll(root block));
+  animation-range: 98svh 102svh;
+}
+[data-theme="light"] :is(.nav-links a, .theme-toggle) { color: inherit; }
+@keyframes nav-text {
+  from { color: #fff; filter: drop-shadow(0 1px 2px #0238); }
+  to { filter: drop-shadow(0 1px 2px #0230); }
+}
+[data-theme="light"] .scroll-cue span { color: #fff; }
+[data-theme="light"] .scroll-cue-line { background: #fff; }
+
+/* ── About ── */
+[data-theme="light"] .about-character::before { opacity: .5; }
+[data-theme="light"] .about-character::after { content: none; }
+
+/* ── Toolbox ── */
+[data-theme="light"] #toolbox {
+  --tb-line: var(--rule);
+  --tb-text: var(--text);
+  --tb-text-soft: var(--muted);
+  background: none;
+}
+/* These logos are plain white, so flip them to black. */
+[data-theme="light"] :is(.tool img, .drop):is(
+  [src$="/apple.svg"], [src$="/expo.svg"], [src$="/express.svg"], [src$="/github.svg"],
+  [src$="/grokbot.svg"], [src$="/netlify.svg"], [src$="/nextjs.svg"], [src$="/openai.svg"],
+  [src$="/resend.svg"], [src$="/rust.svg"], [src$="/shadcn.svg"], [src$="/t3code.svg"],
+  [src$="/vercel.svg"]
+) { filter: invert(1); }
+
+/* ── Sample apps ── */
+[data-theme="light"] #build {
+  --panel: #f1f4f8;
+  --line: #d9e0e8;
+  --soft: #586475;
+  --lar: #1d5fd1;
+  --aus: #96600a;
+}
+[data-theme="light"] #build h3 { color: var(--muted); }
+[data-theme="light"] :is(.build-canvas, .team strong, .part-innings td, .phone-score b) { color: var(--text); }
+[data-theme="light"] .build-controls button:hover { color: var(--text); }
+[data-theme="light"] :is(.app-window, .app-phone) { background: #fff; border-color: #bcc6d2; }
+[data-theme="light"] .app-window { box-shadow: 0 12px 32px #1b2c4414; }
+[data-theme="light"] .app-phone { box-shadow: 0 0 0 calc(.6 * var(--u)) #1b222c, 0 14px 32px #1b2c4433; }
+[data-theme="light"] .slot { border-color: #bcc6d2; }
+/* Covers the dashed outline, which peeks out at some sizes on white. */
+[data-theme="light"] .slot:not(.part-action) .fill { box-shadow: 0 0 0 1px var(--panel); }
+[data-theme="light"] .bases { stroke: #9aa6b5; }
+[data-theme="light"] .bases rect:not(.on) { fill: #dbe2ea; }
+[data-theme="light"] .win i { background: #b4bfcc; }
+[data-theme="light"] .part-nav .on { background: #dbe7ff; color: #1b4fae; }
+[data-theme="light"] .app-clicks .part-action .fill { background: #1d5fd1; }
+[data-theme="light"] .part-keyboard kbd { color: var(--text); }
+[data-theme="light"] .part-keyboard kbd:is([style*="/ 0.8"], [style*="/ 0.9"], [style*="/ 1"]) { color: #fff; }
+[data-theme="light"] .mouse .body { fill: #fff; stroke: #aab5c3; }
+[data-theme="light"] .dots .on { outline-color: var(--text); }
+[data-theme="light"] .pay { color: #fff; }
+[data-theme="light"] .build-scrub::-webkit-slider-runnable-track { background: linear-gradient(90deg, #586475 var(--done), #cfd7e1 var(--done)); }
+[data-theme="light"] .build-scrub::-moz-range-track { background: linear-gradient(90deg, #586475 var(--done), #cfd7e1 var(--done)); }
+[data-theme="light"] .build-scrub::-webkit-slider-thumb { background: #2b3644; }
+[data-theme="light"] .build-scrub::-moz-range-thumb { background: #2b3644; }
+
+/* ── danny.stats ── */
+[data-theme="light"] .stats-panel { background: var(--card); border-color: var(--rule); color: var(--text); }
+[data-theme="light"] .stats-head { border-color: var(--rule); }
+[data-theme="light"] .stats-head svg { stroke: #657183; }
+[data-theme="light"] .stats-panel code { background: #e9eef4; }
+[data-theme="light"] .stats-status { color: #177245; }
+[data-theme="light"] .stats-panel dd { color: var(--accent); }
+
+/* ── Footer ── */
+[data-theme="light"] .footer-row { border-color: var(--rule); }
+[data-theme="light"] .footer-tagline { color: var(--text); }
+[data-theme="light"] .footer-copy { color: #5d6878; }
+[data-theme="light"] .footer-links a { color: var(--text); }
+[data-theme="light"] .footer-links a:hover { color: var(--accent); }
