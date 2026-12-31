@@ -6,7 +6,7 @@
   if (!isWinter) return;
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
-  var COUNT = 200, WIND_RADIUS = 190, MAX_WIND = 3.2;
+  var COUNT = 160, WIND_RADIUS = 190, MAX_WIND = 3.2;
 
   var canvas = document.createElement('canvas');
   canvas.setAttribute('aria-hidden', 'true');
@@ -49,12 +49,12 @@
       x: Math.random() * W,
       y: anywhere ? Math.random() * H : -12,
       depth: depth,
-      size: [3, 6, 16][depth] * (0.7 + Math.random() * 0.6),
+      size: [2, 4, 9][depth] * (0.7 + Math.random() * 0.6),
       fall: [26, 44, 66][depth] * (0.75 + Math.random() * 0.5),
       vx: 0, vy: 0,
       swayPhase: Math.random() * Math.PI * 2,
       swayAmp: 6 + Math.random() * 14,
-      alpha: [0.45, 0.75, 0.5][depth]
+      alpha: [0.35, 0.55, 0.35][depth]
     };
   }
   var flakes = [];
