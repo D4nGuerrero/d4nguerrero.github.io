@@ -1,0 +1,190 @@
+/* ── Toolbox section ── */
+#toolbox {
+  --tb-line: #232327;
+  --tb-text: #f2f2f4;
+  --tb-text-soft: #a4a4ad;
+  background: #0c0c0e;
+  overflow-x: clip;
+}
+
+/* Starts on the color along the bottom edge of the parallax art, then eases
+   into the page color. */
+body.home #main {
+  background: linear-gradient(#010913, #0c0c0e clamp(240px, 45svh, 480px));
+}
+
+.toolbox-header {
+  margin-bottom: 20px;
+}
+
+#toolbox h2 {
+  margin: 0;
+  color: var(--tb-text);
+}
+
+.toolbox-subtitle {
+  margin-top: 6px;
+  font-family: var(--font-ui);
+  font-size: 1rem;
+  line-height: 1.5;
+  color: var(--tb-text-soft);
+}
+
+#toolbox h3 {
+  margin: 0;
+  font-family: var(--font-ui);
+  font-size: 0.875rem;
+  font-weight: 500;
+  line-height: 1.4;
+  letter-spacing: 0;
+  color: var(--tb-text-soft);
+}
+
+/* ── Category rows ── */
+.tool-row {
+  display: grid;
+  gap: 12px;
+  padding: 16px 0;
+  border-top: 1px solid var(--tb-line);
+}
+
+.tool-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px 22px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tool {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  font-family: var(--font-ui);
+  font-size: 0.9375rem;
+  font-weight: 500;
+  line-height: 1.3;
+  white-space: nowrap;
+  color: var(--tb-text);
+}
+
+.tool img {
+  flex: 0 0 auto;
+  width: 24px;
+  height: 24px;
+  object-fit: contain;
+}
+
+@media (min-width: 760px) {
+  .tool-row {
+    grid-template-columns: 132px minmax(0, 1fr);
+    align-items: center;
+    gap: 20px;
+  }
+}
+
+/* Six shared columns, so logos line up from row to row. */
+@media (min-width: 1000px) {
+  .tool-list {
+    display: grid;
+    grid-template-columns: repeat(6, minmax(0, 1fr));
+    gap: 14px 12px;
+  }
+}
+
+/* ── Extended Toolkit: two rows drifting in opposite directions ── */
+.extended {
+  padding-top: 16px;
+  border-top: 1px solid var(--tb-line);
+}
+
+.marquee {
+  --marquee-gap: clamp(44px, 7vw, 84px);
+  display: grid;
+  gap: 28px;
+  margin-top: 8px;
+  padding: 16px 0;
+  overflow: hidden;
+  -webkit-mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+  mask-image: linear-gradient(to right, transparent, #000 20%, #000 80%, transparent);
+}
+
+.marquee-track {
+  display: flex;
+  width: max-content;
+  animation: toolbox-marquee 64s linear infinite;
+  will-change: transform;
+}
+
+.marquee-track--reverse {
+  animation-direction: reverse;
+}
+
+/* Trailing padding matches the gap, so every group is the same width and the loop has no seam. */
+.marquee-group {
+  display: flex;
+  flex: 0 0 auto;
+  align-items: center;
+  gap: var(--marquee-gap);
+  margin: 0;
+  padding: 0 var(--marquee-gap) 0 0;
+  list-style: none;
+}
+
+.marquee .tool {
+  gap: 12px;
+  font-size: 1.25rem;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.marquee .tool img {
+  width: 34px;
+  height: 34px;
+}
+
+/* Logos that already include the name. */
+.marquee .tool .tool-lockup {
+  width: auto;
+  height: 26px;
+}
+
+.marquee:hover .marquee-track,
+.marquee:focus .marquee-track {
+  animation-play-state: paused;
+}
+
+.marquee:focus-visible {
+  outline: 2px solid var(--accent);
+  outline-offset: 2px;
+  -webkit-mask-image: none;
+  mask-image: none;
+}
+
+@keyframes toolbox-marquee {
+  to {
+    transform: translate3d(-50%, 0, 0);
+  }
+}
+
+/* ── Reduced motion: static rows that scroll by hand ── */
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    overflow-x: auto;
+    overscroll-behavior-x: contain;
+    scrollbar-width: thin;
+    scrollbar-color: #3f3f47 transparent;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+
+  .marquee-track {
+    animation: none;
+    will-change: auto;
+  }
+
+  .marquee-group[aria-hidden="true"] {
+    display: none;
+  }
+}

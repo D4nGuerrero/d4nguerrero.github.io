@@ -62,38 +62,6 @@ body.lightbox-open nav::before {
   background-color: #071a3f;
 }
 
-/* ─── Mobile static hero fallback ────────────────────────────────── */
-/* On mobile the parallax layers are frozen (animation:none).
-   The fallback gradient matches the night sky in the artwork. */
-@media (max-width: 768px) {
-  .parallax-scene {
-    height: 100svh; /* use svh so bottom bar doesn't clip */
-    background: linear-gradient(180deg, #071a3f 0%, #0f2c64 60%, #000812 100%);
-    overflow: hidden;
-  }
-  .parallax-layer {
-    height: 100svh;
-  }
-  .parallax-scrim {
-    height: 100svh;
-    /* still show the scrim statically at a low opacity for depth */
-    opacity: 0.4 !important;
-    animation: none !important;
-  }
-  /* Hero title stays visible; fade-out animation won't fire on mobile */
-  .hero-title-wrap {
-    animation: none !important;
-    opacity: 1 !important;
-    transform: none !important;
-    height: 100svh;
-  }
-  /* Scroll cue — still animate the line but hide the label scroll-trigger */
-  .scroll-cue {
-    animation: none !important;
-    opacity: 0.6 !important;
-  }
-}
-
 /* ═══════════════════════════════════════════
    FLOATING HERO TITLE
 ═══════════════════════════════════════════ */
@@ -109,27 +77,10 @@ body.lightbox-open nav::before {
   /* justify-content: center; */
   z-index: 14;
   pointer-events: none;
-  animation-timeline: scroll(root block);
-  animation-name: hero-fade-out;
-  animation-duration: 1ms;
-  animation-timing-function: linear;
-  animation-fill-mode: both;
-  animation-range: entry 30% exit 70%;
   padding: 0 1rem; /* prevent text touching edges on small screens */
   padding-top: 10svh;
 
   text-align: center;
-}
-
-@keyframes hero-fade-out {
-  from {
-    opacity: 1;
-    transform: translateY(0);
-  }
-  to {
-    opacity: 0;
-    transform: translateY(-40px);
-  }
 }
 
 .hero-domain {
@@ -186,8 +137,8 @@ body.lightbox-open nav::before {
   opacity: 0.6;
   pointer-events: none;
   animation: scroll-cue-hide 1ms linear both;
-  animation-timeline: scroll(root block);
-  animation-range: entry 10% exit 25%;
+  animation-timeline: var(--page-timeline, scroll(root block));
+  animation-range: 30svh 80svh;
 }
 
 @keyframes scroll-cue-hide {
@@ -196,6 +147,7 @@ body.lightbox-open nav::before {
   }
   to {
     opacity: 0;
+    visibility: hidden;
   }
 }
 
@@ -244,7 +196,7 @@ nav {
 
   isolation: isolate;
 
-  animation-timeline: scroll();
+  animation-timeline: var(--page-timeline, scroll(root block));
   animation-name: nav-solidify;
   animation-duration: 1ms;
   animation-fill-mode: both;
@@ -289,7 +241,7 @@ nav::before {
 }
 
 nav::before {
-  animation-timeline: scroll();
+  animation-timeline: var(--page-timeline, scroll(root block));
   animation-name: nav-bg-fade;
   animation-duration: 1ms;
   animation-fill-mode: both;
@@ -783,77 +735,6 @@ h2 {
 }
 .monopoly-screenshots img:hover {
   transform: scale(1.02);
-}
-
-/* ════════════════════════
-   SKILLS
-════════════════════════ */
-#skills {
-  border-top: 1px solid var(--dim);
-}
-
-.skills-grid {
-  display: grid;
-  grid-template-columns: 1fr; /* stacked on mobile */
-  gap: 1px;
-  background: var(--dim);
-  border: 1px solid var(--dim);
-  margin-top: 2.5rem;
-}
-@media (min-width: 600px) {
-  .skills-grid {
-    grid-template-columns: repeat(3, 1fr);
-    margin-top: 4rem;
-  }
-}
-
-.skill-group {
-  background: var(--ink);
-  padding: 1.5rem 1.2rem;
-}
-@media (min-width: 600px) {
-  .skill-group {
-    padding: 2.5rem;
-  }
-}
-
-.skill-group-name {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.35em;
-  text-transform: uppercase;
-  color: var(--accent);
-  margin-bottom: 1.2rem;
-  display: flex;
-  align-items: center;
-  gap: 0.75rem;
-}
-.skill-group-name::before {
-  content: "";
-  display: inline-block;
-  width: 6px;
-  height: 6px;
-  background: var(--accent);
-}
-
-.skill-list {
-  list-style: none;
-  display: flex;
-  flex-direction: column;
-  gap: 0.6rem;
-}
-.skill-list li {
-  font-family: var(--font-mono);
-  font-size: 0.8rem;
-  color: color-mix(in srgb, var(--accent) 60%, transparent);
-  display: flex;
-  align-items: center;
-  gap: 0.6rem;
-}
-.skill-list li::before {
-  content: "—";
-  color: var(--muted);
-  font-size: 0.65rem;
 }
 
 /* ════════════════════════

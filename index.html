@@ -22,9 +22,11 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@1,400;1,700&display=swap"
     rel="stylesheet" />
+  <script src="hold-address-bar.js"></script>
   <link rel="stylesheet" href="parallax.css" />
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="hub.css" />
+  <link rel="stylesheet" href="toolbox.css" />
 </head>
 
 <body class="home">
@@ -34,6 +36,9 @@
     </symbol>
     <symbol id="icon-mail" viewBox="0 0 24 24">
       <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+    </symbol>
+    <symbol id="icon-x" viewBox="0 0 24 24">
+      <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
     </symbol>
   </svg>
   <!-- ── Nav ── -->
@@ -58,49 +63,49 @@
   <div class="parallax-scene">
     <div class="parallax-layer layer-sky" style="
           --speed: 2;
-          background-image: url(&quot;images/parallax0.png&quot;);
+          --art: var(--art-0);
         "></div>
 
     <div class="parallax-layer" style="
           --speed: 5;
-          background-image: url(&quot;images/parallax1.png&quot;);
+          --art: var(--art-1);
         "></div>
 
     <div class="parallax-layer" style="
           --speed: 11;
-          background-image: url(&quot;images/parallax2.png&quot;);
+          --art: var(--art-2);
         "></div>
 
     <div class="parallax-layer" style="
           --speed: 16;
-          background-image: url(&quot;images/parallax3.png&quot;);
+          --art: var(--art-3);
         "></div>
 
     <div class="parallax-layer" style="
           --speed: 26;
-          background-image: url(&quot;images/parallax4.png&quot;);
+          --art: var(--art-4);
         "></div>
 
     <div class="parallax-layer" style="
           --speed: 36;
-          background-image: url(&quot;images/parallax5.png&quot;);
+          --art: var(--art-5);
         "></div>
 
     <div class="parallax-layer" style="
           --speed: 49;
-          background-image: url(&quot;images/parallax6.png&quot;);
+          --art: var(--art-6);
         "></div>
 
     <div class="parallax-scrim" style="
           background-color: #000;
-          --scrim-start: 8%;
-          --scrim-end: 30%;
+          --scrim-start: 27svh;
+          --scrim-end: 100svh;
           --scrim-max-opacity: 0.72;
         "></div>
 
     <div class="parallax-layer" style="
           --speed: 69;
-          background-image: url(&quot;images/parallax7.png&quot;);
+          --art: var(--art-7);
         "></div>
 
     <!-- ── Floating hero title ── -->
@@ -112,7 +117,7 @@
 
     <div class="parallax-layer" style="
           --speed: 95;
-          background-image: url(&quot;images/parallax8.png&quot;);
+          --art: var(--art-8);
           z-index: 16;
         "></div>
   </div>
@@ -148,45 +153,125 @@
 
     <div class="divider"></div>
 
-    <!-- SKILLS -->
-    <section id="skills">
-      <h2 class="reveal">The Stack</h2>
+    <section id="toolbox" aria-labelledby="toolbox-title">
+      <!-- Logos in icons/toolbox: svgl.app, Devicon, Simple Icons, and official marks from blood-lang.org, x.ai/bot and github.com/pingdotgg/t3code. -->
+      <header class="toolbox-header reveal">
+        <h2 id="toolbox-title">Toolbox</h2>
+        <p class="toolbox-subtitle">My everyday development toolkit.</p>
+      </header>
 
-      <div class="skills-grid reveal">
-        <div class="skill-group">
-          <div class="skill-group-name">Frontend</div>
-
-          <ul class="skill-list">
-            <li>HTML / CSS</li>
-            <li>JavaScript / TypeScript</li>
-            <li>React / Next.js</li>
-            <li>Tailwind CSS</li>
-            <li>Responsive UI Design</li>
+      <div class="tool-rows reveal">
+        <div class="tool-row">
+          <h3 id="toolbox-core-title">Core Stack</h3>
+          <ul class="tool-list" role="list" aria-labelledby="toolbox-core-title">
+            <li class="tool"><img src="icons/toolbox/typescript.svg" alt="" width="24" height="24" decoding="async">TypeScript</li>
+            <li class="tool"><img src="icons/toolbox/javascript.svg" alt="" width="24" height="24" decoding="async">JavaScript</li>
+            <li class="tool"><img src="icons/toolbox/react.svg" alt="" width="24" height="24" decoding="async">React</li>
+            <li class="tool"><img src="icons/toolbox/nextjs.svg" alt="" width="24" height="24" decoding="async">Next.js</li>
+            <li class="tool"><img src="icons/toolbox/tailwindcss.svg" alt="" width="24" height="24" decoding="async">Tailwind CSS</li>
+            <li class="tool"><img src="icons/toolbox/vite.svg" alt="" width="24" height="24" decoding="async">Vite</li>
           </ul>
         </div>
-
-        <div class="skill-group">
-          <div class="skill-group-name">Backend</div>
-
-          <ul class="skill-list">
-            <li>Node.js / Express</li>
-            <li>REST APIs</li>
-            <li>MySQL / SQLite</li>
-            <li>Authentication</li>
-            <li>WebSockets</li>
+        <div class="tool-row">
+          <h3 id="toolbox-backend-title">Backend &amp; Data</h3>
+          <ul class="tool-list" role="list" aria-labelledby="toolbox-backend-title">
+            <li class="tool"><img src="icons/toolbox/nodejs.svg" alt="" width="24" height="24" decoding="async">Node.js</li>
+            <li class="tool"><img src="icons/toolbox/express.svg" alt="" width="24" height="24" decoding="async">Express</li>
+            <li class="tool"><img src="icons/toolbox/supabase.svg" alt="" width="24" height="24" decoding="async">Supabase</li>
+            <li class="tool"><img src="icons/toolbox/postgresql.svg" alt="" width="24" height="24" decoding="async">PostgreSQL</li>
+            <li class="tool"><img src="icons/toolbox/sqlite.svg" alt="" width="24" height="24" decoding="async">SQLite</li>
+            <li class="tool"><img src="icons/toolbox/stripe.svg" alt="" width="24" height="24" decoding="async">Stripe</li>
           </ul>
         </div>
-
-        <div class="skill-group">
-          <div class="skill-group-name">Tools & Technologies</div>
-
-          <ul class="skill-list">
-            <li>PHP</li>
-            <li>React Native</li>
-            <li>Git / GitHub</li>
-            <li>Docker</li>
-            <li>Bilingual (English / Spanish)</li>
+        <div class="tool-row">
+          <h3 id="toolbox-mobile-title">Mobile</h3>
+          <ul class="tool-list" role="list" aria-labelledby="toolbox-mobile-title">
+            <li class="tool"><img src="icons/toolbox/react.svg" alt="" width="24" height="24" decoding="async">React Native</li>
+            <li class="tool"><img src="icons/toolbox/expo.svg" alt="" width="24" height="24" decoding="async">Expo</li>
+            <li class="tool"><img src="icons/toolbox/android.svg" alt="" width="24" height="24" decoding="async">Android</li>
+            <li class="tool"><img src="icons/toolbox/apple.svg" alt="" width="24" height="24" decoding="async">iOS</li>
           </ul>
+        </div>
+        <div class="tool-row">
+          <h3 id="toolbox-infra-title">Infrastructure</h3>
+          <ul class="tool-list" role="list" aria-labelledby="toolbox-infra-title">
+            <li class="tool"><img src="icons/toolbox/git.svg" alt="" width="24" height="24" decoding="async">Git</li>
+            <li class="tool"><img src="icons/toolbox/github.svg" alt="" width="24" height="24" decoding="async">GitHub</li>
+            <li class="tool"><img src="icons/toolbox/vercel.svg" alt="" width="24" height="24" decoding="async">Vercel</li>
+            <li class="tool"><img src="icons/toolbox/netlify.svg" alt="" width="24" height="24" decoding="async">Netlify</li>
+            <li class="tool"><img src="icons/toolbox/cloudflare.svg" alt="" width="24" height="24" decoding="async">Cloudflare</li>
+            <li class="tool"><img src="icons/toolbox/resend.svg" alt="" width="24" height="24" decoding="async">Resend</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="extended reveal">
+        <h3 id="toolbox-tools-title">Extended Toolkit</h3>
+        <div class="marquee" tabindex="0" role="region" aria-labelledby="toolbox-tools-title">
+          <div class="marquee-track marquee-track--reverse">
+            <ul class="marquee-group" role="list">
+              <li class="tool"><img src="icons/toolbox/shadcn.svg" alt="" width="24" height="24" decoding="async">shadcn/ui</li>
+              <li class="tool"><img src="icons/toolbox/bun.svg" alt="" width="24" height="24" decoding="async">Bun</li>
+              <li class="tool"><img src="icons/toolbox/tauri.svg" alt="" width="24" height="24" decoding="async">Tauri</li>
+              <li class="tool"><img src="icons/toolbox/rust.svg" alt="" width="24" height="24" decoding="async">Rust</li>
+              <li class="tool"><img class="tool-lockup" src="icons/toolbox/blood.svg" alt="Blood" width="95" height="26" decoding="async"></li>
+              <li class="tool"><img src="icons/toolbox/notion.svg" alt="" width="24" height="24" decoding="async">Notion</li>
+            </ul>
+            <ul class="marquee-group" aria-hidden="true">
+              <li class="tool"><img src="icons/toolbox/shadcn.svg" alt="" width="24" height="24" decoding="async">shadcn/ui</li>
+              <li class="tool"><img src="icons/toolbox/bun.svg" alt="" width="24" height="24" decoding="async">Bun</li>
+              <li class="tool"><img src="icons/toolbox/tauri.svg" alt="" width="24" height="24" decoding="async">Tauri</li>
+              <li class="tool"><img src="icons/toolbox/rust.svg" alt="" width="24" height="24" decoding="async">Rust</li>
+              <li class="tool"><img class="tool-lockup" src="icons/toolbox/blood.svg" alt="Blood" width="95" height="26" decoding="async"></li>
+              <li class="tool"><img src="icons/toolbox/notion.svg" alt="" width="24" height="24" decoding="async">Notion</li>
+            </ul>
+            <ul class="marquee-group" aria-hidden="true">
+              <li class="tool"><img src="icons/toolbox/shadcn.svg" alt="" width="24" height="24" decoding="async">shadcn/ui</li>
+              <li class="tool"><img src="icons/toolbox/bun.svg" alt="" width="24" height="24" decoding="async">Bun</li>
+              <li class="tool"><img src="icons/toolbox/tauri.svg" alt="" width="24" height="24" decoding="async">Tauri</li>
+              <li class="tool"><img src="icons/toolbox/rust.svg" alt="" width="24" height="24" decoding="async">Rust</li>
+              <li class="tool"><img class="tool-lockup" src="icons/toolbox/blood.svg" alt="Blood" width="95" height="26" decoding="async"></li>
+              <li class="tool"><img src="icons/toolbox/notion.svg" alt="" width="24" height="24" decoding="async">Notion</li>
+            </ul>
+            <ul class="marquee-group" aria-hidden="true">
+              <li class="tool"><img src="icons/toolbox/shadcn.svg" alt="" width="24" height="24" decoding="async">shadcn/ui</li>
+              <li class="tool"><img src="icons/toolbox/bun.svg" alt="" width="24" height="24" decoding="async">Bun</li>
+              <li class="tool"><img src="icons/toolbox/tauri.svg" alt="" width="24" height="24" decoding="async">Tauri</li>
+              <li class="tool"><img src="icons/toolbox/rust.svg" alt="" width="24" height="24" decoding="async">Rust</li>
+              <li class="tool"><img class="tool-lockup" src="icons/toolbox/blood.svg" alt="Blood" width="95" height="26" decoding="async"></li>
+              <li class="tool"><img src="icons/toolbox/notion.svg" alt="" width="24" height="24" decoding="async">Notion</li>
+            </ul>
+          </div>
+          <div class="marquee-track">
+            <ul class="marquee-group" role="list">
+              <li class="tool"><img src="icons/toolbox/openai.svg" alt="" width="24" height="24" decoding="async">ChatGPT</li>
+              <li class="tool"><img src="icons/toolbox/claude.svg" alt="" width="24" height="24" decoding="async">Claude</li>
+              <li class="tool"><img src="icons/toolbox/grokbot.svg" alt="" width="24" height="24" decoding="async">Grok Bot</li>
+              <li class="tool"><img src="icons/toolbox/muse.svg" alt="" width="24" height="24" decoding="async">Muse</li>
+              <li class="tool"><img src="icons/toolbox/t3code.svg" alt="" width="24" height="24" decoding="async">T3 Code</li>
+            </ul>
+            <ul class="marquee-group" aria-hidden="true">
+              <li class="tool"><img src="icons/toolbox/openai.svg" alt="" width="24" height="24" decoding="async">ChatGPT</li>
+              <li class="tool"><img src="icons/toolbox/claude.svg" alt="" width="24" height="24" decoding="async">Claude</li>
+              <li class="tool"><img src="icons/toolbox/grokbot.svg" alt="" width="24" height="24" decoding="async">Grok Bot</li>
+              <li class="tool"><img src="icons/toolbox/muse.svg" alt="" width="24" height="24" decoding="async">Muse</li>
+              <li class="tool"><img src="icons/toolbox/t3code.svg" alt="" width="24" height="24" decoding="async">T3 Code</li>
+            </ul>
+            <ul class="marquee-group" aria-hidden="true">
+              <li class="tool"><img src="icons/toolbox/openai.svg" alt="" width="24" height="24" decoding="async">ChatGPT</li>
+              <li class="tool"><img src="icons/toolbox/claude.svg" alt="" width="24" height="24" decoding="async">Claude</li>
+              <li class="tool"><img src="icons/toolbox/grokbot.svg" alt="" width="24" height="24" decoding="async">Grok Bot</li>
+              <li class="tool"><img src="icons/toolbox/muse.svg" alt="" width="24" height="24" decoding="async">Muse</li>
+              <li class="tool"><img src="icons/toolbox/t3code.svg" alt="" width="24" height="24" decoding="async">T3 Code</li>
+            </ul>
+            <ul class="marquee-group" aria-hidden="true">
+              <li class="tool"><img src="icons/toolbox/openai.svg" alt="" width="24" height="24" decoding="async">ChatGPT</li>
+              <li class="tool"><img src="icons/toolbox/claude.svg" alt="" width="24" height="24" decoding="async">Claude</li>
+              <li class="tool"><img src="icons/toolbox/grokbot.svg" alt="" width="24" height="24" decoding="async">Grok Bot</li>
+              <li class="tool"><img src="icons/toolbox/muse.svg" alt="" width="24" height="24" decoding="async">Muse</li>
+              <li class="tool"><img src="icons/toolbox/t3code.svg" alt="" width="24" height="24" decoding="async">T3 Code</li>
+            </ul>
+          </div>
         </div>
       </div>
     </section>
@@ -268,8 +353,11 @@
     <section id="contact">
       <h2>Find me online.</h2>
       <p>Always up for talking about software, projects or interesting ideas.</p>
-      <div class="hub-actions"><a class="hub-link" href="https://github.com/D4nGuerrero"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub</a><a class="hub-link"
-          href="mailto:hello@dannyg.dev"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>Email</a></div>
+      <div class="hub-actions">
+        <a class="hub-link" href="https://github.com/D4nGuerrero"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub</a>
+        <a class="hub-link" href="mailto:admin@dannyg.dev"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>Email</a>
+        <a class="hub-link" href="https://x.com/D4nGuerrero" aria-label="Follow Me on X"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>Follow Me</a>
+      </div>
     </section>
 
     <footer>
@@ -280,16 +368,6 @@
   <!-- #main -->
 
   <script>
-    // ── Sync parallax max-scroll ──
-    function syncScroll() {
-      document.documentElement.style.setProperty(
-        "--parallax-max-scroll",
-        document.documentElement.scrollHeight - window.innerHeight + "px",
-      );
-    }
-    document.addEventListener("DOMContentLoaded", syncScroll);
-    window.addEventListener("resize", syncScroll);
-
     // ── Reveal on scroll ──
     const observer = new IntersectionObserver(
       (entries) => {
@@ -312,7 +390,6 @@
       .querySelectorAll(".reveal")
       .forEach((el) => observer.observe(el));
   </script>
-  <script src="snow.js" defer></script>
 </body>
 
 </html>

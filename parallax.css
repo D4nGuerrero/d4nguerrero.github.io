@@ -1,132 +1,121 @@
 /*
- * LayerParallax — PURE CSS version
+ * Layer parallax, driven by CSS scroll timelines. No scroll listeners.
  *
- * Uses CSS Scroll-Driven Animations (animation-timeline: scroll()).
- * Browser support: Chrome 115+, Edge 115+, Firefox 132+, Safari 18+.
+ * Everything is tied to the first 100svh of scrolling, the distance over which
+ * #main slides up and covers the scene. A layer with --speed: 36 moves up by
+ * 36% of the distance scrolled. After 100svh the scene is hidden so the browser
+ * stops drawing layers nobody can see.
  *
- * ─── Why parallax doesn't work on mobile ─────────────────────────────────
+ * --page-timeline is the scroller to follow. It is normally the document. On
+ * touch devices hold-address-bar.js scrolls <body> first; see that file.
  *
- *  Two reasons:
- *
- *  1. CSS Scroll-Driven Animations require scroll events to fire synchronously
- *     on the main thread. Mobile browsers (iOS Safari, Chrome Android) handle
- *     scroll off the main thread for performance — so the animation-timeline
- *     driver is either frozen, jerky, or completely non-functional.
- *
- *  2. position:fixed elements behave differently inside scrolling containers
- *     on iOS — a long-standing quirk that breaks the "fixed + scroll-linked"
- *     pattern that parallax relies on.
- *
- *  The solution used here:
- *  • ≤768px → animations are disabled; layers freeze at their start position.
- *  • The sky background-color on the scene gives a coherent static look.
- *  • styles.css adds a mobile gradient and keeps the hero title visible.
- *  • This is the industry-standard approach (it's what major sites do).
- *
- * ─── How it works (desktop) ──────────────────────────────────────────────
- *
- *  1. Every layer is position:fixed, pinned to the viewport at rest.
- *  2. Each layer runs a @keyframes animation tied to root scroll progress.
- *     scroll 0%   = page top    → translateY(0)
- *     scroll 100% = page bottom → translateY(--parallax-to)
- *  3. --parallax-to = -(max-scroll × speed / 100)
- *     Set --parallax-max-scroll on :root (JS snippet in index.html does this).
- *  4. An optional scrim layer fades in via the same mechanism.
- *
- * ─── Quick-start ─────────────────────────────────────────────────────────
- *
- *    <div class="parallax-scene">
- *      <div class="parallax-layer" style="--speed:2; background-image:url('sky.png'); background-color:#ffaf1b;"></div>
- *      <div class="parallax-layer" style="--speed:5;  background-image:url('layer1.png');"></div>
- *      <div class="parallax-scrim" style="background-color:#000; --scrim-start:8%; --scrim-end:30%; --scrim-max-opacity:0.72;"></div>
- *    </div>
+ * Browsers without scroll timelines, and people who prefer reduced motion, get
+ * a still scene (hub.css).
  */
 
-
-/* ─── Global config ───────────────────────────────────────────────── */
 :root {
-  --parallax-max-scroll: 4000px;
+  --page-timeline: scroll(root block);
+  --art-0: url("images/parallax0.webp");
+  --art-1: url("images/parallax1.webp");
+  --art-2: url("images/parallax2.webp");
+  --art-3: url("images/parallax3.webp");
+  --art-4: url("images/parallax4.webp");
+  --art-5: url("images/parallax5.webp");
+  --art-6: url("images/parallax6.webp");
+  --art-7: url("images/parallax7.webp");
+  --art-8: url("images/parallax8.webp");
 }
 
+/* Portrait screens only ever show the middle of the artwork. */
+@media (orientation: portrait) {
+  :root {
+    --art-0: url("images/parallax0-portrait.webp");
+    --art-1: url("images/parallax1-portrait.webp");
+    --art-2: url("images/parallax2-portrait.webp");
+    --art-3: url("images/parallax3-portrait.webp");
+    --art-4: url("images/parallax4-portrait.webp");
+    --art-5: url("images/parallax5-portrait.webp");
+    --art-6: url("images/parallax6-portrait.webp");
+    --art-7: url("images/parallax7-portrait.webp");
+    --art-8: url("images/parallax8-portrait.webp");
+  }
+}
 
-/* ─── Scene container ────────────────────────────────────────────── */
+/* ─── Address bar hold (touch devices) ───────────────────────────── */
+html.hold-address-bar {
+  --page-timeline: --body-scroll;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* Fixed elements pass swipes to the document, not to <body>. Let touches fall
+   through to the scene, which is in the normal flow. */
+.parallax-layer,
+.scroll-cue {
+  pointer-events: none;
+}
+
+/* 1px short of the screen on purpose: Chrome treats a scroller that exactly
+   fills the screen as the page itself, and would hide the address bar again. */
+html.hold-address-bar body {
+  height: calc(100svh - 1px);
+  overflow: hidden auto;
+  scroll-timeline: --body-scroll block;
+}
+
+/* ─── Paused while pinch-zoomed (touch devices) ──────────────────── */
+html.hero-paused :is(.parallax-layer, .parallax-scrim, .meditation-character, .scroll-cue-line) {
+  animation-play-state: paused !important;
+}
+
+/* ─── Scene ──────────────────────────────────────────────────────── */
 .parallax-scene {
   position: relative;
   height: 100svh;
   z-index: 10;
+  touch-action: pan-x pan-y; /* No pinch-zoom on the artwork; the rest of the page still zooms. */
+  animation: parallax-scene-hide 1ms linear both;
+  animation-timeline: var(--page-timeline);
+  animation-range: 0 100svh;
 }
 
-
-/* ─── Shared keyframes ───────────────────────────────────────────── */
-@keyframes parallax-scroll {
-  from { transform: translateY(0px); }
-  to   { transform: translateY(calc(var(--speed, 0) * -0.01 * var(--parallax-max-scroll))); }
+@keyframes parallax-scene-hide {
+  0%, 99.9% { visibility: visible; }
+  100% { visibility: hidden; }
 }
 
-
-/* ─── Layer base styles ──────────────────────────────────────────── */
+/* ─── Layers ─────────────────────────────────────────────────────── */
 .parallax-layer {
   position: fixed;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100svh;
-
-  background-position: bottom center;
-  background-repeat:   repeat-x;
-  background-size:     auto 100svh;
-
-  animation-name:            parallax-scroll;
-  animation-duration:        1ms;
-  animation-timing-function: linear;
-  animation-fill-mode:       both;
-  animation-timeline:        scroll(root block);
-
+  background: var(--art) repeat-x bottom center / auto 100svh;
   will-change: transform;
+  animation: parallax-scroll 1ms linear both;
+  animation-timeline: var(--page-timeline);
+  animation-range: 0 100svh;
 }
 
+@keyframes parallax-scroll {
+  to { transform: translate3d(0, calc(var(--speed, 0) * -1svh), 0); }
+}
 
 /* ─── Scrim ──────────────────────────────────────────────────────── */
-@keyframes parallax-scrim-fade {
-  from { opacity: 0; }
-  to   { opacity: var(--scrim-max-opacity, 0.85); }
-}
-
 .parallax-scrim {
   position: fixed;
-  top: 0; left: 0;
+  top: 0;
+  left: 0;
   width: 100%;
   height: 100svh;
   pointer-events: none;
   opacity: 0;
-
-  animation-name:            parallax-scrim-fade;
-  animation-duration:        1ms;
-  animation-timing-function: linear;
-  animation-fill-mode:       both;
-  animation-timeline:        scroll(root block);
-  animation-range:           entry var(--scrim-start, 8%) exit var(--scrim-end, 35%);
+  animation: parallax-scrim-fade 1ms linear both;
+  animation-timeline: var(--page-timeline);
+  animation-range: var(--scrim-start, 0) var(--scrim-end, 100svh);
 }
 
-
-/* ─── Fallback (no scroll-driven animation support) ──────────────── */
-.parallax-fallback {
-  display: none;
-  width: 100%;
-  height: 100%;
-  background-position: center;
-  background-repeat:   no-repeat;
-  background-size:     auto 100%;
+@keyframes parallax-scrim-fade {
+  to { opacity: var(--scrim-max-opacity, 0.85); }
 }
-
-@supports not (animation-timeline: scroll()) {
-  .parallax-layer,
-  .parallax-scrim {
-    animation: none;
-  }
-  .parallax-fallback {
-    display: block;
-  }
-}
-
-
-
