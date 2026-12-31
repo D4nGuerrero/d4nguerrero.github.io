@@ -157,9 +157,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,img[tabindex]:focus-vis
 .nav-links li:last-child .nav-icon{margin-right:-12px}
 /* Shows what a press switches to: sun at night, moon by day */
 .theme-toggle{display:inline-flex;align-items:center;min-height:44px;margin-block:-10px;padding:0;border:0;background:none;color:#fff;cursor:pointer}
-.theme-toggle[hidden],:root:not([data-theme=light]) .icon-moon,[data-theme=light] .icon-sun{display:none}
+.theme-toggle[hidden],:root:not([data-theme=light]) .icon-moon,[data-scene=alpine] .icon-moon,:root:not([data-scene=alpine]) .icon-sun,[data-theme=light] .icon-alpine{display:none}
 @media(hover:hover){.theme-toggle:hover{opacity:.5}}
 .nav-icon.theme-toggle svg{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
 .nav-icon svg{width:20px;height:20px;fill:currentColor}
 /* No scroll fade under reduced motion, so the bar stays solid */
 @media(prefers-reduced-motion:reduce){nav::before{opacity:1}}
+
+.theme-item:has(.theme-toggle[hidden]) { display: none; }

@@ -22,7 +22,8 @@
   <link
     href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=DM+Mono:ital,wght@0,300;0,400;0,500;1,300&family=Playfair+Display:ital,wght@1,400;1,700&display=swap"
     rel="stylesheet" />
-  <script src="theme.js"></script>
+  <!-- Daytime themes paused. Uncomment to restore the saved theme and switch. -->
+  <!-- <script src="theme.js"></script> -->
   <script src="face.js"></script>
   <script src="hold-address-bar.js"></script>
   <link rel="stylesheet" href="parallax.css" />
@@ -62,7 +63,8 @@
     <a class="nav-logo" href="/">dannyg.dev</a>
     <ul class="nav-links">
       <li><a href="/projects/">/projects</a></li>
-      <li><button class="nav-icon theme-toggle" type="button" hidden>
+      <li class="theme-item"><button class="nav-icon theme-toggle" type="button" hidden>
+          <svg class="icon-alpine" viewBox="0 0 24 24" aria-hidden="true"><path d="M2 20 10 6l5 9 3-5 5 10Z M7 11l3 2 2.5-2"/><circle cx="17" cy="5" r="2.5"/></svg>
           <svg class="icon-sun" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="12" cy="12" r="4.500"/><path d="M12 2v2.500M12 19.500V22M2 12h2.500M19.500 12H22M4.900 4.900l1.800 1.800M17.300 17.300l1.800 1.800M4.900 19.100l1.800-1.800M17.300 6.700l1.800-1.800"/></svg>
           <svg class="icon-moon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M20.500 14.500A8.500 8.500 0 0 1 9.500 3.500a8.500 8.500 0 1 0 11 11Z"/></svg>
         </button></li>
@@ -85,32 +87,32 @@
           --art: var(--art-0);
         "></div>
 
-    <div class="parallax-layer" style="
+    <div class="parallax-layer layer-peaks" style="
           --speed: 5;
           --art: var(--art-1);
         "></div>
 
-    <div class="parallax-layer" style="
+    <div class="parallax-layer layer-ridge" style="
           --speed: 11;
           --art: var(--art-2);
         "></div>
 
-    <div class="parallax-layer" style="
+    <div class="parallax-layer layer-foothills" style="
           --speed: 16;
           --art: var(--art-3);
         "></div>
 
-    <div class="parallax-layer" style="
+    <div class="parallax-layer layer-woods" style="
           --speed: 26;
           --art: var(--art-4);
         "></div>
 
-    <div class="parallax-layer" style="
+    <div class="parallax-layer layer-valley" style="
           --speed: 36;
           --art: var(--art-5);
         "></div>
 
-    <div class="parallax-layer" style="
+    <div class="parallax-layer layer-pines" style="
           --speed: 49;
           --art: var(--art-6);
         "></div>
@@ -122,7 +124,7 @@
           --scrim-max-opacity: 0.72;
         "></div>
 
-    <div class="parallax-layer" style="
+    <div class="parallax-layer layer-cliff" style="
           --speed: 69;
           --art: var(--art-7);
         "></div>

@@ -149,3 +149,35 @@ html.hero-paused :is(.parallax-layer, .parallax-scrim, .meditation-character, .s
 @keyframes parallax-scrim-fade {
   to { opacity: var(--scrim-max-opacity, 0.85); }
 }
+
+/* Alpine morning shares the original depth planes and scroll distances. */
+:root[data-scene="alpine"] {
+  --art-1: url("images/parallax1-alpine.webp");
+  --art-2: url("images/parallax2-alpine.webp");
+  --art-3: url("images/parallax3-alpine.webp");
+  --art-4: url("images/parallax4-alpine.webp");
+  --art-5: url("images/parallax5-alpine.webp");
+  --art-6: url("images/parallax6-alpine.webp");
+  --art-7: url("images/parallax7-alpine.webp");
+  --art-8: url("images/parallax8-alpine.webp");
+}
+:root[data-scene="alpine"] .layer-sky {
+  background: #96d6eb url("images/alpine.webp") center top / max(100%, 248svh) 80svh no-repeat;
+}
+@media (orientation: portrait) {
+  :root[data-scene="alpine"] {
+    --art-1: url("images/parallax1-alpine-portrait.webp");
+    --art-2: url("images/parallax2-alpine-portrait.webp");
+    --art-3: url("images/parallax3-alpine-portrait.webp");
+    --art-4: url("images/parallax4-alpine-portrait.webp");
+    --art-5: url("images/parallax5-alpine-portrait.webp");
+    --art-6: url("images/parallax6-alpine-portrait.webp");
+    --art-7: url("images/parallax7-alpine-portrait.webp");
+    --art-8: url("images/parallax8-alpine-portrait.webp");
+  }
+  :root[data-scene="alpine"] .layer-sky {
+    background-image: url("images/alpine-portrait.webp");
+    background-size: 100.48svh 80svh;
+  }
+}
+[data-scene="alpine"] .layer-peaks { clip-path: polygon(0 2%, calc(50% + 35svh) 2%, calc(50% + 35svh) 0, calc(50% + 38svh) 0, calc(50% + 38svh) 2%, 100% 2%, 100% 100%, 0 100%); }
