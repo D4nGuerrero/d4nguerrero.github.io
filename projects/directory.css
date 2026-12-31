@@ -81,6 +81,9 @@ body.index .c-type{color:var(--mx-dim)}
 body.index .c-src a{color:var(--mx-dim)}
 body.index .c-src a:hover{color:var(--mx-green)}
 body.index .idx-empty{color:var(--mx-muted)}
+.idx-more{width:fit-content;margin:16px auto 0;padding:10px 14px;border:1px solid var(--mx-line);border-radius:8px;background:var(--mx-panel);font-family:var(--font-ui);font-size:.86rem;line-height:1.5;text-align:center;color:var(--mx-muted)}
+.idx-more a{display:inline-flex;align-items:center;gap:.4em;color:var(--mx-green)}
+.idx-more a:hover{color:var(--mx-green-soft)}
 body.index footer{background:rgba(5,9,6,.55);border-top-color:var(--mx-line)}
 body.index footer span{color:var(--mx-muted)}
 body.index footer .hub-link{color:var(--mx-green-soft)}

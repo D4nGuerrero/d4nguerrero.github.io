@@ -201,7 +201,7 @@ nav {
   animation-duration: 1ms;
   animation-fill-mode: both;
   animation-timing-function: linear;
-  animation-range: 80svh 100svh;
+  animation-range: 95svh 105svh;
 }
 
 /* animated background layer */
@@ -246,7 +246,7 @@ nav::before {
   animation-duration: 1ms;
   animation-fill-mode: both;
   animation-timing-function: linear;
-  animation-range: 80svh 100svh;
+  animation-range: 95svh 105svh;
 }
 
 .nav-logo {

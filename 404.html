@@ -20,8 +20,8 @@
   </style>
   <script>
     // GitHub Pages serves this page for any missing path.
-    // dannyg.dev/baseballsim/... and dannyg.dev/⚾/... (also ⚾️) forward to
-    // dannyg.dev/baseball-sim/..., keeping the rest of the path, the query
+    // dannyg.dev/baseballsim/..., /baseball-sim/... (the old address) and dannyg.dev/⚾/... (also ⚾️) forward to
+    // dannyg.dev/playball/..., keeping the rest of the path, the query
     // string and the hash.
     (function () {
       var path = window.location.pathname;
@@ -31,10 +31,10 @@
       var decoded = path;
       try { decoded = decodeURIComponent(path); } catch (e) {}
       var emoji = decoded.match(/^\/\u26BE\uFE0F?(\/.*)?$/);
-      var isBaseballsim = path === '/baseballsim' || path.indexOf('/baseballsim/') === 0;
+      var isBaseballsim = /^\/baseball-?sim(\/|$)/.test(path);
       if (emoji || isBaseballsim) {
-        var BASEBALL_SIM_URL = 'https://dannyg.dev/baseball-sim/';
-        var rest = emoji ? (emoji[1] || '').replace(/^\/+/, '') : path.replace(/^\/baseballsim\/?/, '');
+        var BASEBALL_SIM_URL = 'https://dannyg.dev/playball/';
+        var rest = emoji ? (emoji[1] || '').replace(/^\/+/, '') : path.replace(/^\/baseball-?sim\/?/, '');
         var target = new URL(rest, BASEBALL_SIM_URL);
         if (target.origin !== new URL(BASEBALL_SIM_URL).origin) target = new URL(BASEBALL_SIM_URL);
         target.search = window.location.search;
