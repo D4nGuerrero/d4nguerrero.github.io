@@ -64,7 +64,7 @@ html.hold-address-bar body {
 }
 
 /* ─── Paused while pinch-zoomed (touch devices) ──────────────────── */
-html.hero-paused :is(.parallax-layer, .parallax-scrim, .meditation-character, .scroll-cue-line) {
+html.hero-paused :is(.parallax-layer, .parallax-scrim, .meditation-character, .sinister-face, .sinister-eyes, .scroll-cue-line) {
   animation-play-state: paused !important;
 }
 

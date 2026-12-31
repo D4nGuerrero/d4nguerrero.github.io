@@ -58,8 +58,8 @@
   <nav>
     <a class="nav-logo" href="/">dannyg.dev</a>
     <ul class="nav-links">
-      <li><a href="/projects/">Projects</a></li>
-      <li><a class="nav-icon" href="https://github.com/D4nGuerrero" aria-label="GitHub"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github-line"></use></svg></a></li>
+      <li><a href="/projects/">/projects</a></li>
+      <li><a class="nav-icon" href="https://github.com/D4nGuerrero" aria-label="GitHub"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg></a></li>
     </ul>
   </nav>
 
@@ -123,8 +123,25 @@
     <!-- ── Floating hero title ── -->
     <div class="hero-title-wrap meditation-hero">
       <h1 class="visually-hidden">DannyG.dev — Software, side projects and experiments</h1>
-      <img class="meditation-character" src="images/meditation.svg" width="232" height="245"
-        alt="Danny's illustrated character meditating" fetchpriority="high" />
+      <div class="meditation-character">
+        <img src="images/meditation.svg" width="803" height="1037"
+          alt="Danny's illustrated character meditating" fetchpriority="high" />
+        <!-- Same canvas as meditation.svg. Covers the calm face as the hills rise. -->
+        <svg class="sinister-face" viewBox="0 0 802.61 1037.07" aria-hidden="true" focusable="false">
+          <path fill="#f8ba83" d="M250 200h90v50h-90zM378 200h90l-4 54h-86zM278 306h166v72H278z"/>
+          <g class="sinister-eyes" stroke="#100b07" stroke-linecap="round" stroke-linejoin="round">
+            <path fill="#fff3c4" stroke-width="5" d="M262 196 332 230Q322 256 296 254 266 248 262 196ZM456 200 388 232Q398 258 424 256 452 250 456 200Z"/>
+            <path fill="#e01b1b" stroke="none" d="M293 236a11 12 0 1 0 22 0 11 12 0 1 0-22 0ZM403 238a11 12 0 1 0 22 0 11 12 0 1 0-22 0Z"/>
+            <path stroke-width="5" d="M304 230v12M414 232v12"/>
+            <path fill="none" stroke-width="12" d="M252 186 336 227M462 191 384 228"/>
+          </g>
+          <g fill="none" stroke="#100b07" stroke-linecap="round" stroke-linejoin="round">
+            <path fill="#fffdf2" stroke-width="8" d="M262 290Q358 326 452 288 442 366 360 370 280 368 262 290Z"/>
+            <path stroke-width="4" d="M272 324Q358 354 444 322M294 303 297 350M326 309 327 365M358 311V369M390 308 389 366M421 301 418 349"/>
+            <path stroke-width="8" d="M252 296Q258 286 268 283M446 280Q457 282 463 292"/>
+          </g>
+        </svg>
+      </div>
     </div>
 
     <div class="parallax-layer" style="
