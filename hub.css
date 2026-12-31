@@ -3,17 +3,17 @@
 html{color:#e9ebef;font-family:var(--font-ui);scroll-padding-top:90px}
 body{line-height:1.6}
 section{max-width:1120px;padding:clamp(48px,7vw,88px) clamp(20px,5vw,48px)}
-h2,#contact h2{font-family:var(--font-ui);font-size:clamp(2rem,5vw,3.25rem);font-weight:700;letter-spacing:-.045em;line-height:1.12;color:#f3f4f6}
+h2{font-family:var(--font-ui);font-size:clamp(2rem,5vw,3.25rem);font-weight:700;letter-spacing:-.045em;line-height:1.12;color:#f3f4f6}
 h3,.monopoly-header h3{font-family:var(--font-ui);font-size:1.35rem;font-weight:650;letter-spacing:-.025em;color:#f3f4f6}
 .nav-logo{font-family:var(--font-ui);letter-spacing:-.04em;font-size:1.15rem;font-weight:700}
 nav{padding:16px clamp(16px,4vw,48px)}
 nav::before{background:rgba(16,17,20,.94)}
-.nav-links{gap:clamp(12px,2vw,28px)}
+.nav-links{align-items:center;gap:clamp(8px,1.5vw,18px)}
 .nav-links a{font-family:var(--font-ui);font-size:.88rem;letter-spacing:0;text-transform:none;display:inline-flex;align-items:center;gap:.45em}
 .hero-domain{font-size:clamp(3rem,10vw,7rem);letter-spacing:.02em;text-shadow:0 3px 28px #0009}
 .hero-tagline{letter-spacing:.13em;color:#fff;font-size:clamp(.65rem,2vw,.9rem);text-shadow:0 2px 8px #000}
 .divider{max-width:1024px;margin:auto;background:var(--dim);opacity:1}
-#work,#toolbox,#interests,#contact{border:0}
+#work,#toolbox,#interests{border:0}
 .work-header{margin-bottom:24px}
 .work-header a,.hub-link{font-family:var(--font-ui);font-size:.9rem;letter-spacing:0;text-transform:none;color:var(--accent);text-decoration:none}
 .hub-link{display:inline-flex;align-items:center;gap:.45em}
@@ -30,7 +30,7 @@ nav::before{background:rgba(16,17,20,.94)}
 .tag{font-size:.68rem;letter-spacing:0;text-transform:none;border-radius:4px;padding:3px 8px;color:#b8bdc7}
 .project-arrow{grid-column:2;grid-row:1;opacity:1;transform:none}
 .monopoly-bank{margin-top:24px;border:1px solid var(--dim);background:var(--paper);padding:clamp(20px,4vw,36px);border-radius:12px}
-.monopoly-desc,.about-bio p,#contact p{font-family:var(--font-ui);font-size:1rem;line-height:1.75;color:var(--muted);letter-spacing:0}
+.monopoly-desc,.about-bio p{font-family:var(--font-ui);font-size:1rem;line-height:1.75;color:var(--muted);letter-spacing:0}
 .monopoly-desc{margin-bottom:24px}
 .monopoly-screenshots{grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
 .monopoly-screenshots img{border-radius:8px;box-shadow:none}
@@ -43,9 +43,6 @@ nav::before{background:rgba(16,17,20,.94)}
 .interest-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:12px;border:0;background:none;margin-top:24px}
 .interest-grid article{padding:24px;background:var(--paper);border:1px solid var(--dim);border-radius:12px}
 .interest-grid p{font-family:var(--font-ui);font-size:.92rem;color:var(--muted);line-height:1.6;margin-top:8px}
-#contact{text-align:left;padding-bottom:64px}
-#contact h2{margin:0 0 12px}
-#contact p{margin:0 0 20px;max-width:none}
 .hub-actions{display:flex;gap:20px}
 footer{opacity:1;border-color:var(--dim)}
 footer span,footer>span:last-child{font-family:var(--font-ui);letter-spacing:0;color:var(--muted)}
@@ -68,7 +65,7 @@ a:focus-visible,button:focus-visible,input:focus-visible,img[tabindex]:focus-vis
 .directory-meta{font-family:var(--font-mono);font-size:.72rem;color:var(--muted);margin-bottom:5px}
 .directory-links{display:flex;gap:12px;flex-wrap:wrap}
 .directory-count{font-size:.82rem;color:var(--muted);margin-bottom:12px}
-@media(max-width:768px){.projects,.interest-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.profile-art{grid-row:1;justify-self:start;width:min(180px,55vw)}.monopoly-screenshots{grid-template-columns:repeat(2,minmax(0,1fr))}.nav-links li:nth-child(3),.nav-links li:nth-child(4){display:list-item}.nav-links li:first-child,.nav-links li:nth-child(3){display:none}.directory-item{grid-template-columns:1fr}.project{padding:18px}}
+@media(max-width:768px){.projects,.interest-grid{grid-template-columns:1fr}.profile-grid{grid-template-columns:1fr}.profile-art{grid-row:1;justify-self:start;width:min(180px,55vw)}.monopoly-screenshots{grid-template-columns:repeat(2,minmax(0,1fr))}.directory-item{grid-template-columns:1fr}.project{padding:18px}}
 @supports not (animation-timeline:scroll()){.parallax-scene{overflow:hidden}.parallax-layer,.parallax-scrim,.hero-title-wrap{position:absolute;animation:none!important}.scroll-cue{position:absolute;animation:none}}
 @media(prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important;scroll-behavior:auto!important}.parallax-scene{overflow:hidden}.parallax-layer,.parallax-scrim,.hero-title-wrap,.scroll-cue{position:absolute}.reveal{opacity:1;transform:none}}
 
@@ -115,15 +112,11 @@ a:focus-visible,button:focus-visible,input:focus-visible,img[tabindex]:focus-vis
 @media(max-height:420px) and (orientation:landscape){.meditation-character{height:35svh}}
 @media(prefers-reduced-motion:reduce){.meditation-character{animation:none!important}}
 
-/* Homepage without the Projects section: keep the Directory link visible on phones. */
-@media(max-width:768px){body.home .nav-links li:first-child{display:list-item}body.home .nav-links li:nth-child(2){display:none}}
-
-/* Obsessions: title beside the danny.stats panel, text below */
-.interests-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,5vw,56px)}
+/* Obsessions: danny.stats panel under the first paragraph */
 #interests .about-grid{display:block;margin-top:clamp(24px,4vw,40px)}
 #interests .about-bio{margin:0;max-width:none;columns:2;column-gap:clamp(24px,5vw,56px)}
 #interests .about-bio p{break-inside:avoid}
-.stats-panel{padding:18px;border:1px solid #2a2f38;border-radius:18px;background:#0d1117;font-family:var(--font-ui);font-size:1rem;color:#f3f4f6}
+.stats-panel{break-inside:avoid;margin:0 0 1.5rem;padding:18px;border:1px solid #2a2f38;border-radius:18px;background:#0d1117;font-family:var(--font-ui);font-size:1rem;color:#f3f4f6}
 .stats-head{display:flex;align-items:center;gap:14px;padding:0 2px 18px;border-bottom:1px solid #2a2f38}
 .stats-head svg{flex:none;width:22px;height:22px;fill:none;stroke:#8b949e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
 .stats-panel code{padding:1px 3px;background:#24272d;font-family:var(--font-mono);font-size:.94em}
@@ -132,13 +125,25 @@ a:focus-visible,button:focus-visible,input:focus-visible,img[tabindex]:focus-vis
 .stats-panel dl{margin:8px 0 0}
 .stats-panel dl div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:8px 2px}
 .stats-panel dd{margin:0;color:#79a8ff;text-align:right}
-@media(max-width:768px){
-  .interests-top{grid-template-columns:minmax(0,1fr) auto;gap:clamp(10px,3vw,24px)}
-  .interests-top h2{font-size:clamp(1.5rem,8.4vw,3.4rem)}
-  .stats-panel{padding:clamp(8px,2.4vw,16px);border-radius:12px;font-size:clamp(.64rem,3.2vw,1rem);white-space:nowrap}
-  .stats-head{gap:.5em;padding:0 0 .7em}
-  .stats-head svg{width:1.4em;height:1.4em}
-  .stats-panel dl{margin:.4em 0 0}
-  .stats-panel dl div{gap:.8em;padding:.35em 0}
-  #interests .about-bio{columns:1}
-}
+@media(max-width:768px){#interests .about-bio{columns:1}}
+
+/* Homepage footer: tagline and social icons, copyright below */
+.site-footer{display:block;max-width:1120px;margin:0 auto;padding:0 clamp(20px,5vw,48px) 40px;border:0;text-align:left}
+.footer-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding-top:28px;border-top:1px solid #2a2b2f}
+.site-footer p{margin:0;font-family:var(--font-ui)}
+.footer-tagline{font-size:1.1rem;font-style:italic;color:#d4d4d8}
+.footer-copy{font-size:.9rem;color:#85858d}
+.site-footer .footer-copy{margin-top:12px}
+.footer-links{display:flex;gap:2px;margin-right:-11px}
+.footer-links a{display:grid;place-items:center;width:44px;height:44px;color:#fff}
+.footer-links a:hover{color:var(--accent)}
+.footer-links svg{width:22px;height:22px;fill:currentColor}
+.footer-links .line-icon,.nav-icon .line-icon{fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+
+/* Header: 44px tap areas without making the bar taller */
+.nav-links li{display:flex}
+.nav-links a{min-height:44px;margin-block:-10px}
+.nav-links .nav-icon{justify-content:center;width:44px;margin-right:-12px}
+.nav-icon svg{width:20px;height:20px}
+/* No scroll fade under reduced motion, so the bar stays solid */
+@media(prefers-reduced-motion:reduce){nav::before{opacity:1}}

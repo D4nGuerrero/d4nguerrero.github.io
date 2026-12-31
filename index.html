@@ -35,8 +35,8 @@
     <symbol id="icon-github" viewBox="0 0 24 24">
       <path d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.7 1.26 3.36.96.1-.75.4-1.26.73-1.55-2.55-.29-5.23-1.28-5.23-5.7 0-1.26.45-2.29 1.19-3.1-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.18 1.18a11.1 11.1 0 0 1 5.8 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.81 1.19 1.84 1.19 3.1 0 4.43-2.69 5.41-5.25 5.69.41.35.78 1.05.78 2.12 0 1.53-.01 2.77-.01 3.15 0 .31.21.68.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z" />
     </symbol>
-    <symbol id="icon-mail" viewBox="0 0 24 24">
-      <path d="M20 4H4c-1.1 0-1.99.9-1.99 2L2 18c0 1.1.9 2 2 2h16c1.1 0 2-.9 2-2V6c0-1.1-.9-2-2-2Zm0 4-8 5-8-5V6l8 5 8-5v2Z" />
+    <symbol id="icon-github-line" viewBox="0 0 24 24">
+      <path d="M15 22v-4a4.800 4.800 0 0 0-1-3.500c3 0 6-2 6-5.500.08-1.250-.27-2.480-1-3.500.28-1.150.28-2.350 0-3.500 0 0-1 0-3 1.500-2.640-.5-5.360-.5-8 0C6 2 5 2 5 2c-.3 1.150-.3 2.350 0 3.500A5.403 5.403 0 0 0 4 9c0 3.500 3 5.500 6 5.500-.39.49-.68 1.050-.85 1.650-.17.6-.22 1.230-.15 1.850v4"/><path d="M9 18c-4.510 2-5-2-7-2"/>
     </symbol>
     <symbol id="icon-x" viewBox="0 0 24 24">
       <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
@@ -58,9 +58,8 @@
   <nav>
     <a class="nav-logo" href="/">dannyg.dev</a>
     <ul class="nav-links">
-      <li><a href="/projects/">Directory</a></li>
-      <li><a href="#about">About</a></li>
-      <li><a href="https://github.com/D4nGuerrero"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub</a></li>
+      <li><a href="/projects/">Projects</a></li>
+      <li><a class="nav-icon" href="https://github.com/D4nGuerrero" aria-label="GitHub"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github-line"></use></svg></a></li>
     </ul>
   </nav>
 
@@ -370,32 +369,16 @@
 
     <!-- ── Fun / Free Time ── -->
     <section id="interests">
-      <div class="interests-top">
-        <h2 class="reveal">
-          My other<br />
-          <em style="
-                font-family: var(--font-serif);
-                font-size: 0.85em;
-                font-style: italic;
-              ">
-            obsessions.
-          </em>
-        </h2>
-
-        <div class="stats-panel reveal">
-          <div class="stats-head">
-            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 9 3 3-3 3M12.500 15H17"/></svg>
-            <code>danny.stats</code>
-            <span class="stats-status">running</span>
-          </div>
-          <dl>
-            <div><dt><code>gamesWatched</code></dt><dd>162 / 162</dd></div>
-            <div><dt><code>freeTime</code></dt><dd>undefined</dd></div>
-            <div><dt><code>rabbitHoles</code></dt><dd>Infinity</dd></div>
-            <div><dt><code>cakeIsALie</code></dt><dd>true</dd></div>
-          </dl>
-        </div>
-      </div>
+      <h2 class="reveal">
+        My other<br />
+        <em style="
+              font-family: var(--font-serif);
+              font-size: 0.85em;
+              font-style: italic;
+            ">
+          obsessions.
+        </em>
+      </h2>
 
       <div class="about-grid">
         <div class="about-bio reveal">
@@ -403,6 +386,20 @@
             When I'm not building websites or apps, I'm usually deep into
             strategy games, logic puzzles, or baseball statistics.
           </p>
+
+          <div class="stats-panel">
+            <div class="stats-head">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 9 3 3-3 3M12.500 15H17"/></svg>
+              <code>danny.stats</code>
+              <span class="stats-status">running</span>
+            </div>
+            <dl>
+              <div><dt><code>gamesWatched</code></dt><dd>162 / 162</dd></div>
+              <div><dt><code>freeTime</code></dt><dd>undefined</dd></div>
+              <div><dt><code>rabbitHoles</code></dt><dd>Infinity</dd></div>
+              <div><dt><code>cakeIsALie</code></dt><dd>true</dd></div>
+            </dl>
+          </div>
 
           <p>
             I love games that reward problem solving and systems thinking —
@@ -434,18 +431,16 @@
     </section>
 
     <!-- CONTACT -->
-    <section id="contact">
-      <h2>Find me online.</h2>
-      <div class="hub-actions">
-        <a class="hub-link" href="https://github.com/D4nGuerrero"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github"></use></svg>GitHub</a>
-        <a class="hub-link" href="mailto:admin@dannyg.dev"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-mail"></use></svg>Email</a>
-        <a class="hub-link" href="https://x.com/D4nGuerrero" aria-label="Follow Me on X"><svg class="link-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg>Follow Me</a>
+    <footer class="site-footer" id="contact">
+      <div class="footer-row">
+        <p class="footer-tagline">Built with obsession.</p>
+        <div class="footer-links" role="group" aria-label="Find me online">
+          <a href="https://github.com/D4nGuerrero" aria-label="GitHub"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-github-line"></use></svg></a>
+          <a href="https://x.com/D4nGuerrero" aria-label="X"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-x"></use></svg></a>
+          <a href="mailto:admin@dannyg.dev" aria-label="Email"><svg class="line-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-8.970 5.700a1.940 1.940 0 0 1-2.060 0L2 7"/></svg></a>
+        </div>
       </div>
-    </section>
-
-    <footer>
-      <span> <span class="copyright-symbol">©</span> 2026 DannyG.dev</span>
-      <span>Built with obsession.</span>
+      <p class="footer-copy">© 2026 dannyg.dev</p>
     </footer>
   </div>
   <!-- #main -->

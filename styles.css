@@ -286,17 +286,6 @@ nav::before {
   opacity: 0.3;
 }
 
-/* Hide some nav items on very small screens to prevent overflow */
-@media (max-width: 400px) {
-  .nav-links li:nth-child(3),
-  .nav-links li:nth-child(4) {
-    display: none;
-  }
-  .nav-links {
-    gap: 0.9rem;
-  }
-}
-
 /* ═══════════════════════════════════════════
    MAIN CONTENT
 ═══════════════════════════════════════════ */
@@ -742,35 +731,6 @@ h2 {
 ════════════════════════ */
 #interests {
   border-top: 1px solid var(--dim);
-}
-
-/* ════════════════════════
-   CONTACT
-════════════════════════ */
-#contact {
-  border-top: 1px solid var(--dim);
-  text-align: center;
-  padding-bottom: 6rem;
-}
-@media (min-width: 600px) {
-  #contact {
-    padding-bottom: 10rem;
-  }
-}
-
-#contact h2 {
-  font-size: clamp(2.4rem, 10vw, 7rem);
-  margin: 2rem 0 1.5rem;
-}
-
-#contact p {
-  font-family: var(--font-mono);
-  font-size: 0.85rem;
-  color: var(--muted);
-  max-width: 480px;
-  margin: 0 auto 2.5rem;
-  line-height: 1.8;
-  letter-spacing: 0.03em;
 }
 
 .cta-link {
