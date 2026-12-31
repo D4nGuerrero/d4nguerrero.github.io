@@ -41,3 +41,15 @@ body.index footer{padding:12px clamp(12px,4vw,48px)}
   .idx td.c-desc,.idx td.c-type{display:none}
   .directory.index input#search{flex-basis:150px}
 }
+
+/* Matrix rain backdrop (canvas injected by matrix.js). */
+body.index main,
+body.index footer{position:relative;z-index:1}
+body.index nav{z-index:101;background:rgba(16,17,20,.86);-webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px)}
+.matrix-rain{position:fixed;inset:0;width:100%;height:100%;z-index:0;pointer-events:none;opacity:.7;-webkit-mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%);mask-image:linear-gradient(to bottom,#000 0%,#000 55%,transparent 100%)}
+body.index .idx{background:rgba(23,25,30,.84);box-shadow:0 18px 48px rgba(0,0,0,.35)}
+body.index .idx th{background:rgba(19,21,26,.92)}
+body.index .idx tbody tr:hover td{background:rgba(29,32,38,.62)}
+body.index .idx-bar h1,
+body.index .idx-count{text-shadow:0 1px 10px rgba(0,0,0,.8)}
+.directory.index input#search{background:rgba(23,25,30,.9)}
