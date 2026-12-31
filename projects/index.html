@@ -25,15 +25,32 @@
 </head>
 
 <body class="directory index">
-  <nav aria-label="Main navigation"><a class="nav-logo" href="/">dannyg.dev</a>
-    <ul class="nav-links">
-      <li><a href="/">Home</a></li>
-      <li><a href="/projects/" aria-current="page">Directory</a></li>
-      <li><a href="https://github.com/D4nGuerrero">GitHub ↗</a></li>
-    </ul>
+  <svg class="icon-sprite" width="0" height="0" aria-hidden="true" focusable="false">
+    <symbol id="gh-icon" viewBox="0 0 24 24">
+      <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/>
+    </symbol>
+    <symbol id="gh-circle-icon" viewBox="0 0 496 512">
+      <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-41.3 23.6-58.9-2.6-6.5-11.1-33.3 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 13.7 34.7 5.2 61.4 2.6 67.9 16 17.7 25.8 31.5 25.8 58.9 0 96.5-58.9 104.2-114.8 110.5 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1zm-10.8-8.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
+    </symbol>
+  </svg>
+  <nav class="projects-nav" aria-label="Main navigation">
+    <div class="projects-nav-inner">
+      <a class="nav-logo" href="/" aria-label="dannyg.dev home">dannyg.dev</a>
+      <a class="projects-github" href="https://github.com/D4nGuerrero" title="GitHub profile"><svg class="gh-icon gh-icon-solid" viewBox="0 0 496 512" aria-hidden="true" focusable="false"><use href="#gh-circle-icon"></use></svg><span>GitHub</span></a>
+    </div>
   </nav>
 
   <main>
+    <div id="scene-css" class="header-scene is-css" aria-hidden="true">
+      <div class="header-scene-inner">
+        <div class="header-fence"></div>
+        <div class="header-art">
+          <img src="character.png" alt="" width="1254" height="1254">
+          <span class="rail-between-hands"></span>
+          <span class="header-center-posts"><span></span><span></span></span>
+        </div>
+      </div>
+    </div>
     <div class="idx-bar">
       <h1>Index</h1>
       <span class="idx-count" id="count" aria-live="polite">16 sites</span>
@@ -57,119 +74,119 @@
           <td class="c-name"><a href="/">dannyg.dev</a></td>
           <td class="c-desc">Personal hub for software, side projects and experiments.</td>
           <td class="c-type">Home</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io" aria-label="Source for dannyg.dev" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io" aria-label="Source for dannyg.dev" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/mlb/">/mlb/</a></td>
           <td class="c-name"><a href="/mlb/">MLB Live</a></td>
           <td class="c-desc">Live scores, postseason brackets, stats, standings and player data.</td>
           <td class="c-type">Sports</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/mlb" aria-label="Source for MLB Live" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/mlb" aria-label="Source for MLB Live" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/baseball-sim/">/baseball-sim/</a></td>
           <td class="c-name"><a href="/baseball-sim/">Baseball Sim</a></td>
           <td class="c-desc">3D baseball simulator: play at the plate, watch the defense or fast-forward.</td>
           <td class="c-type">Game</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/baseball-sim" aria-label="Source for Baseball Sim" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/baseball-sim" aria-label="Source for Baseball Sim" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/safebox/">/safebox/</a></td>
           <td class="c-name"><a href="/safebox/">SafeBox</a></td>
           <td class="c-desc">Lightweight notes app with Google Drive storage.</td>
           <td class="c-type">Utility</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/safebox" aria-label="Source for SafeBox" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/safebox" aria-label="Source for SafeBox" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/rs3pt/">/rs3pt/</a></td>
           <td class="c-name"><a href="/rs3pt/">Rares Ledger</a></td>
           <td class="c-desc">Track the value of RS3 rares over time, synced through Dropbox.</td>
           <td class="c-type">Gaming</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/rs3pt" aria-label="Source for Rares Ledger" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/rs3pt" aria-label="Source for Rares Ledger" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/lwd/">/lwd/</a></td>
           <td class="c-name"><a href="/lwd/">Laredo Web Designs</a></td>
           <td class="c-desc">Web design studio site for local businesses in Laredo, Texas.</td>
           <td class="c-type">Business</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/lwd" aria-label="Source for Laredo Web Designs" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/lwd" aria-label="Source for Laredo Web Designs" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/lwd/v2/">/lwd/v2/</a></td>
           <td class="c-name"><a href="/lwd/v2/">Laredo Web Designs v2</a></td>
           <td class="c-desc">Design v2 preview of the Laredo Web Designs studio site.</td>
           <td class="c-type">Business</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/lwd/tree/design-v2" aria-label="Source for Laredo Web Designs v2" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/lwd/tree/design-v2" aria-label="Source for Laredo Web Designs v2" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/gta6/">/gta6/</a></td>
           <td class="c-name"><a href="/gta6/">GTA VI Countdown</a></td>
           <td class="c-desc">Countdown to the release of Grand Theft Auto VI.</td>
           <td class="c-type">Fun</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/gta6" aria-label="Source for GTA VI Countdown" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/gta6" aria-label="Source for GTA VI Countdown" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/gta6/stats/danny/">/gta6/stats/danny/</a></td>
           <td class="c-name"><a href="/gta6/stats/danny/">GTA VI Stats</a></td>
           <td class="c-desc">Danny's Grand Theft Auto VI progress and stats.</td>
           <td class="c-type">Fun</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/gta6/stats/danny" aria-label="Source for GTA VI Stats" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/gta6/stats/danny" aria-label="Source for GTA VI Stats" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/waveform/">/waveform/</a></td>
           <td class="c-name"><a href="/waveform/">RoboCop Waveform Lab</a></td>
           <td class="c-desc">Interactive RoboCop-style waveform playground with presets, live sliders and a copyable JS formula.</td>
           <td class="c-type">Fun</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/waveform" aria-label="Source for RoboCop Waveform Lab" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/waveform" aria-label="Source for RoboCop Waveform Lab" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/comments/">/comments/</a></td>
           <td class="c-name"><a href="/comments/">Comments</a></td>
           <td class="c-desc">Simple comments box: post comments, like, reply and edit them inline.</td>
           <td class="c-type">Fun</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/comments" aria-label="Source for Comments" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/comments" aria-label="Source for Comments" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/chibi/">/chibi/</a></td>
           <td class="c-name"><a href="/chibi/">Chibi Swarm</a></td>
           <td class="c-desc">Interactive Three.js 3D crowd demo: a swarm of chibis wandering, following your cursor or orbiting.</td>
           <td class="c-type">Fun</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/chibi" aria-label="Source for Chibi Swarm" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/d4nguerrero.github.io/tree/master/chibi" aria-label="Source for Chibi Swarm" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/games/">/games/</a></td>
           <td class="c-name"><a href="/games/">Arcade</a></td>
           <td class="c-desc">Playable builds of my browser games.</td>
           <td class="c-type">Game</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/games" aria-label="Source for Arcade" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/games" aria-label="Source for Arcade" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/weapons/">/weapons/</a></td>
           <td class="c-name"><a href="/weapons/">Weapons</a></td>
           <td class="c-desc">Interactive 3D weapons.</td>
           <td class="c-type">Fun</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/weapons" aria-label="Source for Weapons" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/weapons" aria-label="Source for Weapons" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/pkmn-red/">/pkmn-red/</a></td>
           <td class="c-name"><a href="/pkmn-red/">Pokemon Red</a></td>
           <td class="c-desc">Pokemon Red pixel art remake.</td>
           <td class="c-type">Game</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/pkmn-red" aria-label="Source for Pokemon Red" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/pkmn-red" aria-label="Source for Pokemon Red" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
         <tr class="idx-row">
           <td class="c-path"><a href="/emojis/">/emojis/</a></td>
           <td class="c-name"><a href="/emojis/">Emoji Collection</a></td>
           <td class="c-desc">Animated emojis in HTML, CSS and SVG with a built-in GIF maker.</td>
           <td class="c-type">Fun</td>
-          <td class="c-src"><a href="https://github.com/D4nGuerrero/emojis" aria-label="Source for Emoji Collection" title="Source">gh↗</a></td>
+          <td class="c-src"><a href="https://github.com/D4nGuerrero/emojis" aria-label="Source for Emoji Collection" title="Source"><svg class="gh-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#gh-icon"></use></svg></a></td>
         </tr>
       </tbody>
     </table>
     <p class="idx-empty" id="empty" hidden>No matching sites.</p>
   </main>
 
-  <footer><span>© 2026 DannyG.dev</span><span><a class="hub-link" href="https://github.com/D4nGuerrero?tab=repositories">All repositories ↗</a></span></footer>
+  <footer><span>© 2026 DannyG.dev</span></footer>
   <script src="/projects/matrix.js" defer></script>
   <script src="/projects/directory.js" defer></script>
 </body>
