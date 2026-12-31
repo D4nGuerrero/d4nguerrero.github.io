@@ -111,15 +111,34 @@ a:focus-visible,button:focus-visible,input:focus-visible,img[tabindex]:focus-vis
 #about .about-bio{margin-top:0;max-width:780px}
 #about .about-bio p{margin-bottom:1.5rem}
 #about>.hub-link{margin-top:8px;font-size:1rem}
-#interests .about-grid{display:grid;grid-template-columns:minmax(0,1.5fr) minmax(0,1fr);gap:clamp(24px,5vw,56px);margin-top:24px;align-items:start}
-#interests .about-bio{margin-top:0}
-#interests .about-stats{width:100%;max-height:none;align-self:start;margin:0;gap:10px;background:none;border:0}
-#interests .stat{padding:clamp(14px,2vw,24px);background:var(--paper);border:1px solid var(--dim);border-radius:12px}
-#interests .stat-number{font-family:var(--font-ui);letter-spacing:-.045em;font-size:clamp(1.6rem,4vw,2.5rem)}
-#interests .stat-label{font-family:var(--font-ui);font-size:.78rem;letter-spacing:0;line-height:1.4;text-transform:none}
-@media(max-width:768px){.meditation-hero{height:100svh;justify-content:center;padding-top:0}.meditation-character{height:clamp(125px,31svh,250px)}.about-heading{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4px}.about-heading h2{font-size:clamp(1.7rem,8.4vw,3.4rem)}.about-character{width:100%}#interests .about-grid{grid-template-columns:1fr}}
+@media(max-width:768px){.meditation-hero{height:100svh;justify-content:center;padding-top:0}.meditation-character{height:clamp(125px,31svh,250px)}.about-heading{grid-template-columns:minmax(0,1.45fr) minmax(0,1fr);gap:4px}.about-heading h2{font-size:clamp(1.7rem,8.4vw,3.4rem)}.about-character{width:100%}}
 @media(max-height:420px) and (orientation:landscape){.meditation-character{height:35svh}}
 @media(prefers-reduced-motion:reduce){.meditation-character{animation:none!important}}
 
 /* Homepage without the Projects section: keep the Directory link visible on phones. */
 @media(max-width:768px){body.home .nav-links li:first-child{display:list-item}body.home .nav-links li:nth-child(2){display:none}}
+
+/* Obsessions: title beside the danny.stats panel, text below */
+.interests-top{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.15fr);align-items:center;gap:clamp(24px,5vw,56px)}
+#interests .about-grid{display:block;margin-top:clamp(24px,4vw,40px)}
+#interests .about-bio{margin:0;max-width:none;columns:2;column-gap:clamp(24px,5vw,56px)}
+#interests .about-bio p{break-inside:avoid}
+.stats-panel{padding:18px;border:1px solid #2a2f38;border-radius:18px;background:#0d1117;font-family:var(--font-ui);font-size:1rem;color:#f3f4f6}
+.stats-head{display:flex;align-items:center;gap:14px;padding:0 2px 18px;border-bottom:1px solid #2a2f38}
+.stats-head svg{flex:none;width:22px;height:22px;fill:none;stroke:#8b949e;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
+.stats-panel code{padding:1px 3px;background:#24272d;font-family:var(--font-mono);font-size:.94em}
+.stats-status{display:flex;align-items:center;gap:7px;margin-left:auto;color:#5fb98a;font-size:.92em}
+.stats-status::before{content:"";width:7px;height:7px;border-radius:50%;background:currentColor}
+.stats-panel dl{margin:8px 0 0}
+.stats-panel dl div{display:flex;align-items:baseline;justify-content:space-between;gap:16px;padding:8px 2px}
+.stats-panel dd{margin:0;color:#79a8ff;text-align:right}
+@media(max-width:768px){
+  .interests-top{grid-template-columns:minmax(0,1fr) auto;gap:clamp(10px,3vw,24px)}
+  .interests-top h2{font-size:clamp(1.5rem,8.4vw,3.4rem)}
+  .stats-panel{padding:clamp(8px,2.4vw,16px);border-radius:12px;font-size:clamp(.64rem,3.2vw,1rem);white-space:nowrap}
+  .stats-head{gap:.5em;padding:0 0 .7em}
+  .stats-head svg{width:1.4em;height:1.4em}
+  .stats-panel dl{margin:.4em 0 0}
+  .stats-panel dl div{gap:.8em;padding:.35em 0}
+  #interests .about-bio{columns:1}
+}

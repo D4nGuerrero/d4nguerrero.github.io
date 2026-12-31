@@ -1,0 +1,331 @@
+/*
+ * "Then I put them to work": tools drop in and turn into sample apps.
+ * Swipe between apps; build.js runs the player.
+ *
+ * Every part of an app is placed with --x/--y/--w/--h, in --u units on a
+ * --cw by --ch canvas. A logo shares the .part-* class of the part it becomes,
+ * so it finds its own way there.
+ *
+ * Without JavaScript, or with reduced motion, each app is simply shown finished.
+ */
+#build {
+  --panel: #1a1c21;
+  --line: #2c2f37;
+  --soft: #a4a4ad;
+  --lar: #6ea0ff;
+  --aus: #e6ab4b;
+  max-width: none;
+  padding: 40px 0;
+  border: 0;
+}
+
+#build h2,
+#build h3 {
+  margin: 0;
+  padding: 0 20px;
+  text-align: center;
+  text-wrap: balance;
+}
+
+#build h3 {
+  font-size: 1.05rem;
+  font-weight: 600;
+  letter-spacing: 0;
+  color: #c9c9d1;
+}
+
+.build-slides {
+  display: flex;
+  margin-top: 14px;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scroll-snap-type: x mandatory;
+  scrollbar-width: none;
+}
+.build-slides::-webkit-scrollbar { display: none; }
+.build-slides:focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; }
+
+.build-slide {
+  --cw: 100;
+  --ch: 58;
+  --type: 1.75;
+  --u: min(8.6px, 92vw / var(--cw), max(5.6px, (100svh - 320px) / var(--ch)));
+  flex: 0 0 100%;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 20px;
+  padding-bottom: 14px;
+  scroll-snap-align: center;
+  scroll-snap-stop: always;
+}
+
+.build-canvas {
+  --size: clamp(34px, calc(6 * var(--u)), 52px);
+  position: relative;
+  width: calc(var(--cw) * var(--u));
+  height: calc(var(--ch) * var(--u));
+  font: 500 calc(var(--type) * var(--u)) / 1.35 var(--font-ui);
+  color: #f2f2f4;
+}
+
+/* ── Player ── */
+.build-controls {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  width: min(420px, 100% - 40px);
+  margin: 8px auto 0;
+  color: var(--soft);
+}
+.build-controls[hidden] { display: none; }
+.build-controls button {
+  flex: none;
+  display: grid;
+  place-items: center;
+  width: 40px;
+  height: 40px;
+  padding: 0;
+  border: 0;
+  background: none;
+  color: inherit;
+  cursor: pointer;
+}
+.build-controls button:hover { color: #f2f2f4; }
+.build-controls button:disabled { opacity: .3; cursor: default; }
+.build-controls :focus-visible { outline: 2px solid var(--accent); outline-offset: -2px; border-radius: 8px; }
+.build-controls svg { width: 18px; height: 18px; fill: currentColor; }
+.build-controls .stroke { fill: none; stroke: currentColor; stroke-width: 2; stroke-linecap: round; stroke-linejoin: round; }
+.build-count { min-width: 3ch; text-align: center; font: 500 .8rem/1 var(--font-ui); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.build-play path { display: none; }
+.build-play[data-state="play"] .i-play,
+.build-play[data-state="pause"] .i-pause,
+.build-play[data-state="replay"] .i-replay { display: block; }
+
+.build-scrub {
+  --done: 0%;
+  flex: 1;
+  min-width: 0;
+  height: 40px;
+  margin: 0 8px 0 0;
+  appearance: none;
+  background: none;
+  cursor: pointer;
+  touch-action: pan-y;
+}
+.build-scrub::-webkit-slider-runnable-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, #8b8b95 var(--done), #2c2f37 var(--done)); }
+.build-scrub::-moz-range-track { height: 3px; border-radius: 2px; background: linear-gradient(90deg, #8b8b95 var(--done), #2c2f37 var(--done)); }
+.build-scrub::-webkit-slider-thumb { appearance: none; width: 13px; height: 13px; margin-top: -5px; border-radius: 50%; background: #d6d6dc; }
+.build-scrub::-moz-range-thumb { width: 13px; height: 13px; border: 0; border-radius: 50%; background: #d6d6dc; }
+.build-still :is(.build-play, .build-scrub) { display: none; }
+.build-still .build-controls { justify-content: center; }
+
+/* ── Devices and parts ── */
+.app-window,
+.app-phone,
+.slot {
+  position: absolute;
+  box-sizing: border-box;
+  left: calc(var(--x) * var(--u));
+  top: calc(var(--y) * var(--u));
+  width: calc(var(--w) * var(--u));
+  height: calc(var(--h) * var(--u));
+}
+
+.app-window,
+.app-phone {
+  background: #111216;
+  border: 1px solid #3a3d47;
+}
+.app-window { border-radius: calc(1.2 * var(--u)); }
+.app-phone { border-radius: calc(3.2 * var(--u)); box-shadow: 0 0 0 calc(.6 * var(--u)) #08080a; }
+.slot { border: 1px dashed #3a3d47; border-radius: calc(.9 * var(--u)); }
+
+.app-window { --x: 0; --y: 0; --w: 80; --h: 50; }
+.app-phone { --x: 75; --y: 8; --w: 25; --h: 50; }
+.part-url { --x: 22; --y: 1.2; --w: 30; --h: 3.6; }
+.part-screen { --x: 77; --y: 12; --w: 21; --h: 36; }
+.part-action { --x: 77; --y: 50; --w: 21; --h: 5; }
+.part-score { --x: 3; --y: 7; --w: 40; --h: 17; }
+.part-innings { --x: 3; --y: 27; --w: 40; --h: 20; }
+.part-chart { --x: 46; --y: 7; --w: 26; --h: 17; }
+.part-plays { --x: 46; --y: 27; --w: 26; --h: 20; }
+.part-titlebar { --x: 1; --y: 1; --w: 78; --h: 4; }
+.part-nav { --x: 3; --y: 7; --w: 14; --h: 40; }
+.part-counters { --x: 19; --y: 7; --w: 53; --h: 10; }
+.part-keyboard { --x: 19; --y: 19; --w: 53; --h: 16; }
+.part-history { --x: 19; --y: 37; --w: 53; --h: 10; }
+.part-hero { --x: 3; --y: 7; --w: 44; --h: 16; }
+.part-products { --x: 3; --y: 26; --w: 44; --h: 21; }
+.part-colors { --x: 50; --y: 7; --w: 22; --h: 11; }
+.part-cart { --x: 50; --y: 21; --w: 22; --h: 26; }
+
+.fill {
+  position: absolute;
+  inset: -1px;
+  box-sizing: border-box;
+  padding: calc(1.6 * var(--u));
+  border-radius: inherit;
+  background: var(--panel);
+  overflow: hidden;
+}
+
+#build .fill p { margin: 0; color: var(--soft); font: inherit; }
+#build .lar { color: var(--lar); }
+#build .aus { color: var(--aus); }
+
+.part-url .fill { display: grid; place-items: center; padding: 0; color: var(--soft); }
+
+.part-score .fill { display: grid; grid-template-columns: 1fr auto 1fr; align-items: center; text-align: center; }
+.team b { display: block; font-weight: 600; }
+.team strong { display: block; font-size: 3.4em; font-weight: 700; line-height: 1.05; color: #f2f2f4; font-variant-numeric: tabular-nums; }
+.mid { color: var(--soft); }
+
+.part-innings .fill { display: grid; align-items: center; }
+.part-innings table { width: 100%; border-collapse: collapse; text-align: center; font-variant-numeric: tabular-nums; }
+.part-innings th { text-align: left; font-weight: 600; }
+.part-innings td { color: #f2f2f4; padding: .4em 0; }
+.part-innings tr:first-child td { color: var(--soft); }
+.part-innings .r { font-weight: 700; }
+
+.part-chart .fill { display: flex; flex-direction: column; gap: calc(1 * var(--u)); }
+.bars { flex: 1; display: grid; grid-template-columns: repeat(7, 1fr); gap: calc(.9 * var(--u)); border-bottom: 1px solid var(--line); }
+.bars i { display: flex; align-items: flex-end; gap: 1px; }
+.bars u { flex: 1; height: calc(var(--v) * 50%); background: currentColor; border-radius: 2px 2px 0 0; }
+
+#build .lines { margin: calc(.6 * var(--u)) 0 0; padding: 0; list-style: none; }
+.lines li { display: flex; justify-content: space-between; padding: .5em 0; border-top: 1px solid var(--line); white-space: nowrap; }
+.lines .on { color: var(--lar); }
+.lines b { font-weight: 600; }
+
+.part-screen .fill { display: flex; flex-direction: column; align-items: center; justify-content: space-between; text-align: center; }
+.phone-score { display: flex; justify-content: space-around; width: 100%; font-weight: 600; }
+.phone-score b { display: block; font-size: 2.2em; line-height: 1.1; color: #f2f2f4; }
+.bases { width: 78%; overflow: visible; fill: none; stroke: #4a4e5a; stroke-width: 1.5; }
+.bases rect { fill: #2c2f37; stroke: none; }
+.bases .on { fill: var(--lar); }
+
+.part-action .fill { display: grid; place-items: center; padding: 0; background: #533afd; color: #fff; font-weight: 600; }
+#build .fill strong { font-weight: 650; }
+.part-action .fill { background: #2f6bff; }
+.app-scores .part-action .fill { background: #533afd; }
+
+/* Click Tracker: a desktop app, so the phone becomes a second window */
+.app-clicks .app-phone { border-radius: calc(1.2 * var(--u)); }
+.app-clicks .part-action .fill { background: #1e2d52; }
+.part-titlebar .fill { display: flex; align-items: center; justify-content: space-between; padding-block: 0; }
+.win { display: flex; gap: .6em; }
+.win i { width: .6em; height: .6em; border-radius: 50%; background: #4a4e5a; }
+.part-nav .fill { display: flex; flex-direction: column; gap: .3em; padding: calc(.9 * var(--u)); color: var(--soft); }
+.part-nav span { padding: .35em .6em; border-radius: .4em; }
+.part-nav .on { background: #1e2d52; color: #a9c4ff; }
+.part-counters .fill { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; gap: 1em; padding-block: 0; }
+.part-counters div { padding-left: .7em; border-left: 2px solid var(--c); }
+.part-counters strong { display: block; font-size: 1.7em; line-height: 1.15; font-variant-numeric: tabular-nums; }
+.part-keyboard .fill { display: grid; align-content: center; gap: .35em; }
+.part-keyboard div { display: flex; justify-content: center; gap: .35em; }
+.part-keyboard kbd { display: grid; place-items: center; width: 2.35em; height: 1.75em; border-radius: .3em; font: 600 .8em/1 var(--font-ui); color: #f2f2f4; }
+.part-keyboard .space { width: 14em; }
+.part-history .fill { display: flex; flex-direction: column; gap: .3em; }
+.part-history svg { flex: 1; min-height: 0; width: 100%; }
+.part-history .lines { display: none; }
+.app-clicks .part-screen .mouse { width: 58%; }
+.mouse .body { fill: #22242b; stroke: #3a3d47; stroke-width: 3; }
+
+/* Store */
+.cap { display: block; width: 100%; }
+.part-hero .fill { display: flex; align-items: center; justify-content: space-between; gap: 1em; }
+.part-hero strong { font-size: 1.7em; line-height: 1.25; }
+.part-hero .cap { width: 24%; }
+.part-products .fill { display: grid; grid-template-columns: repeat(3, 1fr); align-items: center; text-align: center; }
+.part-products .cap { width: 52%; margin: 0 auto .4em; }
+.part-products b { font-weight: 600; }
+.dots { display: flex; gap: .7em; margin-top: .7em; }
+.dots i { width: 1.5em; height: 1.5em; border-radius: 50%; }
+.dots .on { outline: 2px solid #f2f2f4; outline-offset: 2px; }
+.part-cart .fill { display: flex; flex-direction: column; }
+.pay { margin-top: auto; padding: .45em; border-radius: .5em; background: #533afd; text-align: center; font-weight: 600; }
+.app-store .part-screen .cap { width: 52%; }
+.app-store .part-screen .lines { width: 100%; }
+
+/* ── Logos. Hidden unless they can animate. ── */
+.drop {
+  /* From the canvas center: --tx/--ty is the middle of the part, --sx/--sy the first landing spot. */
+  --tx: calc((var(--x) + var(--w) / 2 - var(--cw) / 2) * var(--u));
+  --ty: calc((var(--y) + var(--h) / 2 - var(--ch) / 2) * var(--u));
+  --sx: calc((var(--i) - 3) * var(--cw) * .135 * var(--u));
+  --sy: calc(var(--drift) * var(--ch) * var(--u));
+  --drift: -.06;
+  --r: 12deg;
+  position: absolute;
+  left: 50%;
+  top: 50%;
+  width: var(--size);
+  height: var(--size);
+  margin: calc(var(--size) / -2) 0 0 calc(var(--size) / -2);
+  object-fit: contain;
+  visibility: hidden;
+}
+.drop:nth-of-type(even) { --drift: .08; --r: -14deg; }
+
+/* ── Portrait screens: window on top, phone overlapping its lower half ── */
+@media (max-width: 700px) and (orientation: portrait) {
+  .build-slide { --ch: 150; --type: 3.3; --u: min(92vw / var(--cw), max(3.1px, (100svh - 260px) / var(--ch))); gap: 14px; }
+  .build-canvas { --size: 38px; }
+  .app-window { border-radius: calc(2.4 * var(--u)); }
+  .app-phone { border-radius: calc(6 * var(--u)); }
+  .slot { border-radius: calc(1.8 * var(--u)); }
+  .fill { padding: calc(2.4 * var(--u)); }
+  .part-innings td { padding: .15em 0; }
+  .lines li { padding: .3em 0; }
+  .drop { --sy: calc(var(--drift) * 60 * var(--u) - 20 * var(--u)); }
+  .app-window { --x: 0; --y: 0; --w: 100; --h: 132; }
+  .app-phone { --x: 55; --y: 64; --w: 43; --h: 86; }
+  .part-url { --x: 24; --y: 2; --w: 52; --h: 7; }
+  .part-screen { --x: 58; --y: 70; --w: 37; --h: 63; }
+  .part-action { --x: 58; --y: 136; --w: 37; --h: 9; }
+  .part-score { --x: 4; --y: 12; --w: 92; --h: 24; }
+  .part-innings { --x: 4; --y: 39; --w: 92; --h: 22; }
+  .part-chart { --x: 4; --y: 64; --w: 47; --h: 30; }
+  .part-plays { --x: 4; --y: 97; --w: 47; --h: 31; }
+  .part-titlebar { --x: 2; --y: 2; --w: 96; --h: 8; }
+  .part-nav { --x: 4; --y: 12; --w: 92; --h: 10; }
+  .part-counters { --x: 4; --y: 24; --w: 92; --h: 15; }
+  .part-keyboard { --x: 4; --y: 41; --w: 92; --h: 21; }
+  .part-history { --x: 4; --y: 65; --w: 47; --h: 63; }
+  .part-nav .fill { flex-direction: row; align-items: center; justify-content: space-between; }
+  .part-titlebar { border-radius: calc(1 * var(--u)); }
+  .part-history .lines { display: block; }
+  .part-keyboard kbd { width: 2.6em; height: 1.45em; }
+  .part-hero { --x: 4; --y: 12; --w: 92; --h: 20; }
+  .part-products { --x: 4; --y: 35; --w: 92; --h: 26; }
+  .part-colors { --x: 4; --y: 64; --w: 47; --h: 19; }
+  .part-cart { --x: 4; --y: 86; --w: 47; --h: 42; }
+}
+
+/* ── Animation. build.js adds .build-live and drives the clock. ── */
+.build-live .drop {
+  visibility: visible;
+  animation: build-drop calc(2.2s + var(--i) * .28s) calc(var(--i) * .1s) linear both paused;
+}
+.build-live :is(.app-window, .app-phone, .slot) { animation: build-outline .7s .5s ease-out both paused; }
+.build-live .fill { animation: build-fill .45s calc(1.85s + var(--i) * .38s) ease-out both paused; }
+
+@keyframes build-outline {
+  from { opacity: 0; transform: translateY(20px); }
+}
+
+@keyframes build-drop {
+  0% { opacity: 0; transform: translate(var(--sx), calc(var(--ch) * var(--u) * -.5)) rotate(calc(var(--r) * -5)); animation-timing-function: cubic-bezier(.5, 0, .9, .6); }
+  8% { opacity: 1; }
+  28% { transform: translate(var(--sx), var(--sy)) rotate(var(--r)); animation-timing-function: ease-out; }
+  35% { transform: translate(var(--sx), calc(var(--sy) - 20px)) rotate(calc(var(--r) * .4)); animation-timing-function: ease-in; }
+  42% { transform: translate(var(--sx), var(--sy)) rotate(0deg); }
+  62% { transform: translate(var(--sx), var(--sy)) rotate(0deg); animation-timing-function: cubic-bezier(.6, 0, .3, 1); }
+  88% { opacity: 1; transform: translate(var(--tx), var(--ty)) scale(1); }
+  100% { opacity: 0; transform: translate(var(--tx), var(--ty)) scale(1.7); }
+}
+
+@keyframes build-fill {
+  from { opacity: 0; transform: scale(.88); }
+}

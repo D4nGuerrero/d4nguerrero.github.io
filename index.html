@@ -27,6 +27,7 @@
   <link rel="stylesheet" href="styles.css" />
   <link rel="stylesheet" href="hub.css" />
   <link rel="stylesheet" href="toolbox.css" />
+  <link rel="stylesheet" href="build.css" />
 </head>
 
 <body class="home">
@@ -39,6 +40,18 @@
     </symbol>
     <symbol id="icon-x" viewBox="0 0 24 24">
       <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
+    </symbol>
+    <!-- The cap Danny's character wears. --crown and --trim set its colors. -->
+    <symbol id="cap" viewBox="4 -2 116 82">
+      <g stroke-width="1.6" stroke-linejoin="round">
+        <path d="M88 50C104 50 118 59 118 67 118 76 100 78 78 73Z" fill="var(--trim)" stroke="#0009"/>
+        <path d="M90 60C102 60 112 64 113 69 109 75 96 75 80 72Z" fill="#0006"/>
+        <path d="M48 9C48-2 65-2 65 9Z" fill="var(--trim)" stroke="#0009"/>
+        <path d="M9 66C7 30 25 6 57 6 88 6 102 33 99 66 98.500 70 96 71 93 72 68 79 40 79 15 72 11 71 9 70 9 66Z" fill="var(--crown)" stroke="#071a3f"/>
+        <path d="M25 74.300C25 52 32 39 44 39 57 39 63 52 63 76.800 50 77.600 37 76.800 25 74.300Z" fill="var(--crown)" stroke="#071a3f"/>
+        <path d="M25 74.300C25 52 32 39 44 39 57 39 63 52 63 76.800 50 77.600 37 76.800 25 74.300Z" fill="#0006"/>
+        <path d="M25.500 65C38 67.500 50 68 62.600 67.200L63 76.800C50 77.600 37 76.800 25 74.300Z" fill="var(--trim)" stroke="#0009"/>
+      </g>
     </symbol>
   </svg>
   <!-- ── Nav ── -->
@@ -276,20 +289,113 @@
       </div>
     </section>
 
+    <!-- Tools turning into sample apps. Styles in build.css, player in build.js. -->
+    <section id="build" aria-labelledby="build-title">
+      <h2 id="build-title">Then I put them to work.</h2>
+      <div class="build-slides" tabindex="0" role="region" aria-label="Sample apps">
+          <article class="build-slide app-scores">
+            <h3>Live scores</h3>
+            <div class="build-canvas" role="img" aria-label="Tool logos turning into a baseball score app on a desktop browser and a phone">
+              <div class="app-window"></div>
+              <div class="app-phone"></div>
+              <div class="slot part-url" style="--i:0"><div class="fill"><span>dannyg.dev/scores</span></div></div>
+              <div class="slot part-score" style="--i:1"><div class="fill"><div class="team lar"><b>Laredo</b><strong>5</strong></div><div class="mid">Bottom 7th<br>1 out</div><div class="team aus"><b>Austin</b><strong>3</strong></div></div></div>
+              <div class="slot part-innings" style="--i:2"><div class="fill"><table><tr><th></th><td>1</td><td>2</td><td>3</td><td>4</td><td>5</td><td>6</td><td>7</td><td>R</td><td>H</td></tr><tr class="aus"><th>AUS</th><td>0</td><td>1</td><td>0</td><td>2</td><td>0</td><td>0</td><td>0</td><td class="r">3</td><td>6</td></tr><tr class="lar"><th>LAR</th><td>0</td><td>2</td><td>0</td><td>0</td><td>1</td><td>2</td><td>·</td><td class="r">5</td><td>8</td></tr></table></div></div>
+              <div class="slot part-chart" style="--i:3"><div class="fill"><p>Runs by inning</p><div class="bars"><i><u class="aus" style="--v:0"></u><u class="lar" style="--v:0"></u></i><i><u class="aus" style="--v:1"></u><u class="lar" style="--v:2"></u></i><i><u class="aus" style="--v:0"></u><u class="lar" style="--v:0"></u></i><i><u class="aus" style="--v:2"></u><u class="lar" style="--v:0"></u></i><i><u class="aus" style="--v:0"></u><u class="lar" style="--v:1"></u></i><i><u class="aus" style="--v:0"></u><u class="lar" style="--v:2"></u></i><i><u class="aus" style="--v:0"></u><u class="lar" style="--v:0"></u></i></div></div></div>
+              <div class="slot part-plays" style="--i:4"><div class="fill"><p>Latest plays</p><ul class="lines"><li>Vega steals third</li><li>Vega doubles to left</li><li>Cole strikes out</li></ul></div></div>
+              <div class="slot part-screen" style="--i:5"><div class="fill"><p>Bottom 7th</p><div class="phone-score"><span class="lar">LAR <b>5</b></span><span class="aus">AUS <b>3</b></span></div><svg class="bases" viewBox="0 0 100 74"><path d="M50 68 18 38 50 8 82 38Z"/><rect x="43" y="1" width="14" height="14" transform="rotate(45 50 8)"/><rect x="75" y="31" width="14" height="14" transform="rotate(45 82 38)"/><rect class="on" x="11" y="31" width="14" height="14" transform="rotate(45 18 38)"/></svg><p>Vega steals third</p></div></div>
+              <div class="slot part-action" style="--i:6"><div class="fill">Get tickets</div></div>
+              <img class="drop part-url" style="--i:0" src="icons/toolbox/vercel.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-score" style="--i:1" src="icons/toolbox/react.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-innings" style="--i:2" src="icons/toolbox/typescript.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-chart" style="--i:3" src="icons/toolbox/tailwindcss.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-plays" style="--i:4" src="icons/toolbox/supabase.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-screen" style="--i:5" src="icons/toolbox/expo.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-action" style="--i:6" src="icons/toolbox/stripe.svg" alt="" width="48" height="48" decoding="async">
+            </div>
+          </article>
+          <article class="build-slide app-clicks">
+            <h3>Click Tracker</h3>
+            <div class="build-canvas" role="img" aria-label="Tool logos turning into Click Tracker, a Windows app that counts mouse clicks and key presses">
+              <div class="app-window"></div>
+              <div class="app-phone"></div>
+              <div class="slot part-titlebar" style="--i:0"><div class="fill"><span>Click Tracker</span><span class="win"><i></i><i></i><i></i></span></div></div>
+              <div class="slot part-nav" style="--i:1"><div class="fill"><span class="on">Live</span><span>History</span><span>Stats</span><span>Settings</span></div></div>
+              <div class="slot part-counters" style="--i:2"><div class="fill"><div style="--c:#60a5fa"><p>Left</p><strong>1,284</strong></div><div style="--c:#fb7185"><p>Right</p><strong>312</strong></div><div style="--c:#c084fc"><p>Middle</p><strong>48</strong></div></div></div>
+              <div class="slot part-keyboard" style="--i:3"><div class="fill"><div><kbd style="background:hsl(228 57% 51% / 0.19)">Q</kbd><kbd style="background:hsl(130 73% 46% / 0.49)">W</kbd><kbd style="background:hsl(0 95% 38% / 0.90)">E</kbd><kbd style="background:hsl(96 79% 44% / 0.60)">R</kbd><kbd style="background:hsl(48 87% 41% / 0.75)">T</kbd><kbd style="background:hsl(187 64% 49% / 0.32)">Y</kbd><kbd style="background:hsl(154 69% 47% / 0.42)">U</kbd><kbd style="background:hsl(82 81% 43% / 0.65)">I</kbd><kbd style="background:hsl(67 84% 42% / 0.69)">O</kbd><kbd style="background:hsl(173 66% 48% / 0.36)">P</kbd></div><div><kbd style="background:hsl(53 86% 41% / 0.73)">A</kbd><kbd style="background:hsl(72 83% 42% / 0.67)">S</kbd><kbd style="background:hsl(120 75% 45% / 0.53)">D</kbd><kbd style="background:hsl(178 65% 48% / 0.34)">F</kbd><kbd style="background:hsl(168 67% 48% / 0.38)">G</kbd><kbd style="background:hsl(134 73% 46% / 0.48)">H</kbd><kbd style="background:hsl(226 57% 51% / 0.20)">J</kbd><kbd style="background:hsl(202 61% 50% / 0.27)">K</kbd><kbd style="background:hsl(139 72% 46% / 0.46)">L</kbd></div><div><kbd style="background:hsl(228 57% 51% / 0.19)">Z</kbd><kbd style="background:hsl(221 58% 51% / 0.21)">X</kbd><kbd style="background:hsl(144 71% 46% / 0.45)">C</kbd><kbd style="background:hsl(192 63% 49% / 0.30)">V</kbd><kbd style="background:hsl(197 62% 49% / 0.29)">B</kbd><kbd style="background:hsl(91 80% 43% / 0.61)">N</kbd><kbd style="background:hsl(158 69% 47% / 0.41)">M</kbd></div><div><kbd class="space" style="background:hsl(12 93% 39% / 0.86)">Space</kbd></div></div></div>
+              <div class="slot part-history" style="--i:4"><div class="fill"><p>Clicks, last 30 days</p><svg viewBox="0 0 100 30" preserveAspectRatio="none"><path fill="#3b82f633" d="M0 30V22L10 18 20 20 30 11 40 15 50 7 60 12 70 5 80 10 90 4 100 8V30Z"/><path fill="none" stroke="#3b82f6" stroke-width="1.5" vector-effect="non-scaling-stroke" d="M0 22 10 18 20 20 30 11 40 15 50 7 60 12 70 5 80 10 90 4 100 8"/></svg><ul class="lines"><li>Space <b>812</b></li><li>E <b>540</b></li><li>T <b>431</b></li></ul></div></div>
+              <div class="slot part-screen" style="--i:5"><div class="fill"><p>Mouse usage</p><svg class="mouse" viewBox="0 0 160 260"><path class="body" d="M80 4C50 4 22 18 12 42 4 62 2 86 2 110 2 170 8 220 38 244Q80 260 122 244C152 220 158 170 158 110 158 86 156 62 148 42 138 18 110 4 80 4Z"/><path fill="#3b82f6b3" d="M79 4C50 4 22 18 12 42 4 62 2 86 2 110H79Z"/><path fill="#f43f5e4d" d="M81 4C110 4 138 18 148 42 156 62 158 86 158 110H81Z"/><rect x="71" y="32" width="18" height="52" rx="9" fill="#a855f7" stroke="#17181c" stroke-width="4"/></svg><strong>1,644 clicks</strong></div></div>
+              <div class="slot part-action" style="--i:6"><div class="fill">Pause (F8)</div></div>
+              <img class="drop part-titlebar" style="--i:0" src="icons/toolbox/tauri.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-nav" style="--i:1" src="icons/toolbox/react.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-counters" style="--i:2" src="icons/toolbox/rust.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-keyboard" style="--i:3" src="icons/toolbox/typescript.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-history" style="--i:4" src="icons/toolbox/sqlite.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-screen" style="--i:5" src="icons/toolbox/tailwindcss.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-action" style="--i:6" src="icons/toolbox/vite.svg" alt="" width="48" height="48" decoding="async">
+            </div>
+          </article>
+          <article class="build-slide app-store">
+            <h3>Online store</h3>
+            <div class="build-canvas" role="img" aria-label="Tool logos turning into an online cap store on a desktop browser and a phone">
+              <div class="app-window"></div>
+              <div class="app-phone"></div>
+              <div class="slot part-url" style="--i:0"><div class="fill"><span>dannyg.dev/caps</span></div></div>
+              <div class="slot part-hero" style="--i:1"><div class="fill"><div><strong>Caps for summer</strong><p>Three colors, one good fit.</p></div><svg class="cap" style="--crown:#194a9d;--trim:#e62328" viewBox="4 -2 116 82"><use href="#cap"></use></svg></div></div>
+              <div class="slot part-products" style="--i:2"><div class="fill"><div><svg class="cap" style="--crown:#194a9d;--trim:#e62328" viewBox="4 -2 116 82"><use href="#cap"></use></svg><b>Blue</b><p>$28</p></div><div><svg class="cap" style="--crown:#d4242a;--trim:#194a9d" viewBox="4 -2 116 82"><use href="#cap"></use></svg><b>Red</b><p>$28</p></div><div><svg class="cap" style="--crown:#1f7a4a;--trim:#f2b632" viewBox="4 -2 116 82"><use href="#cap"></use></svg><b>Green</b><p>$28</p></div></div></div>
+              <div class="slot part-colors" style="--i:3"><div class="fill"><p>Color</p><div class="dots"><i class="on" style="background:#194a9d"></i><i style="background:#d4242a"></i><i style="background:#1f7a4a"></i></div></div></div>
+              <div class="slot part-cart" style="--i:4"><div class="fill"><p>Your cart</p><ul class="lines"><li>Blue cap <b>$28</b></li><li>Red cap <b>$28</b></li></ul><span class="pay">Pay $56</span></div></div>
+              <div class="slot part-screen" style="--i:5"><div class="fill"><p>New email</p><svg class="cap" style="--crown:#194a9d;--trim:#e62328" viewBox="4 -2 116 82"><use href="#cap"></use></svg><strong>Your caps are on the way</strong><ul class="lines"><li>Blue cap <b>$28</b></li><li>Red cap <b>$28</b></li></ul></div></div>
+              <div class="slot part-action" style="--i:6"><div class="fill">Track order</div></div>
+              <img class="drop part-url" style="--i:0" src="icons/toolbox/netlify.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-hero" style="--i:1" src="icons/toolbox/nextjs.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-products" style="--i:2" src="icons/toolbox/react.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-colors" style="--i:3" src="icons/toolbox/tailwindcss.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-cart" style="--i:4" src="icons/toolbox/stripe.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-screen" style="--i:5" src="icons/toolbox/resend.svg" alt="" width="48" height="48" decoding="async">
+              <img class="drop part-action" style="--i:6" src="icons/toolbox/supabase.svg" alt="" width="48" height="48" decoding="async">
+            </div>
+          </article>
+      </div>
+      <div class="build-controls" hidden>
+        <button type="button" class="build-play" aria-label="Play"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path class="i-play" d="M8 5v14l11-7Z"/><path class="i-pause" d="M7 5h3.5v14H7zM13.500 5H17v14h-3.500z"/><path class="i-replay" d="M12 5V1.500L6.500 6 12 10.500V7a5.500 5.500 0 1 1-5.500 5.500h-2A7.500 7.500 0 1 0 12 5Z"/></svg></button>
+        <input type="range" class="build-scrub" min="0" max="1000" value="0" aria-label="Animation position">
+        <button type="button" class="build-prev" aria-label="Previous app"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M15.500 5 8.500 12l7 7" class="stroke"/></svg></button>
+        <span class="build-count" aria-live="polite"></span>
+        <button type="button" class="build-next" aria-label="Next app"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="m8.500 5 7 7-7 7" class="stroke"/></svg></button>
+      </div>
+    </section>
+
     <div class="divider"></div>
 
     <!-- ── Fun / Free Time ── -->
     <section id="interests">
-      <h2 class="reveal">
-        My other<br />
-        <em style="
-              font-family: var(--font-serif);
-              font-size: 0.85em;
-              font-style: italic;
-            ">
-          obsessions.
-        </em>
-      </h2>
+      <div class="interests-top">
+        <h2 class="reveal">
+          My other<br />
+          <em style="
+                font-family: var(--font-serif);
+                font-size: 0.85em;
+                font-style: italic;
+              ">
+            obsessions.
+          </em>
+        </h2>
+
+        <div class="stats-panel reveal">
+          <div class="stats-head">
+            <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="3"/><path d="m7 9 3 3-3 3M12.500 15H17"/></svg>
+            <code>danny.stats</code>
+            <span class="stats-status">running</span>
+          </div>
+          <dl>
+            <div><dt><code>gamesWatched</code></dt><dd>162 / 162</dd></div>
+            <div><dt><code>freeTime</code></dt><dd>undefined</dd></div>
+            <div><dt><code>rabbitHoles</code></dt><dd>Infinity</dd></div>
+            <div><dt><code>cakeIsALie</code></dt><dd>true</dd></div>
+          </dl>
+        </div>
+      </div>
 
       <div class="about-grid">
         <div class="about-bio reveal">
@@ -323,28 +429,6 @@
             <em>how things work underneath the surface.</em> From opening up
             calculators as a kid to going through open-source code. 😅
           </p>
-        </div>
-
-        <div class="about-stats reveal">
-          <div class="stat">
-            <div class="stat-number">162</div>
-            <div class="stat-label">Games in a season</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-number">404</div>
-            <div class="stat-label">Free time not found</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-number">∞</div>
-            <div class="stat-label">Rabbit holes explored</div>
-          </div>
-
-          <div class="stat">
-            <div class="stat-number">RNG</div>
-            <div class="stat-label">Still unfair somehow</div>
-          </div>
         </div>
       </div>
     </section>
@@ -389,6 +473,7 @@
       .querySelectorAll(".reveal")
       .forEach((el) => observer.observe(el));
   </script>
+  <script src="build.js" defer></script>
   <script src="snow.js" defer></script>
 </body>
 
