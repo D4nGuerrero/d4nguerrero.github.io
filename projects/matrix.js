@@ -3,8 +3,8 @@
   if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) return;
 
   var GLYPHS = 'ｱｲｳｴｵｶｷｸｹｺｻｼｽｾｿﾀﾁﾂﾃﾄﾅﾆﾇﾈﾉﾊﾋﾌﾍﾎﾏﾐﾑﾒﾓﾔﾕﾖﾗﾘﾙﾚﾛﾜﾝ0123456789';
-  var FRAME_MS = 50;
-  var INK = '#101114';
+  var FRAME_MS = 45;
+  var INK = '#050906';
 
   var canvas = document.createElement('canvas');
   canvas.className = 'matrix-rain';
@@ -32,7 +32,7 @@
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-    cell = width < 640 ? 14 : 18;
+    cell = width < 640 ? 12 : 16;
     ctx.font = cell + 'px ui-monospace, "Cascadia Mono", Consolas, monospace';
     ctx.textBaseline = 'top';
     rows = Math.ceil(height / cell);
@@ -50,7 +50,7 @@
     if (now - last < FRAME_MS) return;
     last = now;
 
-    ctx.fillStyle = 'rgba(16, 17, 20, 0.1)';
+    ctx.fillStyle = 'rgba(5, 9, 6, 0.08)';
     ctx.fillRect(0, 0, width, height);
 
     for (var i = 0; i < drops.length; i++) {
