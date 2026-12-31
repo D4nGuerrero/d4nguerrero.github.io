@@ -389,25 +389,6 @@ section {
   }
 }
 
-.section-label {
-  font-family: var(--font-mono);
-  font-size: 0.65rem;
-  letter-spacing: 0.4em;
-  text-transform: uppercase;
-  color: var(--muted);
-  margin-bottom: 1rem;
-  display: flex;
-  align-items: center;
-  gap: 1rem;
-}
-.section-label::after {
-  content: "";
-  flex: 1;
-  max-width: 60px;
-  height: 1px;
-  background: var(--muted);
-}
-
 /* Heading with inline image for mobile */
 .h2-with-img {
   display: block;
