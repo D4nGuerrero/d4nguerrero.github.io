@@ -1,0 +1,127 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Playground</title>
+  <link rel="icon" href="assets/images/favicon.png" />
+
+  <link rel="stylesheet" href="assets/styles/default.css" />
+  <link rel="stylesheet" href="assets/styles/style.css" />
+
+  <link rel="stylesheet" href="assets/styles/console.css" />
+
+  <!-- Load the console first so it can mirror logs from the page scripts too. -->
+  <script type="module" src="scripts/console.js"></script>
+  <script type="module" src="script.js"></script>
+  <script type="module" src="scripts/matrix.js"></script>
+
+  <style>
+    .outer {
+      position: relative;
+    }
+
+    .inner {
+      position: absolute;
+      height: 65px;
+      background: green;
+      width: 100%;
+    }
+  </style>
+</head>
+
+<body>
+  <main class="container" id="ಠ_ಠ">
+    <img src="assets/images/banana.gif" alt="It's peanut butter jelly time!" id="banana" />
+    <button class="lol">Click me</button>
+
+    Cielos
+
+
+  </main>
+
+  <section class="terminal" id="terminal" aria-label="Playground code editor and developer console">
+    <header class="terminal-titlebar" id="terminal-titlebar">
+      <div class="terminal-title">
+        <span class="terminal-mark" aria-hidden="true">&gt;_</span>
+        <span class="terminal-title-text">Playground</span>
+        <span class="terminal-title-sub">editor + dev console</span>
+      </div>
+      <div class="pane-switcher" role="group" aria-label="Switch playground pane">
+        <button type="button" class="pane-tab is-active" data-pane="code" aria-pressed="true" aria-controls="editor-pane">Code</button>
+        <button type="button" class="pane-tab" data-pane="console" aria-pressed="false" aria-controls="terminal-pane">Console</button>
+      </div>
+      <div class="terminal-controls">
+        <button type="button" class="terminal-control" data-action="minimize" aria-label="Minimize playground" title="Minimize">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1 5h8" /></svg>
+        </button>
+        <button type="button" class="terminal-control" data-action="maximize" aria-label="Maximize playground" title="Maximize">
+          <svg class="icon-maximize" viewBox="0 0 10 10" aria-hidden="true"><rect x="1.5" y="1.5" width="7" height="7" rx="0.6" /></svg>
+          <svg class="icon-restore" viewBox="0 0 10 10" aria-hidden="true"><path d="M3 2.5h4.5V7M2.5 3.5H7V8H2.5z" /></svg>
+        </button>
+        <button type="button" class="terminal-control terminal-control--close" data-action="close" aria-label="Close playground" title="Close">
+          <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M1.5 1.5l7 7M8.5 1.5l-7 7" /></svg>
+        </button>
+      </div>
+    </header>
+
+    <div class="playground-body">
+      <section class="editor-pane" id="editor-pane" aria-label="Code editor">
+        <div class="editor-toolbar">
+          <div class="editor-file">
+            <span class="editor-file-icon" aria-hidden="true">JS</span>
+            <span class="editor-file-name">playground.js</span>
+          </div>
+          <div class="editor-actions">
+            <button type="button" class="editor-button editor-button--ghost" id="editor-example" title="Load the example code">Example</button>
+            <button type="button" class="editor-button editor-button--run" id="editor-run" title="Run code (Ctrl+Enter)">
+              <svg viewBox="0 0 10 10" aria-hidden="true"><path d="M2.5 1.5 8.5 5l-6 3.5z" /></svg>
+              <span>Run</span>
+            </button>
+          </div>
+        </div>
+        <div class="editor-shell">
+          <div class="editor-gutter" id="editor-gutter" aria-hidden="true"></div>
+          <div class="editor-code">
+            <pre class="editor-highlight" id="editor-highlight" aria-hidden="true"><code id="editor-highlight-code"></code></pre>
+            <textarea class="editor-input" id="editor-input" name="playground-code" wrap="off" spellcheck="false"
+              autocomplete="off" autocapitalize="off" autocorrect="off" aria-label="JavaScript code editor"
+              placeholder="// Write some JavaScript here..."></textarea>
+          </div>
+        </div>
+        <div class="editor-footer">
+          <span class="editor-status" id="editor-status" data-state="ready" role="status" aria-live="polite">
+            <span class="editor-status-dot" aria-hidden="true"></span>
+            <span id="editor-status-text">Ready</span>
+          </span>
+          <span class="editor-hint editor-hint--keys"><kbd>Ctrl</kbd> + <kbd>Enter</kbd> to run</span>
+          <span class="editor-hint editor-hint--touch">Tap Run to execute</span>
+        </div>
+      </section>
+
+      <div class="terminal-pane" id="terminal-pane">
+        <div class="terminal-output" id="terminal-output" role="log" aria-live="polite" aria-label="Console output"></div>
+        <form class="terminal-form" id="terminal-form" autocomplete="off" novalidate>
+          <label class="term-prompt" for="terminal-input">C:\Playground&gt;</label>
+          <div class="terminal-field">
+            <input class="terminal-input" id="terminal-input" name="command" type="text" inputmode="text"
+              enterkeyhint="send" spellcheck="false" autocomplete="off" autocapitalize="off" autocorrect="off"
+              aria-label="Console command" />
+            <span class="terminal-cursor" id="terminal-cursor" aria-hidden="true"></span>
+          </div>
+        </form>
+      </div>
+    </div>
+  </section>
+
+  <button type="button" class="terminal-launcher" id="terminal-launcher" aria-controls="terminal"
+    aria-label="Open Playground code editor and developer console" title="Open playground (`)" hidden>
+    <span class="terminal-mark" aria-hidden="true">&gt;_</span>
+    <span class="terminal-launcher-label">Playground</span>
+    <kbd class="terminal-launcher-key">`</kbd>
+  </button>
+
+</body>
+
+</html>
